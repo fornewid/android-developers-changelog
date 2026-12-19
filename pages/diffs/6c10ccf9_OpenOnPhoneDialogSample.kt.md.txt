@@ -1,0 +1,14 @@
+diff --git a/docs/agents/skills/wear/wear-compose-m3/references/material3/OpenOnPhoneDialogSample.kt.md b/docs/agents/skills/wear/wear-compose-m3/references/material3/OpenOnPhoneDialogSample.kt.md
+index a58c89bf..1ff6f05f 100644
+--- a/docs/agents/skills/wear/wear-compose-m3/references/material3/OpenOnPhoneDialogSample.kt.md
++++ b/docs/agents/skills/wear/wear-compose-m3/references/material3/OpenOnPhoneDialogSample.kt.md
+@@ -38,7 +38,9 @@ import androidx.wear.compose.material3.OpenOnPhoneDialog
+ import androidx.wear.compose.material3.OpenOnPhoneDialogDefaults
+ import androidx.wear.compose.material3.Text
+ import androidx.wear.compose.material3.openOnPhoneDialogCurvedText
++import androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun OpenOnPhoneDialogSample() {

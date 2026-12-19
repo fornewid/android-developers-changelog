@@ -1,0 +1,24 @@
+diff --git a/docs/training/wearables/widgets/get_started.md b/docs/training/wearables/widgets/get_started.md
+index 15467414..e9eb23ae 100644
+--- a/docs/training/wearables/widgets/get_started.md
++++ b/docs/training/wearables/widgets/get_started.md
+@@ -335,6 +335,19 @@ filters and metadata.
+ 
+ <br />
+ 
++When your service declares `androidx.wear.tiles.action.BIND_TILE_PROVIDER` for
++tile compatibility mode, include `<meta-data>` entries that set
++[`tiles_schema_major_version`](https://developer.android.com/reference/kotlin/androidx/wear/tiles/TileService.md.txt#METADATA_SCHEMA_MAJOR_VERSION_KEY) to `1` and
++[`tiles_schema_minor_version`](https://developer.android.com/reference/kotlin/androidx/wear/tiles/TileService.md.txt#METADATA_SCHEMA_MINOR_VERSION_KEY) to `600`. Tile
++schema minor versions increment by 100, so `1` and `600` correspond to renderer
++1.6. Devices running a renderer lower than 1.6 ignore the service rather than
++listing a tile they can't render. If you maintain a separate `TileService`
++alongside your widget, omit the `androidx.wear.tiles.action.BIND_TILE_PROVIDER`
++intent-filter action, `androidx.wear.tiles.PREVIEW`, and the schema version
++metadata, while keeping
++`android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER"`
++on the `<service>`. For more information, see [Dual service](https://developer.android.com/training/wearables/widgets/migration.md.txt#dual-service).
++
+ ## Build and Deploy
+ 
+ After defining your service and widget, you can build your project and deploy it

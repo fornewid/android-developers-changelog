@@ -1,0 +1,13 @@
+diff --git a/docs/ai/hybrid.md b/docs/ai/hybrid.md
+index 661e5971..dfcda8e0 100644
+--- a/docs/ai/hybrid.md
++++ b/docs/ai/hybrid.md
+@@ -60,7 +60,7 @@ In your app, you define the `onDeviceConfig` parameter to control the
+ ```kotlin
+ val model = Firebase.ai(backend = GenerativeBackend.Companion.googleAI())
+     .generativeModel(
+-        modelName = "gemini-3.5-flash",
++        modelName = "gemini-4-hydrogen",
+         onDeviceConfig = OnDeviceConfig(mode = InferenceMode.Companion.PREFER_ON_DEVICE)
+     )
+ 

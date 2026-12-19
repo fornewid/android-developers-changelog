@@ -1,0 +1,24 @@
+diff --git a/docs/develop/ui/compose/touch-input/stylus-input.md b/docs/develop/ui/compose/touch-input/stylus-input.md
+index f65a5451..3031c33f 100644
+--- a/docs/develop/ui/compose/touch-input/stylus-input.md
++++ b/docs/develop/ui/compose/touch-input/stylus-input.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/ui/compose/touch-input/stylus-input
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/ui/compose/touch-input/stylus-input/llms.txt
++
+ A stylus enables users to interact with apps comfortably and with pinpoint
+ accuracy for note‑taking, sketching, working with productivity apps, and
+ just relaxing and having fun with games and entertainment apps.
+@@ -21,6 +23,5 @@ The stylus input documentation provides guidance on the following topics:
+ The stylus input guidance assumes a basic understanding of the following Android
+ APIs and components:
+ 
+-- Compose and [`WebView`](https://developer.android.com/reference/kotlin/android/webkit/WebView) text fields
+-- [`EditText`](https://developer.android.com/reference/kotlin/android/widget/EditText) class
+-- [`MotionEvent`](https://developer.android.com/reference/kotlin/android/view/MotionEvent) class
+\ No newline at end of file
++- Compose [`TextField`](https://developer.android.com/reference/kotlin/androidx/compose/material3/TextField.composable.md.txt) and [`BasicTextField`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/BasicTextField.composable.md.txt) components
++- [`MotionEvent`](https://developer.android.com/reference/kotlin/android/view/MotionEvent.md.txt) class
+\ No newline at end of file

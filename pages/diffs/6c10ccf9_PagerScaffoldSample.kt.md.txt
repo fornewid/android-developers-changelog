@@ -1,0 +1,46 @@
+diff --git a/docs/agents/skills/wear/wear-compose-m3/references/material3/PagerScaffoldSample.kt.md b/docs/agents/skills/wear/wear-compose-m3/references/material3/PagerScaffoldSample.kt.md
+index 3080e75b..7122568c 100644
+--- a/docs/agents/skills/wear/wear-compose-m3/references/material3/PagerScaffoldSample.kt.md
++++ b/docs/agents/skills/wear/wear-compose-m3/references/material3/PagerScaffoldSample.kt.md
+@@ -48,10 +48,12 @@ import androidx.wear.compose.material3.PagerScaffoldDefaults
+ import androidx.wear.compose.material3.ScreenScaffold
+ import androidx.wear.compose.material3.Text
+ import androidx.wear.compose.material3.VerticalPagerScaffold
++import androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+-fun HorizontalPagerScaffoldSample(navigateBack: () -> Unit) {
++fun HorizontalPagerScaffoldSample(navigateBack: () -> Unit = {}) {
+     AppScaffold {
+         val pagerState = rememberPagerState(pageCount = { 10 })
+ 
+@@ -89,9 +91,10 @@ fun HorizontalPagerScaffoldSample(navigateBack: () -> Unit) {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+-fun HorizontalPagerScaffoldWithLowSensitivitySample(navigateBack: () -> Unit) {
++fun HorizontalPagerScaffoldWithLowSensitivitySample(navigateBack: () -> Unit = {}) {
+     AppScaffold {
+         val pagerState = rememberPagerState(pageCount = { 3 })
+ 
+@@ -133,6 +136,7 @@ fun HorizontalPagerScaffoldWithLowSensitivitySample(navigateBack: () -> Unit) {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun VerticalPagerScaffoldSample() {
+@@ -169,6 +173,7 @@ fun VerticalPagerScaffoldSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun VerticalPagerScaffoldWithLowSensitivitySample() {

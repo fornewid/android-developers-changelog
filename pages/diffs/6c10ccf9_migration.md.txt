@@ -1,0 +1,31 @@
+diff --git a/docs/training/wearables/widgets/migration.md b/docs/training/wearables/widgets/migration.md
+index a17be772..29c3045b 100644
+--- a/docs/training/wearables/widgets/migration.md
++++ b/docs/training/wearables/widgets/migration.md
+@@ -50,6 +50,26 @@ If you choose this approach:
+ 
+ 1. **Specify both intent filters:** Your service must include intent filters for both `androidx.wear.tiles.action.BIND_TILE_PROVIDER` and `androidx.glance.wear.action.BIND_WIDGET_PROVIDER`. This ensures your widget is displayed on tile surfaces in Wear 4, 5, 6, and 7 (where required).
+ 2. **Maintain your existing service name (for seamless upgrades):** If you are replacing an active tile, keeping the same service class name ensures that users who have your tile in their carousel will see it automatically update to the new widget. While Wear OS 7 uses the `group` attribute in the widget configuration XML to logically link different components, versions of Wear OS lower than 7 rely on the service name to identify them as the "same" component. If you prefer to use a new service name, your app will still function perfectly; however, users on devices running Wear OS version 6 or lower will need to manually re-add the widget to their carousel.
++3. **Declare the minimum tile schema version** : Add `<meta-data>` entries that
++   set [`tiles_schema_major_version`](https://developer.android.com/reference/kotlin/androidx/wear/tiles/TileService.md.txt#METADATA_SCHEMA_MAJOR_VERSION_KEY) to `1` and
++   [`tiles_schema_minor_version`](https://developer.android.com/reference/kotlin/androidx/wear/tiles/TileService.md.txt#METADATA_SCHEMA_MINOR_VERSION_KEY) to `600` in your
++   `<service>` declaration in `AndroidManifest.xml`. Tile schema minor
++   versions increment by 100, so major `1` and minor `600` correspond to
++   renderer 1.6. Devices running a renderer lower than 1.6 ignore the service
++   rather than listing a tile they can't render.
++
++   <br />
++
++   ```xml
++   <meta-data
++       android:name="tiles_schema_major_version"
++       android:value="1" />
++   <meta-data
++       android:name="tiles_schema_minor_version"
++       android:value="600" />
++   ```
++
++   <br />
+ 
+ **System Behavior for Single Service Setup:**
+ 

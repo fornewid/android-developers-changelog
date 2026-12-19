@@ -1,0 +1,18 @@
+diff --git a/docs/develop/ui/views/haptics/file-format.md b/docs/develop/ui/views/haptics/file-format.md
+index 6387aba7..3f19b1c0 100644
+--- a/docs/develop/ui/views/haptics/file-format.md
++++ b/docs/develop/ui/views/haptics/file-format.md
+@@ -147,4 +147,10 @@ fun playDynamicHaptic(context: Context, inputStream: InputStream) {
+ }
+ ```
+ 
+-<br />
+\ No newline at end of file
++<br />
++
++## Tools
++
++To convert raw pulse-code modulation (PCM) haptic waveforms into Android Haptic
++File Format XML files, use the open-source [`pcm2pwle` command-line
++tool](https://github.com/android/haptics-tools).
+\ No newline at end of file

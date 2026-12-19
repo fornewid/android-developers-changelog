@@ -1,5 +1,635 @@
 [
   {
+    "date": "2026-12-19T15:09:13Z",
+    "commit_hash": "6c10ccf9",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/identity/restore-credentials/skill\" target=\"_blank\">Restore Credentials</a>",
+        "path": "agents/skills/identity/restore-credentials/skill.md",
+        "summary": "Updated the restore-credentials skill documentation with Android 16 (API level 36) backup property configurations (`PROPERTY_USE_RESTRICTED_BACKUP_MODE`), improved handling guidelines for raw auth token exclusions via `getNoBackupFilesDir()`, refined code snippets for `CreateRestoreCredentialResponse` casting, and updated various links and references.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/AlertDialogSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/AlertDialogSample.kt.md",
+        "summary": "Updated the Wear Compose Material 3 AlertDialog sample documentation by replacing generic @Preview annotations with the specific @WearPreviewSmallRound annotation. This change matters because it ensures previews are accurately rendered for small round Wear OS device screens in the documentation and tooling.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_AlertDialogSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/AnimatedTextSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/AnimatedTextSample.kt.md",
+        "summary": "Added the @WearComponentPreview annotation to the animated text sample composables in the documentation reference. This update ensures proper preview rendering for Wear OS Material 3 components within the development environment.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_AnimatedTextSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/ButtonGroupSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/ButtonGroupSample.kt.md",
+        "summary": "Added the @WearComponentPreview annotation to the ButtonGroupSample and ButtonGroupThreeButtonsSample composables. This update ensures proper preview rendering for Wear OS Material 3 component samples in the documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_ButtonGroupSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/ButtonSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/ButtonSample.kt.md",
+        "summary": "Updated the button sample documentation by adding `@WearComponentPreview` and `@WearPreviewSmallRound` annotations to various sample composables. Additionally, `CompactButtonWithOnLongClickSample` was updated to give `onClickHandler` and `onLongClickHandler` default lambda values and reordered `modifier` for better idiomatic usage. These changes improve tooling preview support and developer ergonomics when working with Wear Compose Material 3 components.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_ButtonSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/CardSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/CardSample.kt.md",
+        "summary": "Updated the Card sample documentation to use specialized Wear OS tooling preview annotations (such as @WearComponentPreview and @WearPreviewSmallRound) instead of the standard @Preview annotation, and added a default parameter value for onLongClickHandler to improve sample robustness.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_CardSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/CheckboxButtonSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/CheckboxButtonSample.kt.md",
+        "summary": "Updated the Wear Compose Material3 sample file by replacing standard `@Preview` annotations with `@WearComponentPreview` on sample functions. This ensures proper preview rendering and tooling support specific to Wear OS components.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_CheckboxButtonSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/ConfirmationDialogSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/ConfirmationDialogSample.kt.md",
+        "summary": "Added `@WearPreviewSmallRound` annotations to the sample composables in ConfirmationDialogSample.kt.md. This update enables proper Wear OS small round screen previews for confirmation dialog samples, improving the developer experience and visual testing capabilities.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_ConfirmationDialogSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/CurvedTextSamples.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/CurvedTextSamples.kt.md",
+        "summary": "Added the @WearPreviewSmallRound annotation to the CurvedTextTop and CurvedTextBottom sample functions. This matters because it enables dedicated small round device previews for these Wear OS Compose Material 3 curved text samples, improving developer tooling and visual verification.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_CurvedTextSamples.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/DatePickerSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/DatePickerSample.kt.md",
+        "summary": "Added the `@WearPreviewSmallRound` annotation to the date picker sample composables. This update improves the developer experience by enabling direct UI previews for small round Wear OS screens within the documentation samples.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_DatePickerSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/DynamicColorSchemeSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/DynamicColorSchemeSample.kt.md",
+        "summary": "Added the @WearPreviewSmallRound annotation to the DynamicColorSchemeSample composable function. This change enhances the Wear OS developer documentation by providing a dedicated small round preview for the dynamic color scheme sample, making it easier to visualize how the component renders on specific watch screen shapes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_DynamicColorSchemeSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/EdgeButtonSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/EdgeButtonSample.kt.md",
+        "summary": "Added the @WearPreviewSmallRound annotation to the EdgeButtonSample composable. This enhancement matters because it improves tooling support by enabling layout previews specifically tailored for small round Wear OS devices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_EdgeButtonSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/FadingExpandingLabelSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/FadingExpandingLabelSample.kt.md",
+        "summary": "Added the @WearPreviewSmallRound annotation and its corresponding import (androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound) to the FadingExpandingLabelButtonSample function. This matters because it enhances the documentation's code sample by enabling a standard Wear OS small round device preview directly in the IDE.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_FadingExpandingLabelSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/IconButtonSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/IconButtonSample.kt.md",
+        "summary": "Added the `@WearComponentPreview` annotation to various icon button sample composables and provided a default empty lambda value for the `onLongClick` parameter in `IconButtonWithOnLongClickSample`. This improves developer tooling support by enabling layout previews and simplifies usage of the long-click sample function.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_IconButtonSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/IconToggleButtonSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/IconToggleButtonSample.kt.md",
+        "summary": "Added the `@WearPreviewSmallRound` annotation to the `IconToggleButtonSample` and `IconToggleButtonVariantSample` composables in the Wear Compose Material 3 reference documentation. This update ensures that these sample components now properly generate small round device previews in Android Studio, improving the visual documentation and developer experience.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_IconToggleButtonSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/LevelIndicatorSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/LevelIndicatorSample.kt.md",
+        "summary": "Added the `@WearPreviewSmallRound` annotation to the `LevelIndicatorSample` function in the LevelIndicatorSample documentation. This update ensures that the sample properly supports Compose previews specifically tailored for small round Wear OS devices, improving the developer preview experience.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_LevelIndicatorSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/LinearProgressIndicatorSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/LinearProgressIndicatorSample.kt.md",
+        "summary": "Updated the `LinearProgressIndicatorSample` composable by adding the `@WearPreviewSmallRound` annotation for improved layout previews on small round Wear OS devices, and provided a default lambda value `{ 0.5f }` for the `progress` parameter to simplify sample usage and preview rendering.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_LinearProgressIndicatorSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/OneHandedGestureSamples.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/OneHandedGestureSamples.kt.md",
+        "summary": "Added Wear Compose preview annotations (`@WearPreviewSmallRound`) and the `@Unpreviewable` annotation to various one-handed gesture sample functions in the Wear Material3 documentation. This update improves the tooling and preview generation capabilities for these specific UI samples in Wear OS development.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_OneHandedGestureSamples.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/OpenOnPhoneDialogSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/OpenOnPhoneDialogSample.kt.md",
+        "summary": "Added the @WearPreviewSmallRound annotation and its corresponding import (androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound) to the OpenOnPhoneDialogSample composable. This enhancement improves developer experience by enabling direct visual previews of the Wear OS Material 3 open on phone dialog sample on small round screens.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_OpenOnPhoneDialogSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/PageIndicatorSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/PageIndicatorSample.kt.md",
+        "summary": "Added Wear-specific preview annotations (`@WearPreviewSmallRound`) to the page indicator sample composables and provided a default empty lambda value for the `navigateBack` parameter in `HorizontalPageIndicatorWithPagerSample`. This improves developer ergonomics by enabling direct UI previews in Android Studio and simplifying function invocation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_PageIndicatorSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/PagerScaffoldSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/PagerScaffoldSample.kt.md",
+        "summary": "Added `@WearPreviewSmallRound` annotations to the sample composables and provided a default empty lambda value (`{} = {}`) for the `navigateBack` parameter in the horizontal pager scaffold samples. This improves developer preview support in Android Studio and simplifies sample invocation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_PagerScaffoldSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/PickerGroupSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/PickerGroupSample.kt.md",
+        "summary": "Added the `@WearPreviewSmallRound` annotation to the sample functions `PickerGroupSample` and `AutoCenteringPickerGroup`. This ensures that Wear OS compose previews are properly generated for small round screens, improving developer tooling support and UI verification.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_PickerGroupSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/PickerSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/PickerSample.kt.md",
+        "summary": "Added Wear OS preview annotations (@WearPreviewSmallRound and @WearComponentPreview) to sample composables in the Picker documentation. This matters because it enables proper tooling previews for Wear Compose Material 3 picker samples.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_PickerSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/PlaceholderSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/PlaceholderSample.kt.md",
+        "summary": "Added the @WearComponentPreview annotation to several Wear Compose Material 3 placeholder sample functions (ButtonWithIconAndLabelAndPlaceholders, ButtonWithIconAndLabelCachedData, and TextPlaceholder). This update enables these samples to be rendered directly as component previews in the IDE, improving developer ergonomics and visual verification.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_PlaceholderSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/ProgressIndicatorSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/ProgressIndicatorSample.kt.md",
+        "summary": "Added the @WearPreviewSmallRound annotation to various progress indicator sample composables in the documentation. This update ensures that the samples render with appropriate Wear OS small round screen previews, improving the developer experience and visual validation for Wear Compose Material 3 components.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_ProgressIndicatorSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/RadioButtonSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/RadioButtonSample.kt.md",
+        "summary": "Updated the RadioButton and SplitRadioButton sample code in the Wear Compose Material 3 documentation to replace the standard @Preview annotation with @WearComponentPreview, and removed the unused androidx.ui.tooling.preview.Preview import. This ensures that previews for these components correctly utilize Wear-specific preview configurations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_RadioButtonSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/ScaffoldSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/ScaffoldSample.kt.md",
+        "summary": "Updated the Wear Compose Material 3 Scaffold sample documentation by replacing generic `@Preview` annotations with specialized `@WearPreviewSmallRound` annotations and updating the corresponding import statements. This change improves the accuracy of UI previews for Wear OS round screens using the Wear-specific tooling library.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_ScaffoldSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/ScrollAwaySample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/ScrollAwaySample.kt.md",
+        "summary": "Added the @WearPreviewSmallRound annotation and its corresponding import (androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound) to the ScrollAwaySample composable. This update enhances developer tooling support by enabling direct visual previews of the scroll-away behavior on small round Wear OS devices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_ScrollAwaySample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/ScrollIndicatorSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/ScrollIndicatorSample.kt.md",
+        "summary": "Updated the preview annotation in the ScrollIndicatorSample documentation from the generic `@Preview` to the Wear-specific `@WearPreviewSmallRound` annotation and updated the corresponding tooling import. This ensures better accuracy and consistency with Wear OS preview standards.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_ScrollIndicatorSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/SliderSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/SliderSample.kt.md",
+        "summary": "Updated the Wear Compose Material3 Slider samples documentation to include the @WearComponentPreview annotation across sample composables and optimized state management in `SliderShowMinimumSegmentSample` by replacing `mutableStateOf(2)` with the more efficient `mutableIntStateOf(2)`.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_SliderSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/StepperSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/StepperSample.kt.md",
+        "summary": "Added the @WearPreviewSmallRound annotation to all sample composables in StepperSample.kt.md. This update ensures proper preview rendering for small round Wear OS devices across the stepper samples, improving the developer experience and visual verification of UI components.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_StepperSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/SurfaceTransformationSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/SurfaceTransformationSample.kt.md",
+        "summary": "Updated the Wear Compose Material 3 surface transformation samples by replacing the generic `@Preview` annotation with the more specific `@WearPreviewSmallRound` annotation. This change ensures that the samples are correctly targeted and previewed for small round Wear OS device form factors, improving the accuracy of UI development and testing.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_SurfaceTransformationSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/SwipeToRevealSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/SwipeToRevealSample.kt.md",
+        "summary": "Updated the Wear Compose Material3 sample documentation by migrating preview annotations from standard Jetpack Compose @Preview to specialized Wear tooling annotations like @WearComponentPreview and @WearPreviewSmallRound. This ensures previews are accurately rendered for Wear OS device configurations and follow the latest design guidelines.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_SwipeToRevealSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/SwitchButtonSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/SwitchButtonSample.kt.md",
+        "summary": "Updated the `SwitchButtonSample.kt.md` documentation by replacing the standard `@Preview` annotation with `@WearComponentPreview` across the sample functions and removing the unused `androidx.compose.ui.tooling.preview.Preview` import. This matters because it standardizes the preview annotations specifically for Wear OS components within the documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_SwitchButtonSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/TextButtonSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/TextButtonSample.kt.md",
+        "summary": "Added the @WearComponentPreview annotation to various TextButton sample composables and provided a default empty lambda for the onLongClick parameter in TextButtonWithOnLongClickSample. This improves preview support in the IDE and makes the sample function easier to invoke directly.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_TextButtonSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/TextToggleButtonSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/TextToggleButtonSample.kt.md",
+        "summary": "Added the `@WearComponentPreview` annotation to the Wear Compose Material 3 text toggle button sample composables. This matters because it enables preview rendering support directly within the documentation and tooling for these specific component samples.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_TextToggleButtonSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/TimePickerSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/TimePickerSample.kt.md",
+        "summary": "Added the @WearPreviewSmallRound annotation to the time picker sample composables in the Wear Compose Material 3 reference documentation. This update ensures that the samples properly support small round screen previews in Android Studio toolings, improving the developer experience for Wear OS UI design.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_TimePickerSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/TimeTextSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/TimeTextSample.kt.md",
+        "summary": "Added the @WearPreviewSmallRound annotation to the sample composables in TimeTextSample.kt.md. This update enables direct preview rendering for small round Wear OS screens, improving the developer experience and visual validation of TimeText components.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_TimeTextSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/TransformingLazyColumnNotificationsSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/TransformingLazyColumnNotificationsSample.kt.md",
+        "summary": "Updated the Wear Compose Material 3 notifications sample to replace the generic @Preview annotation with the specialized @WearPreviewSmallRound annotation and its corresponding import. This ensures the preview accurately targets small round Wear OS device screens for better development validation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_TransformingLazyColumnNotificationsSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/wear/wear-compose-m3/references/material3/TransformingLazyColumnSample.kt\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/wear/wear-compose-m3/references/material3/TransformingLazyColumnSample.kt.md",
+        "summary": "Updated the Wear Compose Material 3 sample code to replace generic `@Preview` annotations with the more specific `@WearPreviewSmallRound` annotation. This change improves the accuracy of UI previews for Wear OS components, ensuring samples are properly rendered for small round screens.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_TransformingLazyColumnSample.kt.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/ai/hybrid\" target=\"_blank\">Hybrid inference</a>",
+        "path": "ai/hybrid.md",
+        "summary": "Updated the default model name in the hybrid AI documentation example from 'gemini-3.5-flash' to 'gemini-4-hydrogen'. This ensures developers use the latest recommended model identifier when configuring hybrid on-device and cloud inference.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_hybrid.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/adaptive-apps/guides/support-bubbles\" target=\"_blank\">Bubbles</a>",
+        "path": "develop/adaptive-apps/guides/support-bubbles.md",
+        "summary": "The support-bubbles documentation was updated to include explicit app requirements for implementing bubbles. It now specifies that apps must set `android:resizeableActivity=\"true\"` (noting default behavior for Android 16 and higher) and recommends `android:documentLaunchMode=\"always\"` to prevent interference with existing tasks. Additionally, internal documentation links were updated to reference `.md.txt` formats.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_support-bubbles.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/connectivity/usb/accessory\" target=\"_blank\">USB accessory overview</a>",
+        "path": "develop/connectivity/usb/accessory.md",
+        "summary": "Updated the Java code examples in the USB accessory documentation to use modern Android APIs and best practices. This includes replacing deprecated `getParcelableExtra()` calls with type-safe `IntentCompat.getParcelableExtra()` methods, using `PendingIntentCompat.getBroadcast()` with explicit package naming, and registering broadcast receivers with `ContextCompat.registerReceiver()` specifying the appropriate export flag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_accessory.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/connectivity/wifi/wifi-bootstrap\" target=\"_blank\">Wi-Fi Network Request API for peer-to-peer connectivity</a>",
+        "path": "develop/connectivity/wifi/wifi-bootstrap.md",
+        "summary": "Updated the API reference links for `WifiNetworkSpecifier.Builder` methods (SSID, SSID pattern, BSSID, and BSSID pattern) to point directly to their properly parameterized method signatures. This ensures developers are directed to the exact documentation for each builder method rather than general class references, improving accuracy and reducing friction when implementing Wi-Fi bootstrapping.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_wifi-bootstrap.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/animation/testing\" target=\"_blank\">Test animations</a>",
+        "path": "develop/ui/compose/animation/testing.md",
+        "summary": "The changes in the testing documentation involve minor formatting fixes, specifically correcting a markdown link parenthesis and adjusting heading levels for consistency.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_testing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/glance/theme\" target=\"_blank\">Implement a Glance theme</a>",
+        "path": "develop/ui/compose/glance/theme.md",
+        "summary": "Updated the `TextStyle` reference link in the Glance theme documentation from the Compose UI package (`androidx.compose.ui.text.TextStyle`) to the correct Glance-specific package (`androidx.glance.text.TextStyle`). This ensures developers reference the proper API intended for Jetpack Glance widgets.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_theme.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/system/pip-jetpack\" target=\"_blank\">Use the Jetpack Picture-in-Picture Library</a>",
+        "path": "develop/ui/compose/system/pip-jetpack.md",
+        "summary": "Updated the Jetpack Activity dependency version to 1.13.1 and corrected the reference links for Picture-in-Picture parameter methods to point to the `BasicPictureInPicture` class, ensuring developers use the accurate APIs for Jetpack-based PiP implementation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_pip-jetpack.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/testing/common-patterns\" target=\"_blank\">Common patterns</a>",
+        "path": "develop/ui/compose/testing/common-patterns.md",
+        "summary": "Updated the Compose testing documentation to recommend using the Compose BOM for managing the `ui-test-manifest` dependency version, fixed a broken link for the round screen device configuration override, and applied minor formatting fixes to headings and resource links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_common-patterns.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/tooling/tracing\" target=\"_blank\">Composition tracing</a>",
+        "path": "develop/ui/compose/tooling/tracing.md",
+        "summary": "Updated multiple documentation links and anchor references in the Jetpack Compose tracing guide to point to the correct internal paths and case-sensitive anchors (such as fixing links for trace recording shortcuts, profileable applications, Macrobenchmark overview, and instrumentation arguments).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_tracing.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/focus/capture-and-release-focus\" target=\"_blank\">Capture and release focus</a>",
+        "path": "develop/ui/compose/touch-input/focus/capture-and-release-focus.md",
+        "summary": "Updated the documentation for Jetpack Compose focus handling to correct API reference links for `captureFocus()` and `freeFocus()`, and reordered modifiers in the code snippet to place `.focusable()` after `.onFocusChanged()`, ensuring more accurate guidance for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_capture-and-release-focus.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/focus/focus-group\" target=\"_blank\">Group focus targets</a>",
+        "path": "develop/ui/compose/touch-input/focus/focus-group.md",
+        "summary": "Updated the Jetpack Compose focus group documentation to correct the order of the `focusProperties` and `focusGroup` modifiers in implementation steps and code snippets, ensuring `focusProperties` is applied before `focusGroup`. Additionally, updated tab row references to include `PrimaryTabRow` and `SecondaryTabRow`, and cleaned up several reference links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_focus-group.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/focus/focused-state\" target=\"_blank\">Indicate focus state</a>",
+        "path": "develop/ui/compose/touch-input/focus/focused-state.md",
+        "summary": "Updated the Jetpack Compose focus documentation to provide a complete, concrete code example of implementing a custom focus indication using a `DrawModifierNode` and an `IndicationNodeFactory`. This change matters because it replaces a high-level summary with a detailed, step-by-step implementation guide that correctly tracks `FocusInteraction` events to draw custom visual cues.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_focused-state.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/focus/react-to-focus\" target=\"_blank\">React to focus</a>",
+        "path": "develop/ui/compose/touch-input/focus/react-to-focus.md",
+        "summary": "The Compose focus documentation was updated to add the missing `.focusable()` modifier to the code example, ensuring the component can correctly receive and react to focus state changes. Additionally, a minor grammatical fix was made to the `isCaptured` property description.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_react-to-focus.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/focus/request-focus\" target=\"_blank\">Programmatically request focus</a>",
+        "path": "develop/ui/compose/touch-input/focus/request-focus.md",
+        "summary": "Updated the documentation for requesting focus in Jetpack Compose to reference the overloaded `requestFocus(FocusDirection)` method rather than the parameterless version, providing developers with more accurate API reference links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_request-focus.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/focus/testing-focus\" target=\"_blank\">Test focus navigation</a>",
+        "path": "develop/ui/compose/touch-input/focus/testing-focus.md",
+        "summary": "Added a placeholder comment '// Focus tests go here' inside the test class boilerplate of the testing-focus documentation to improve code clarity and structure.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_testing-focus.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/input-compatibility-on-large-screens\" target=\"_blank\">Input compatibility on large screens</a>",
+        "path": "develop/ui/compose/touch-input/input-compatibility-on-large-screens.md",
+        "summary": "Updated documentation references, API links, and code snippets across the input compatibility guide for large screens. Changes include correcting link anchors (such as for keyboard shortcuts, clickable modifiers, focus targets, and motion event APIs), removing obsolete experimental API annotations from code examples, and refining modifier ordering in Compose samples.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_input-compatibility-on-large-screens.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/commands\" target=\"_blank\">Handle keyboard actions</a>",
+        "path": "develop/ui/compose/touch-input/keyboard-input/commands.md",
+        "summary": "Updated the Jetpack Compose keyboard input documentation to correct API usage and behavior. The changes reorder the `.focusable()` modifier placement relative to key event handlers, fix the `onPreviewKeyEvent` implementation to trigger on `KeyEventType.KeyDown` rather than `KeyUp` for tab navigation, correct the name of the modifier from `onKeyPreviewEvent` to `onPreviewKeyEvent`, and fix broken reference links to ensure accurate developer guidance.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_commands.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/stylus-input\" target=\"_blank\">About stylus input</a>",
+        "path": "develop/ui/compose/touch-input/stylus-input.md",
+        "summary": "The stylus input documentation was updated to include a link to the LLM-friendly documentation index (`llms.txt`). Additionally, the prerequisites section was revised to accurately reference modern Jetpack Compose text field components (`TextField` and `BasicTextField`) instead of older view-based classes, better aligning the prerequisites with current Compose development practices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_stylus-input.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/stylus-input/stylus-input-in-text-fields\" target=\"_blank\">Android 14</a>",
+        "path": "develop/ui/compose/touch-input/stylus-input/stylus-input-in-text-fields.md",
+        "summary": "The documentation was updated to modernize the Compose setup instructions. It now recommends using the Compose BOM for dependency management, removes outdated compiler and JVM options no longer required by newer Compose compiler plugins, corrects the Material3 TextField reference link, and updates testing instructions to reference standard Gboard rather than the beta version.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_stylus-input-in-text-fields.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/touch-input/user-interactions/drag-and-drop\" target=\"_blank\">Drag and drop</a>",
+        "path": "develop/ui/compose/touch-input/user-interactions/drag-and-drop.md",
+        "summary": "Updated the Compose drag-and-drop documentation to correct the API name for `requestDragAndDropPermissions`, fix Kotlin reference links, and properly scope the `remember` block with the `activity` key when handling cross-app data. These updates ensure the provided code snippets are accurate and follow best practices for memory management.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_drag-and-drop.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/haptics/file-format\" target=\"_blank\">Android Haptic File Format</a>",
+        "path": "develop/ui/views/haptics/file-format.md",
+        "summary": "Added a new 'Tools' section to the haptic file format documentation, introducing the open-source `pcm2pwle` command-line tool. This matters for developers as it provides a direct way to convert raw pulse-code modulation (PCM) haptic waveforms into Android Haptic File Format XML files.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_file-format.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/layout/webapps/targeting\" target=\"_blank\">Support different screens in web apps</a>",
+        "path": "develop/ui/views/layout/webapps/targeting.md",
+        "summary": "Updated documentation links to point to current, active URLs on developer.chrome.com and web.dev, replacing deprecated html5rocks.com and older developer.google.com links. This ensures developers have access to up-to-date resources for responsive design and high-DPI images in WebViews.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_targeting.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/touch-and-input/input-compatibility-on-large-screens\" target=\"_blank\">Input compatibility on large screens</a>",
+        "path": "develop/ui/views/touch-and-input/input-compatibility-on-large-screens.md",
+        "summary": "This update fixes code snippet bugs—such as correcting incorrect directional focus assignments in views and fixing syntax in keyboard event handlers—while also updating various documentation links to use explicit Kotlin reference paths and anchor targets.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_input-compatibility-on-large-screens.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/xr/jetpack-xr-sdk/set-up-sdk\" target=\"_blank\">Set up the Jetpack XR SDK</a>",
+        "path": "develop/xr/jetpack-xr-sdk/set-up-sdk.md",
+        "summary": "Updated the Jetpack XR SDK setup guide to raise the required `compileSdk` to 36 or higher, restructured the library dependencies into a clarifying table detailing when to use each artifact, added the Android Extensions for XR dependency (`1.5.0`) directly to the core dependency code blocks for minified builds, and updated guidance around handling code shrinking with R8.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_set-up-sdk.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/licensing/client-side-verification\" target=\"_blank\">Adding Client-Side License Verification to Your App</a>",
+        "path": "google/play/licensing/client-side-verification.md",
+        "summary": "Fixed minor typographical errors in the client-side verification documentation, correcting 'the use can purchase' to 'the user can purchase' and changing 'an \"Retry\" button' to 'a \"Retry\" button'.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_client-side-verification.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/navigation/navigation-3/recipes/deeplinks-syntheticbackstack\" target=\"_blank\">Deep Link Synthetic BackStack Recipe</a>",
+        "path": "guide/navigation/navigation-3/recipes/deeplinks-syntheticbackstack.md",
+        "summary": "Updated documentation links to point to the correct GitHub repository paths instead of placeholder developer.android.com URLs. This ensures readers can successfully access the source code modules, utility functions, and deep link guides referenced in the recipe.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_deeplinks-syntheticbackstack.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/sign-in/credential-manager-troubleshooting-guide\" target=\"_blank\">Troubleshoot common Credential Manager errors</a>",
+        "path": "identity/sign-in/credential-manager-troubleshooting-guide.md",
+        "summary": "Updated the Credential Manager troubleshooting guide to expand on the causes and handling strategies for `GetCredentialProviderConfigurationException` and `CreateCredentialProviderConfigurationException`. The documentation now clarifies that these exceptions can be triggered by either a missing Gradle dependency or issues with Google Play services (such as being outdated or disabled on supported devices), and provides guidance on using `GoogleApiAvailability` and checking package versions instead of gating calls upfront.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_credential-manager-troubleshooting-guide.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/activity\" target=\"_blank\">Activity</a>",
+        "path": "jetpack/androidx/releases/activity.md",
+        "summary": "Released AndroidX Activity version 1.13.1, which includes a critical bug fix for `ComponentActivity.reportFullyDrawn()` to catch framework-thrown `SecurityException` while properly updating the `FullyDrawnReporter`. The documentation and dependency snippets have been updated to reflect this new stable release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_activity.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/room3\" target=\"_blank\">Room 3.0</a>",
+        "path": "jetpack/androidx/releases/room3.md",
+        "summary": "Released Room 3.1.0-rc01, introducing the new `OpenFailureHandler` API for handling database open and configuration failures. This release also delivers several key bug fixes and optimizations, including fixes for case-insensitive `@Relation` queries, multi-instance invalidation race conditions, concurrent modification issues on Kotlin/Native and Wasm, and optimized `@Upsert` handling using native SQLite features on supported API levels.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_room3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/releases/sqlite\" target=\"_blank\">Sqlite</a>",
+        "path": "jetpack/androidx/releases/sqlite.md",
+        "summary": "The SQLite Jetpack library documentation was updated to reflect the release of version 2.8.0-rc01, advancing the release candidate stage while moving away from the previous alpha version. Additionally, dependency declarations were expanded to include a comprehensive set of multiplatform and async artifacts (such as sqlite-async and sqlite-wasm variants for various architectures).",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_sqlite.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions\" target=\"_blank\">AndroidX releases</a>",
+        "path": "jetpack/androidx/versions.md",
+        "summary": "Android Jetpack library versions have been updated. Notable changes include activity updating to version 1.13.1, while room3 (3.1.0-rc01) and sqlite (2.8.0-rc01) have advanced to release candidate status, signaling increased stability ahead of stable releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_versions.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions/all-channel\" target=\"_blank\">Recent Release Notes</a>",
+        "path": "jetpack/androidx/versions/all-channel.md",
+        "summary": "Added release entries for December 18, 2026, including updates for Activity (v1.13.1), Room3 (v3.1.0-rc01), and Sqlite (v2.8.0-rc01). This keeps developers informed about the latest stable and release-candidate library versions available for integration.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_all-channel.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions/rc-channel\" target=\"_blank\">RC Releases</a>",
+        "path": "jetpack/androidx/versions/rc-channel.md",
+        "summary": "Added release candidate entries for Room3 (Version 3.1.0-rc01) and Sqlite (Version 2.8.0-rc01) under a new December 18, 2026 section, keeping developers informed of the latest stable-bound Jetpack library updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_rc-channel.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/jetpack/androidx/versions/stable-channel\" target=\"_blank\">Stable Releases</a>",
+        "path": "jetpack/androidx/versions/stable-channel.md",
+        "summary": "Added release notes for Activity Version 1.13.1 under the December 18, 2026 entry, documenting the latest stable Jetpack release for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_stable-channel.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/kotlin/multiplatform\" target=\"_blank\">Kotlin Multiplatform</a>",
+        "path": "kotlin/multiplatform.md",
+        "summary": "Updated the SQLite Jetpack library entry in the Kotlin Multiplatform readiness table to reflect a newer release date and version bump to 2.8.0-rc01, keeping developers informed on the latest stable and pre-release KMP-ready artifacts.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_multiplatform.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/kotlin/multiplatform/room\" target=\"_blank\">Optional SQLite Wrapper</a>",
+        "path": "kotlin/multiplatform/room.md",
+        "summary": "Updated the Room multiplatform library version from \"3.1.0-alpha04\" to \"3.1.0-rc01\" in the version catalog instructions. This update is important for developers as it shifts the dependency from an early alpha build to a release candidate, offering increased stability and the latest bug fixes for KMP projects.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_room.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/widgets/get_started\" target=\"_blank\">Get started with widgets</a>",
+        "path": "training/wearables/widgets/get_started.md",
+        "summary": "Added documentation for configuring tile compatibility mode by declaring `androidx.wear.tiles.action.BIND_TILE_PROVIDER` with the required major and minor schema version metadata entries (`1` and `600`). This ensures devices running renderers lower than 1.6 correctly ignore the service. Additionally, guidance was added on how to handle dual-service setups when maintaining a separate `TileService` alongside a widget.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_get_started.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/widgets/migration\" target=\"_blank\">Migrate from tiles to widgets</a>",
+        "path": "training/wearables/widgets/migration.md",
+        "summary": "Added documentation for declaring minimum tile schema versions (`tiles_schema_major_version` and `tiles_schema_minor_version`) in the manifest when using a single service setup for Wear OS widget migration. This ensures that devices running a renderer lower than 1.6 safely ignore the service rather than failing to render the tile.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/6c10ccf9_migration.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-18T15:10:48Z",
     "commit_hash": "0593ccc5",
     "entries": [

@@ -1,0 +1,13 @@
+diff --git a/docs/develop/ui/compose/glance/theme.md b/docs/develop/ui/compose/glance/theme.md
+index f4ab65e9..90d3ccdb 100644
+--- a/docs/develop/ui/compose/glance/theme.md
++++ b/docs/develop/ui/compose/glance/theme.md
+@@ -7,7 +7,7 @@ source: md.txt
+ > Documentation index: https://developer.android.com/develop/ui/compose/glance/llms.txt
+ 
+ Glance provides an API to manage the color theme. For other style attributes,
+-such as [`TextStyle`](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextStyle.md.txt), declare top-level variables.
++such as [`TextStyle`](https://developer.android.com/reference/kotlin/androidx/glance/text/TextStyle.md.txt), declare top-level variables.
+ 
+ ## Add colors
+ 

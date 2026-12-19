@@ -1,0 +1,345 @@
+diff --git a/docs/agents/skills/identity/restore-credentials/skill.md b/docs/agents/skills/identity/restore-credentials/skill.md
+index 92215337..c493b5d9 100644
+--- a/docs/agents/skills/identity/restore-credentials/skill.md
++++ b/docs/agents/skills/identity/restore-credentials/skill.md
+@@ -18,16 +18,16 @@ federated sign-in) and requires no UI changes to existing sign-in flows.
+ **Crucial:** This skill focuses exclusively on the Android client-side
+ integration. It does **not** implement the server-side cryptographic
+ validation logic. The developer must be reminded of this and the
+-[Points to inform the developer about](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#backend-guidelines) after implementation is done.
++**Backend Guidelines** after implementation is done.
+ 
+ ## Implementation Guidelines
+ 
+ When instructed to implement Restore Credentials on a developer's application,
+ remember the following:
+ 
+-1. Before the implementation, you **MUST** read and understand the [Two-Tier
+-   Restoration Architecture](https://developer.android.com/agents/skills/identity/restore-credentials/skill#two-tier-restoration-architecture) and review the [DOs and DON'Ts](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#dos-and-donts).
+-2. After the implementation, you **MUST** present the developer with the [Backend Guidelines](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#backend-guidelines) as a reminder for their backend setup. It is important that you remind the developer that they still have to implement the backend.
++1. Before the implementation, you **MUST** read and understand the **Two-Tier
++   Restoration Architecture** and review the **DOs and DON'Ts**.
++2. After the implementation, you **MUST** present the developer with the **Backend Guidelines** as a reminder for their backend setup. It is important that you remind the developer that they still have to implement the backend.
+ 
+ ## Two-Tier Restoration Architecture
+ 
+@@ -41,18 +41,26 @@ If `allowBackup` in the manifest is set to true, implement both. Otherwise, only
+ implement tier 2 (Foreground Restoration). Do **NOT** change the value of
+ `allowBackup` in the manifest.
+ 
+-If you added a `BackupAgent` to the app, you **MUST** also set
+-`android:fullBackupOnly="true"` in the manifest. Do **NOT** do this if there
+-already existed a `BackupAgent` in the app before your implementation.
++If you added a `BackupAgent` for Auto Backup, set
++`android:fullBackupOnly="true"` on `<application>`. Also add a `<property>`
++element (not `<meta-data>`) inside `<application>` with
++`android:name="android.app.backup.PROPERTY_USE_RESTRICTED_BACKUP_MODE"` and
++`android:value="false"`. This lets Android 16 (API level 36) and higher
++instantiate the app's custom `Application` and content providers. Do **NOT** add
++`android:fullBackupOnly="true"` if the app already has a key-value
++`BackupAgent`. On Android 15 and lower, Auto Backup always uses restricted
++mode. Guard casts on `applicationContext` and call
++`FirebaseApp.initializeApp(this)` before accessing FCM in
++`onRestoreFinished()`.
+ 
+ ## DOs and DON'Ts
+ 
+ **DO:**
+ 
+ - Do check `AndroidManifest.xml` for the value of allowBackup to determine what you have to implement.
+-- Do implement a fallback for createCredential: always try calling it first with `isCloudBackupEnabled` set to true. If an `E2eeUnavailableException` is thrown, catch it and retry the call with `isCloudBackupEnabled` set to `false`.
++- Do implement a fallback for `createCredential`: unless the developer explicitly instructs you to disable cloud backup for legal or compliance reasons, try calling it first with `isCloudBackupEnabled` set to `true`. If an `E2eeUnavailableException` is thrown, catch it and retry the call with `isCloudBackupEnabled` set to `false`.
+ - Do implement a `BackupAgent` (subclass of `android.app.backup.BackupAgent`) if `allowBackup` is true in the manifest.
+-- Do set `android:fullBackupOnly="true"` in the manifest if you added a `BackupAgent` to the app.
++- If you added a `BackupAgent` for Auto Backup, set `android:fullBackupOnly="true"` on `<application>`. Also add a `<property>` element setting `android.app.backup.PROPERTY_USE_RESTRICTED_BACKUP_MODE` to `"false"`.
+ - Call `clearCredentialState()` when the user signs out. This is a mandatory security measure to log the user out fully.
+ - Do attempt to get the restore key on the first launch of the app on a new device and also within the `BackupAgent.onRestoreFinished()` callback if your app uses it.
+ - Do ensure that a restore credential is created even if the user is already logged in.
+@@ -60,7 +68,7 @@ already existed a `BackupAgent` in the app before your implementation.
+ - Do restore notifications in the `BackupAgent` if your app uses them. (For example capture and send FCM token to backend)
+ - Do ensure that if you implement mock network requests or stubs, you replace all placeholders with valid, properly formatted JSON payloads for the credential requests.
+ - Do encapsulate credential creation and retrieval into their own dedicated functions. Because credential creation must be called in multiple places (sign-up, sign-in) and retrieval across multiple tiers (`BackupAgent` and Launcher `Activity`), this prevents code duplication.
+-- Do remind the developer of the [critical guidelines](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#implementation-guide) for implementing the backend once you're done with the implementation.
++- Do remind the developer of the critical **Backend Guidelines** for implementing the backend once you're done with the implementation.
+ - Do generate a separate restore key for each application if the organization has multiple apps with different package names, as a restore key is tied to a unique application package name.
+ 
+ **DON'T:**
+@@ -76,7 +84,7 @@ already existed a `BackupAgent` in the app before your implementation.
+ 
+ Implement the Android client-side code by using the following guide. Follow it
+ **step-by-step** and don't implement any backend functionality, only remind
+-the user of the [Backend Guidelines](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#backend-guidelines) once you're done.
++the developer of the **Backend Guidelines** once you're done.
+ 
+ ## Version compatibility
+ 
+@@ -91,8 +99,8 @@ gracefully to standard sign-in.
+ 
+ ## Prerequisites
+ 
+-Set up a WebAuthn [relying party server](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#backend-guidelines) similar to a [passkeys](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#dos-and-donts) relying
+-party server. If you already operate a WebAuthn [server](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#two-tier-restoration-architecture) for
++Set up a WebAuthn [relying party server](https://developer.android.com/identity/credential-manager.md.txt#authentication-terminology) similar to a [passkeys](https://developer.android.com/identity/passkeys.md.txt) relying
++party server. If you already operate a WebAuthn [server](https://developers.google.com/identity/passkeys/developer-guides/server-introduction) for
+ passkeys, you can reuse the same cryptographic verification library and
+ endpoints for restore keys while applying the [server-side architecture and key
+ lifecycle guidelines](https://developer.android.com/agents/skills/identity/restore-credentials/skill#server-side-guidelines).
+@@ -140,7 +148,7 @@ Check your `AndroidManifest.xml` for [`android:allowBackup`](https://developer.a
+ 
+ | `android:allowBackup` in `AndroidManifest.xml` | Required restoration tiers | Manifest configuration rules |
+ |---|---|---|
+-| `android:allowBackup="true"` (default) | Implement both Tier 1 (`BackupAgent`) and Tier 2 (`Activity.onCreate()`) | If you add a new `BackupAgent` subclass to an app that didn't previously define one, also set `android:fullBackupOnly="true"` in `<application>` to preserve Auto Backup behavior. |
++| `android:allowBackup="true"` (default) | Implement both Tier 1 (`BackupAgent`) and Tier 2 (`Activity.onCreate()`) | If you add a new `BackupAgent` subclass for Auto Backup, set `android:fullBackupOnly="true"` and configure `PackageManager.PROPERTY_USE_RESTRICTED_BACKUP_MODE` as `"false"` inside `<application>` (see Tier 1 manifest configuration). |
+ | `android:allowBackup="false"` | Implement Tier 2 (`Activity.onCreate()`) only | Don't change `android:allowBackup` to `"true"` and don't register a `BackupAgent` if your app intentionally disables app data backup. |
+ 
+ > [!IMPORTANT]
+@@ -153,6 +161,7 @@ which interacts with Restore Credentials in the following ways:
+ 
+ - **Restore key transfer (`allowBackup` independent)** : Google Play services transfers the `RestoreCredential` key pair using end-to-end encrypted cloud backup or local D2D transfer regardless of whether `android:allowBackup` is `true` or `false`. For D2D transfers, the restore key always transfers; for cloud backups, the only condition under which it doesn't transfer is when the user has opted out of cloud backup in Android Settings or lacks encrypted backup enrollment.
+ - **Android Studio Backup and Restore testing** : Testing the **Cloud** backup type in Android Studio's Backup and Restore tool requires `android:allowBackup="true"`, whereas **Device to Device** testing works regardless of `allowBackup`.
++- **Excluding raw auth tokens from backup and transfer** : Exclude files containing raw session tokens or hardware-bound `AndroidKeyStore` ciphertext so stale or undecryptable tokens aren't copied to the new device. Store them in [`Context.getNoBackupFilesDir()`](https://developer.android.com/reference/android/content/Context.md.txt#getNoBackupFilesDir()), or configure `<exclude>` rules. On Android 12 (API level 31) and higher, add them under both `<cloud-backup>` and `<device-transfer>` in the XML file referenced by `android:dataExtractionRules`. On Android 11 (API level 30) and lower, add them in the XML file referenced by `android:fullBackupContent`. For apps targeting Android 12 and higher, `android:allowBackup="false"` disables cloud backup without disabling D2D transfers on devices from some manufacturers. See [Auto Backup exclusions](https://developer.android.com/identity/data/autobackup.md.txt).
+ 
+ ## Overview
+ 
+@@ -160,10 +169,10 @@ The following steps summarize the high-level workflow for implementing Restore
+ Credentials across your client app and backend server:
+ 
+ 1. [**Create a restore key**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#create-restore-key):
+-   1. [**Instantiate Credential Manager**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#implementation-guide): Create a `CredentialManager` object.
+-   2. [**Get credential creation options from your app server**](https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API): Fetch WebAuthn `PublicKeyCredentialCreationOptions` JSON from your server.
+-   3. [**Create the restore key**](https://w3c.github.io/webauthn/#dictdef-publickeycredentialcreationoptionsjson): Call `createCredential()` (encapsulated in a dedicated helper across sign-in and `Activity.onCreate()`) with `isCloudBackupEnabled = true` and fall back to `isCloudBackupEnabled = false` if `E2eeUnavailableException` is thrown.
+-   4. [**Handle the credential creation response**](https://w3c.github.io/webauthn/#dictdef-publickeycredentialrequestoptionsjson): Send `CreateRestoreCredentialResponse.responseJson` to your app server, and record your local sync marker in [`Context.getNoBackupFilesDir()`](https://developer.android.com/reference/android/content/Context.md.txt#getNoBackupFilesDir()) after your server confirms persistence.
++   1. [**Instantiate Credential Manager**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#instantiate-credential): Create a `CredentialManager` object.
++   2. [**Get credential creation options from your app server**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#get-credential): Fetch WebAuthn `PublicKeyCredentialCreationOptions` JSON from your server.
++   3. [**Create the restore key**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#create-restore): Call `createCredential()` (encapsulated in a dedicated helper across sign-in and `Activity.onCreate()`) with `isCloudBackupEnabled = true` and fall back to `isCloudBackupEnabled = false` if `E2eeUnavailableException` is thrown.
++   4. [**Handle the credential creation response**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#handle-credential): Send `CreateRestoreCredentialResponse.responseJson` to your app server, and record your local sync marker in [`Context.getNoBackupFilesDir()`](https://developer.android.com/reference/android/content/Context.md.txt#getNoBackupFilesDir()) after your server confirms persistence.
+ 2. [**Sign in with a restore key**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#sign-restore):
+    1. [**Get credential retrieval options from your app server**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#get-credential-retrieval): Fetch unauthenticated WebAuthn `PublicKeyCredentialRequestOptions` JSON from your server.
+    2. [**Get the restore key**](https://developer.android.com/agents/skills/identity/restore-credentials/skill.md.txt#get-restore): Call `getCredential()` through a shared retrieval helper synchronously in `BackupAgent.onRestoreFinished()` (Tier 1, recommended) and as a fallback on first launch in `Activity.onCreate()` (Tier 2).
+@@ -273,13 +282,16 @@ a knowledge-factor screen lock:
+ // requestJson contains the credential creation options sent by the server
+ val createRestoreRequest = CreateRestoreCredentialRequest(requestJson)
+ val response = try {
+-    credentialManager.createCredential(context, createRestoreRequest)
++    credentialManager.createCredential(
++        context,
++        createRestoreRequest,
++    ) as CreateRestoreCredentialResponse
+ } catch (e: E2eeUnavailableException) {
+     // Fall back to local device-to-device (D2D) restore if cloud E2EE is unavailable
+     credentialManager.createCredential(
+         context,
+         CreateRestoreCredentialRequest(requestJson, isCloudBackupEnabled = false),
+-    )
++    ) as CreateRestoreCredentialResponse
+ }
+ ```
+ 
+@@ -370,44 +382,80 @@ Encapsulate credential retrieval in a shared `suspend` function (such as
+ `Activity.onCreate()` (Tier 2):
+ 
+ ```kotlin
+-    suspend fun getRestoreKey(
+-        fetchAuthenticationJson: () -> String,
+-    ) {
+-        // Fetch the options required to get the restore key
+-        val authenticationJson = fetchAuthenticationJson()
+-
+-        // Create the GetRestoreCredentialOption object
+-        val options = GetRestoreCredentialOption(authenticationJson)
+-        val getRequest = GetCredentialRequest(listOf(options))
+-
+-        try {
+-            val response = credentialManager.getCredential(context, getRequest)
+-
+-            // Type-check and extract the restore credential
+-            val credential = response.credential
+-            if (credential is RestoreCredential) {
+-                val responseJson = credential.authenticationResponseJson
+-            }
+-        } catch (e: NoCredentialException) {
+-            // No restore key is present on this device
++suspend fun getRestoreKey(
++    context: Context,
++    credentialManager: CredentialManager,
++    fetchAuthenticationJson: suspend () -> String,
++): String? {
++    // Fetch the options required to get the restore key
++    val authenticationJson = fetchAuthenticationJson()
++
++    // Create the GetRestoreCredentialOption object
++    val options = GetRestoreCredentialOption(authenticationJson)
++    val getRequest = GetCredentialRequest(listOf(options))
++
++    return try {
++        val response = credentialManager.getCredential(context, getRequest)
++
++        // Type-check and extract the restore credential
++        val credential = response.credential
++        if (credential is RestoreCredential) {
++            credential.authenticationResponseJson
++        } else {
++            null
+         }
++    } catch (e: NoCredentialException) {
++        // No restore key is present on this device
++        null
+     }
++}
+ 
+ class MyBackupAgent : BackupAgent() {
++    // Required abstract methods; unused when android:fullBackupOnly="true"
++    override fun onBackup(
++        oldState: ParcelFileDescriptor?,
++        data: BackupDataOutput?,
++        newState: ParcelFileDescriptor?,
++    ) = Unit
++
++    override fun onRestore(
++        data: BackupDataInput?,
++        appVersionCode: Int,
++        newState: ParcelFileDescriptor?,
++    ) = Unit
+ 
+     override fun onRestoreFinished() {
+         super.onRestoreFinished()
+         val credentialManager = CredentialManager.create(this)
+-        val restoreFunctions = RestoreCredentialsFunctions(this, credentialManager)
+ 
+         runBlocking(Dispatchers.IO) {
+-            restoreFunctions.getRestoreKey(
+-                fetchAuthenticationJson = {
+-                    /* Fetch challenge JSON from server */ ""
++            try {
++                // Stay well under Android's 30-second restoreFinished timeout;
++                // use cancellable suspend calls or <= 15-second HTTP client timeouts
++                withTimeoutOrNull(15_000L) {
++                    val responseJson = getRestoreKey(
++                        context = this@MyBackupAgent,
++                        credentialManager = credentialManager,
++                        fetchAuthenticationJson = { fetchAuthenticationJsonFromServer() },
++                    )
++                    if (responseJson != null) {
++                        verifyRestoreResponseOnServer(responseJson)
++                    }
+                 }
+-            )
++            } catch (e: Exception) {
++                // Log and let Tier 2 foreground fallback retry on first app launch
++            }
+         }
+     }
++
++    private suspend fun fetchAuthenticationJsonFromServer(): String {
++        // Replace with a call to your backend for WebAuthn request options JSON
++        return ""
++    }
++
++    private suspend fun verifyRestoreResponseOnServer(responseJson: String) {
++        // Replace with a call to verify the assertion and persist the session
++    }
+ }
+ ```
+ 
+@@ -431,18 +479,45 @@ val responseJson: String? = when (val credential = response.credential) {
+ #### Tier 1: Background restoration in BackupAgent.onRestoreFinished
+ 
+ If `android:allowBackup="true"` (recommended), implement [`BackupAgent`](https://developer.android.com/reference/android/app/backup/BackupAgent.md.txt)
+-(such as `MyBackupAgent` in the preceding snippet) and invoke `getRestoreKey()`
++(such as `MyBackupAgent` in the preceding snippet) and call `getRestoreKey()`
+ inside [`onRestoreFinished()`](https://developer.android.com/reference/android/app/backup/BackupAgent.md.txt#onRestoreFinished()). Don't put Restore Credentials retrieval
+-inside `onRestore()`, which runs only for legacy key-value backups, whereas
+-`onRestoreFinished()` runs reliably after any backup restore.
+-
+-> [!IMPORTANT]
+-> **Important:** `BackupAgent.onRestoreFinished()` is a synchronous lifecycle callback. Because `credentialManager.getCredential()` is a `suspend` function, you must block synchronously (for example, using `runBlocking(Dispatchers.IO)` with a timeout) until credential retrieval, backend verification, and push token registration complete. Don't launch an asynchronous fire-and-forget coroutine, because Android can destroy the `BackupAgent` process as soon as `onRestoreFinished()` returns.
++inside `onRestore()`, which runs only for legacy key-value backups.
++
++Account for the following `onRestoreFinished()` requirements:
++
++- **Block synchronously within the 30-second timeout** : `onRestoreFinished()` is a synchronous callback with a default 30-second system timeout; exceeding it can cancel restore and clear restored app data. Because `credentialManager.getCredential()` is a `suspend` function, block synchronously with a shorter timeout (for example, `runBlocking(Dispatchers.IO)` with `withTimeoutOrNull(15_000L)`) until credential retrieval, backend verification, session persistence, and push token registration complete. Don't launch fire-and-forget coroutines, because Android can destroy the `BackupAgent` process as soon as `onRestoreFinished()` returns.
++- **Empty app backups can skip `onRestoreFinished()`** : Android invokes `onRestoreFinished()` only when a non-empty app backup is restored. If `data_extraction_rules.xml` excludes all files or a custom key-value `BackupAgent` has no backed-up entities, Android can skip restoring app data and calling `onRestoreFinished()`. Your restore key still transfers through Google Play services, so implement Tier 2 (`Activity.onCreate()`) as a fallback.
++- **Don't initialize `WebView` or `CookieManager` here** : Restore and persist your native app session inside `onRestoreFinished()`, and inject fresh web cookies through `CookieManager` right before calling `webView.loadUrl()` in your foreground UI.
++
++If you add a new `BackupAgent` for Auto Backup,
++configure `<application>` in `AndroidManifest.xml` as follows:
++
++```xml
++<application
++    android:allowBackup="true"
++    android:backupAgent=".MyBackupAgent"
++    android:fullBackupOnly="true">
++    <property
++        android:name="android.app.backup.PROPERTY_USE_RESTRICTED_BACKUP_MODE"
++        android:value="false" />
++</application>
++```
+ 
+-If you add a new `BackupAgent` to an app that previously relied on default Auto Backup (`android:allowBackup="true"`), add `android:fullBackupOnly="true"` to the `<application>` element in `AndroidManifest.xml` so Android continues performing full file backups. Don't add `android:fullBackupOnly="true"` if your app already had an existing custom `BackupAgent`.
++- Set `android:fullBackupOnly="true"` so Android continues performing file Auto Backup rather than switching to legacy key-value backup (don't set this attribute if your app already had an existing custom key-value `BackupAgent`).
++- Add a `<property>` element (not `<meta-data>`, which the system ignores) for [`PackageManager.PROPERTY_USE_RESTRICTED_BACKUP_MODE`](https://developer.android.com/reference/android/content/pm/PackageManager.md.txt#PROPERTY_USE_RESTRICTED_BACKUP_MODE) set to `"false"` so Android 16 (API level 36) and higher opts your app out of restricted backup mode, instantiating your declared `Application` subclass and initializing content providers. Verify that your `Application.onCreate()` logic and background tasks don't modify files being backed up or fail on partially restored state.
+ 
+-> [!IMPORTANT]
+-> **Important:** Push notifications aren't automatically restored when a restore key is retrieved. Inside `BackupAgent.onRestoreFinished()` (or immediately after Tier 2 sign-in), fetch a fresh Firebase Cloud Messaging (FCM) registration token (for example, `FirebaseMessaging.getInstance().token.await()`) and register it with your backend so background notifications resume before the user opens the app.
++> [!CAUTION]
++> **Caution:** On Android 15 (API level 35) and lower, Auto Backup always runs in restricted backup mode even when `PROPERTY_USE_RESTRICTED_BACKUP_MODE` is `"false"`. On those API levels, the system instantiates the base `Application` class and skips `ContentProvider` initialization (including Firebase and Jetpack App Startup). Inside `BackupAgent.onRestoreFinished()`, check the instance type before casting `applicationContext` to your custom `Application` subclass (for example, `applicationContext as? MyApplication`) and avoid relying on same-app content providers.
++
++Push notifications aren't automatically restored when a restore key is
++retrieved. Inside `BackupAgent.onRestoreFinished()` (or immediately after Tier 2
++sign-in), fetch a fresh Firebase Cloud Messaging (FCM) registration token and
++register it with your backend so background notifications resume before the user
++opens the app. When Auto Backup runs on Android 15 and lower---or on Android 16
++and higher without opting out of restricted mode---`FirebaseInitProvider` doesn't
++run automatically. Call `FirebaseApp.initializeApp(this)` before
++`FirebaseMessaging.getInstance().token.await()`. The `.await()` extension
++requires `kotlinx-coroutines-play-services`.
+ 
+ #### Tier 2: Foreground fallback in launcher Activity.onCreate
+ 
+@@ -503,11 +578,21 @@ clear** on sign-out:
+ 
+ ```kotlin
+ // Clear active credential provider session state
+-credentialManager.clearCredentialState(ClearCredentialStateRequest())
++try {
++    credentialManager.clearCredentialState(ClearCredentialStateRequest())
++} catch (e: ClearCredentialException) {
++    // Log or handle if no credential provider is active; still clear the restore key below
++}
+ 
+ // When the user logs out, delete the restore key
+-val clearRequest = ClearCredentialStateRequest(TYPE_CLEAR_RESTORE_CREDENTIAL)
+-val response = credentialManager.clearCredentialState(clearRequest)
++try {
++    val clearRequest = ClearCredentialStateRequest(
++        ClearCredentialStateRequest.TYPE_CLEAR_RESTORE_CREDENTIAL,
++    )
++    credentialManager.clearCredentialState(clearRequest)
++} catch (e: ClearCredentialException) {
++    // Log or handle failure to clear the restore key
++}
+ ```
+ 
+ Removing a Google Account from Android system settings doesn't clear your app's
+@@ -592,11 +677,13 @@ developer as a reminder after the client-side implementation is complete.**
+   generating mock data or formatting the `requestJson`
+   (`PublicKeyCredentialCreationOptionsJSON`) and `authenticationJson` payloads.
+ 
+-- [MDN Web Authentication API Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API): Mozilla Developer Network
+-  guide and reference for WebAuthn APIs
++- [MDN Web Authentication API Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API): Mozilla
++  Developer Network guide and reference for WebAuthn APIs.
+ 
+-- [W3C `PublicKeyCredentialCreationOptionsJSON`](https://w3c.github.io/webauthn/#dictdef-publickeycredentialcreationoptionsjson): Data structure definition
+-  for WebAuthn credential creation requests in JSON format.
++- [W3C `PublicKeyCredentialCreationOptionsJSON`](https://w3c.github.io/webauthn/#dictdef-publickeycredentialcreationoptionsjson): Data
++  structure definition for WebAuthn credential creation requests in JSON
++  format.
+ 
+-- [W3C `PublicKeyCredentialRequestOptionsJSON`](https://w3c.github.io/webauthn/#dictdef-publickeycredentialrequestoptionsjson): Data structure definition
+-  for WebAuthn authentication or assertion requests in JSON format.
+\ No newline at end of file
++- [W3C `PublicKeyCredentialRequestOptionsJSON`](https://w3c.github.io/webauthn/#dictdef-publickeycredentialrequestoptionsjson): Data
++  structure definition for WebAuthn authentication or assertion requests in
++  JSON format.
+\ No newline at end of file

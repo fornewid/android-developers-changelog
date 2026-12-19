@@ -1,0 +1,13 @@
+diff --git a/docs/kotlin/multiplatform/room.md b/docs/kotlin/multiplatform/room.md
+index 99e00c66..e9ce50bc 100644
+--- a/docs/kotlin/multiplatform/room.md
++++ b/docs/kotlin/multiplatform/room.md
+@@ -21,7 +21,7 @@ Define the dependencies in the `libs.versions.toml` file:
+ 
+ ```toml
+ [versions]
+-room3 = "3.1.0-alpha04"
++room3 = "3.1.0-rc01"
+ sqlite = "2.7.1"
+ ksp = "<kotlinCompatibleKspVersion>"
+ 

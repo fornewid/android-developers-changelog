@@ -1,0 +1,192 @@
+diff --git a/docs/jetpack/androidx/releases/room3.md b/docs/jetpack/androidx/releases/room3.md
+index 07cadefa..390aa50b 100644
+--- a/docs/jetpack/androidx/releases/room3.md
++++ b/docs/jetpack/androidx/releases/room3.md
+@@ -12,7 +12,7 @@ The Room persistence library provides an abstraction layer over SQLite to allow
+ 
+ | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
+ |---|---|---|---|---|
+-| November 18, 2026 | [3.0.3](https://developer.android.com/jetpack/androidx/releases/room3.md.txt#3.0.3) | - | - | [3.1.0-alpha04](https://developer.android.com/jetpack/androidx/releases/room3.md.txt#3.1.0-alpha04) |
++| December 18, 2026 | [3.0.3](https://developer.android.com/jetpack/androidx/releases/room3.md.txt#3.0.3) | [3.1.0-rc01](https://developer.android.com/jetpack/androidx/releases/room3.md.txt#3.1.0-rc01) | - | - |
+ 
+ ## Declaring dependencies
+ 
+@@ -31,6 +31,74 @@ dependencies {
+ 
+     implementation("androidx.room3:room3-runtime:$room_version")
+     ksp("androidx.room3:room3-compiler:$room_version")
++    implementation("androidx.room3:room3-common-iosarm64:3.0.3")
++    implementation("androidx.room3:room3-common-iossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-common-js:3.0.3")
++    implementation("androidx.room3:room3-common-jvm:3.0.3")
++    implementation("androidx.room3:room3-common-linuxarm64:3.0.3")
++    implementation("androidx.room3:room3-common-linuxx64:3.0.3")
++    implementation("androidx.room3:room3-common-macosarm64:3.0.3")
++    implementation("androidx.room3:room3-common-tvosarm64:3.0.3")
++    implementation("androidx.room3:room3-common-tvossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-common-wasm-js:3.0.3")
++    implementation("androidx.room3:room3-common-watchosarm64:3.0.3")
++    implementation("androidx.room3:room3-common-watchosdevicearm64:3.0.3")
++    implementation("androidx.room3:room3-common-watchossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-migration-iosarm64:3.0.3")
++    implementation("androidx.room3:room3-migration-iossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-migration-js:3.0.3")
++    implementation("androidx.room3:room3-migration-jvm:3.0.3")
++    implementation("androidx.room3:room3-migration-linuxarm64:3.0.3")
++    implementation("androidx.room3:room3-migration-linuxx64:3.0.3")
++    implementation("androidx.room3:room3-migration-macosarm64:3.0.3")
++    implementation("androidx.room3:room3-migration-tvosarm64:3.0.3")
++    implementation("androidx.room3:room3-migration-tvossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-migration-wasm-js:3.0.3")
++    implementation("androidx.room3:room3-migration-watchosarm64:3.0.3")
++    implementation("androidx.room3:room3-migration-watchosdevicearm64:3.0.3")
++    implementation("androidx.room3:room3-migration-watchossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-paging-android:3.0.3")
++    implementation("androidx.room3:room3-paging-iosarm64:3.0.3")
++    implementation("androidx.room3:room3-paging-iossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-paging-js:3.0.3")
++    implementation("androidx.room3:room3-paging-jvm:3.0.3")
++    implementation("androidx.room3:room3-paging-linuxarm64:3.0.3")
++    implementation("androidx.room3:room3-paging-linuxx64:3.0.3")
++    implementation("androidx.room3:room3-paging-macosarm64:3.0.3")
++    implementation("androidx.room3:room3-paging-tvosarm64:3.0.3")
++    implementation("androidx.room3:room3-paging-tvossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-paging-wasm-js:3.0.3")
++    implementation("androidx.room3:room3-paging-watchosarm64:3.0.3")
++    implementation("androidx.room3:room3-paging-watchosdevicearm64:3.0.3")
++    implementation("androidx.room3:room3-paging-watchossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-runtime-android:3.0.3")
++    implementation("androidx.room3:room3-runtime-iosarm64:3.0.3")
++    implementation("androidx.room3:room3-runtime-iossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-runtime-js:3.0.3")
++    implementation("androidx.room3:room3-runtime-jvm:3.0.3")
++    implementation("androidx.room3:room3-runtime-linuxarm64:3.0.3")
++    implementation("androidx.room3:room3-runtime-linuxx64:3.0.3")
++    implementation("androidx.room3:room3-runtime-macosarm64:3.0.3")
++    implementation("androidx.room3:room3-runtime-tvosarm64:3.0.3")
++    implementation("androidx.room3:room3-runtime-tvossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-runtime-wasm-js:3.0.3")
++    implementation("androidx.room3:room3-runtime-watchosarm64:3.0.3")
++    implementation("androidx.room3:room3-runtime-watchosdevicearm64:3.0.3")
++    implementation("androidx.room3:room3-runtime-watchossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-testing-android:3.0.3")
++    implementation("androidx.room3:room3-testing-iosarm64:3.0.3")
++    implementation("androidx.room3:room3-testing-iossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-testing-js:3.0.3")
++    implementation("androidx.room3:room3-testing-jvm:3.0.3")
++    implementation("androidx.room3:room3-testing-linuxarm64:3.0.3")
++    implementation("androidx.room3:room3-testing-linuxx64:3.0.3")
++    implementation("androidx.room3:room3-testing-macosarm64:3.0.3")
++    implementation("androidx.room3:room3-testing-tvosarm64:3.0.3")
++    implementation("androidx.room3:room3-testing-tvossimulatorarm64:3.0.3")
++    implementation("androidx.room3:room3-testing-wasm-js:3.0.3")
++    implementation("androidx.room3:room3-testing-watchosarm64:3.0.3")
++    implementation("androidx.room3:room3-testing-watchosdevicearm64:3.0.3")
++    implementation("androidx.room3:room3-testing-watchossimulatorarm64:3.0.3")
+ }
+ ```
+ 
+@@ -43,6 +111,74 @@ dependencies {
+     implementation "androidx.room3:room3-runtime:$room_version"
+ 
+     ksp "androidx.room3:room3-compiler:$room_version"
++    implementation "androidx.room3:room3-common-iosarm64:3.0.3"
++    implementation "androidx.room3:room3-common-iossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-common-js:3.0.3"
++    implementation "androidx.room3:room3-common-jvm:3.0.3"
++    implementation "androidx.room3:room3-common-linuxarm64:3.0.3"
++    implementation "androidx.room3:room3-common-linuxx64:3.0.3"
++    implementation "androidx.room3:room3-common-macosarm64:3.0.3"
++    implementation "androidx.room3:room3-common-tvosarm64:3.0.3"
++    implementation "androidx.room3:room3-common-tvossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-common-wasm-js:3.0.3"
++    implementation "androidx.room3:room3-common-watchosarm64:3.0.3"
++    implementation "androidx.room3:room3-common-watchosdevicearm64:3.0.3"
++    implementation "androidx.room3:room3-common-watchossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-migration-iosarm64:3.0.3"
++    implementation "androidx.room3:room3-migration-iossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-migration-js:3.0.3"
++    implementation "androidx.room3:room3-migration-jvm:3.0.3"
++    implementation "androidx.room3:room3-migration-linuxarm64:3.0.3"
++    implementation "androidx.room3:room3-migration-linuxx64:3.0.3"
++    implementation "androidx.room3:room3-migration-macosarm64:3.0.3"
++    implementation "androidx.room3:room3-migration-tvosarm64:3.0.3"
++    implementation "androidx.room3:room3-migration-tvossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-migration-wasm-js:3.0.3"
++    implementation "androidx.room3:room3-migration-watchosarm64:3.0.3"
++    implementation "androidx.room3:room3-migration-watchosdevicearm64:3.0.3"
++    implementation "androidx.room3:room3-migration-watchossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-paging-android:3.0.3"
++    implementation "androidx.room3:room3-paging-iosarm64:3.0.3"
++    implementation "androidx.room3:room3-paging-iossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-paging-js:3.0.3"
++    implementation "androidx.room3:room3-paging-jvm:3.0.3"
++    implementation "androidx.room3:room3-paging-linuxarm64:3.0.3"
++    implementation "androidx.room3:room3-paging-linuxx64:3.0.3"
++    implementation "androidx.room3:room3-paging-macosarm64:3.0.3"
++    implementation "androidx.room3:room3-paging-tvosarm64:3.0.3"
++    implementation "androidx.room3:room3-paging-tvossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-paging-wasm-js:3.0.3"
++    implementation "androidx.room3:room3-paging-watchosarm64:3.0.3"
++    implementation "androidx.room3:room3-paging-watchosdevicearm64:3.0.3"
++    implementation "androidx.room3:room3-paging-watchossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-runtime-android:3.0.3"
++    implementation "androidx.room3:room3-runtime-iosarm64:3.0.3"
++    implementation "androidx.room3:room3-runtime-iossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-runtime-js:3.0.3"
++    implementation "androidx.room3:room3-runtime-jvm:3.0.3"
++    implementation "androidx.room3:room3-runtime-linuxarm64:3.0.3"
++    implementation "androidx.room3:room3-runtime-linuxx64:3.0.3"
++    implementation "androidx.room3:room3-runtime-macosarm64:3.0.3"
++    implementation "androidx.room3:room3-runtime-tvosarm64:3.0.3"
++    implementation "androidx.room3:room3-runtime-tvossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-runtime-wasm-js:3.0.3"
++    implementation "androidx.room3:room3-runtime-watchosarm64:3.0.3"
++    implementation "androidx.room3:room3-runtime-watchosdevicearm64:3.0.3"
++    implementation "androidx.room3:room3-runtime-watchossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-testing-android:3.0.3"
++    implementation "androidx.room3:room3-testing-iosarm64:3.0.3"
++    implementation "androidx.room3:room3-testing-iossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-testing-js:3.0.3"
++    implementation "androidx.room3:room3-testing-jvm:3.0.3"
++    implementation "androidx.room3:room3-testing-linuxarm64:3.0.3"
++    implementation "androidx.room3:room3-testing-linuxx64:3.0.3"
++    implementation "androidx.room3:room3-testing-macosarm64:3.0.3"
++    implementation "androidx.room3:room3-testing-tvosarm64:3.0.3"
++    implementation "androidx.room3:room3-testing-tvossimulatorarm64:3.0.3"
++    implementation "androidx.room3:room3-testing-wasm-js:3.0.3"
++    implementation "androidx.room3:room3-testing-watchosarm64:3.0.3"
++    implementation "androidx.room3:room3-testing-watchosdevicearm64:3.0.3"
++    implementation "androidx.room3:room3-testing-watchossimulatorarm64:3.0.3"
+ }
+ ```
+ 
+@@ -124,6 +260,28 @@ for more information.
+ 
+ ## Version 3.1
+ 
++### Version 3.1.0-rc01
++
++December 18, 2026
++
++`androidx.room3:room3-*:3.1.0-rc01` is released. Version 3.1.0-rc01 contains [these commits](https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..e722ce8edaf15e88f884a0272c515fbacbc7355e/room3).
++
++**API Changes**
++
++- Added `OpenFailureHandler` and `RoomDatabase.Builder.setOpenFailureHandler` to handle initial database open and configuration failures. ([I274a4](https://android-review.googlesource.com/#/q/I274a476322b5ad7b9bdb5ceea0bfedf48cc09741), [b/584839874](https://issuetracker.google.com/issues/584839874))
++
++**Bug Fixes**
++
++- Fixed `@Relation` queries dropping related rows when the key column uses `ColumnInfo.NOCASE` collation and stored values differ in ASCII case. ([Iaeaca](https://android-review.googlesource.com/#/q/Iaeaca40e20d03363b55466a39d7d6d3e858ba0ab), [b/326258556](https://issuetracker.google.com/issues/326258556))
++- Fixed race conditions in multi-instance invalidation where writes occurring immediately after opening a database could fail to broadcast table invalidations to other instances. ([I9626a](https://android-review.googlesource.com/#/q/I9626a3d67d9ea77b8b96f2f5aad1271b4982c713))
++- Fixed a `ConcurrentModificationException` on Kotlin/Native and Kotlin/Wasm when querying more than 999 parent rows with a non-collection `@Relation`. ([Iacee5](https://android-review.googlesource.com/#/q/Iacee5c0cbc246398c6cb3982e542c02c336a4ed9), [b/587465335](https://issuetracker.google.com/issues/587465335))
++- Fixed an issue where cached prepared statements could be evicted and closed while still in use, such as in DAO queries with many `@Relation` chunks. ([Ie3c60](https://android-review.googlesource.com/#/q/Ie3c600e0d17ac63356728d35157b49ce845fe877), [b/590820329](https://issuetracker.google.com/issues/590820329))
++- Auto-migrations that add an index to an existing table now create the index directly instead of recreating the table. ([I7a8e9](https://android-review.googlesource.com/#/q/I7a8e9773f4ed0817e693629fff141455193f78fb))
++- Optimized `@Upsert` DAO functions on SQLite 3.24.0 and newer (such as Android API 30+ and `BundledSQLiteDriver`) to use native `INSERT ... ON CONFLICT` statements instead of constraint-exception fallbacks (`ON CONFLICT DO UPDATE` for non-returning functions and `ON CONFLICT DO NOTHING` for row-ID-returning functions). On SQLite 3.24.0+, `@Upsert` conflicts on secondary `UNIQUE` indices with a new primary key now throw `SQLiteException` instead of being ignored or returning `-1`. ([Ia8cd5](https://android-review.googlesource.com/#/q/Ia8cd54acbfc8033d2b5be025ecd5e7b57b27870b), [I6f239](https://android-review.googlesource.com/#/q/I6f239ac69a393359493e1ae366bb797221c5b99a), [b/578438482](https://issuetracker.google.com/issues/578438482))
++- Synchronized `AutoCloser` idle-boundary transitions, auto-closing, and explicit closing to prevent race conditions during concurrent database access ([I01c0f](https://android-review.googlesource.com/q/I01c0f796272bfbcc71b61b6f16387262bd5ebf96)).
++- Updated Room3 SQLite dependencies to prebuilt 2.8.0-rc01 artifacts ([I61f71](https://android-review.googlesource.com/q/I61f71152235a6b48d208c8f6f718574fbb3860fc)).
++- Fixed an issue in `ConnectionPoolImpl` where cached statements did not clear bindings before resetting, ensuring proper state management during connection release ([Icfe9](https://android-review.googlesource.com/q/Icfe9cc9179a8555179b04fbbd77f6277c73e932e), [b/553479937](https://issuetracker.google.com/issues/553479937)).
++
+ ### Version 3.1.0-alpha04
+ 
+ November 18, 2026

@@ -1,0 +1,21 @@
+diff --git a/docs/develop/ui/compose/touch-input/focus/react-to-focus.md b/docs/develop/ui/compose/touch-input/focus/react-to-focus.md
+index bc437ae2..86869233 100644
+--- a/docs/develop/ui/compose/touch-input/focus/react-to-focus.md
++++ b/docs/develop/ui/compose/touch-input/focus/react-to-focus.md
+@@ -28,6 +28,7 @@ Card(
+             color = if (it.isFocused) Red else White
+         }
+         .border(5.dp, color)
++        .focusable()
+ ) {}
+ ```
+ 
+@@ -46,7 +47,7 @@ properties:
+ 
+ - **[`isFocused`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusState.md.txt#isFocused())** : Returns `true` if the specific composable to which this modifier is attached currently holds active input focus.
+ - **[`hasFocus`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusState.md.txt#hasFocus())** : Returns `true` if this composable or any of its child composables currently has focus. This is useful for parent containers (like cards or toolbars) that need to know when any child within them is active.
+-- **[`isCaptured`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusState.md.txt#isCaptured())** : Returns `true` if focus is currently locked to the element (for example, during modal sub-interactions using `captureFocus()`). While captured, attempting to move focus to other elements don't clear focus.
++- **[`isCaptured`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusState.md.txt#isCaptured())** : Returns `true` if focus is currently locked to the element (for example, during modal sub-interactions using `captureFocus()`). While captured, attempting to move focus to other elements doesn't clear focus.
+ 
+ ```kotlin
+ Modifier.onFocusChanged { focusState ->

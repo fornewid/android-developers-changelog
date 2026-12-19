@@ -1,0 +1,20 @@
+diff --git a/docs/agents/skills/wear/wear-compose-m3/references/material3/ButtonGroupSample.kt.md b/docs/agents/skills/wear/wear-compose-m3/references/material3/ButtonGroupSample.kt.md
+index 23026680..316d4e56 100644
+--- a/docs/agents/skills/wear/wear-compose-m3/references/material3/ButtonGroupSample.kt.md
++++ b/docs/agents/skills/wear/wear-compose-m3/references/material3/ButtonGroupSample.kt.md
+@@ -35,6 +35,7 @@ import androidx.wear.compose.material3.Button
+ import androidx.wear.compose.material3.ButtonGroup
+ import androidx.wear.compose.material3.Text
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun ButtonGroupSample() {
+@@ -61,6 +62,7 @@ fun ButtonGroupSample() {
+     }
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun ButtonGroupThreeButtonsSample() {

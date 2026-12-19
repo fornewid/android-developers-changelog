@@ -1,0 +1,42 @@
+diff --git a/docs/develop/ui/compose/touch-input/user-interactions/drag-and-drop.md b/docs/develop/ui/compose/touch-input/user-interactions/drag-and-drop.md
+index d42d6448..5048afdf 100644
+--- a/docs/develop/ui/compose/touch-input/user-interactions/drag-and-drop.md
++++ b/docs/develop/ui/compose/touch-input/user-interactions/drag-and-drop.md
+@@ -92,12 +92,12 @@ val callback = remember {
+ 
+ <br />
+ 
+-To accept data from other apps, use the [`requestDragAndDropPermission`](https://developer.android.com/reference/android/app/Activity.md.txt#requestDragAndDropPermissions(android.view.DragEvent)) to
++To accept data from other apps, use the [`requestDragAndDropPermissions`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt#requestDragAndDropPermissions(android.view.DragEvent)) to
+ enable the reception, and release it once done:
+ 
+ 
+ ```kotlin
+-val externalAppCallback = remember {
++val externalAppCallback = remember(activity) {
+     object : DragAndDropTarget {
+         override fun onDrop(event: DragAndDropEvent): Boolean {
+             val permission =
+@@ -113,9 +113,10 @@ val externalAppCallback = remember {
+ <br />
+ 
+ It's important to remember that the `DragAndDropEvent` returned from the Compose
+-callback is different from the one expected by the `requestDragAndDropPermission`
+-method, so you need to call the [`toAndroidDragEvent()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/draganddrop/DragAndDropEvent.md.txt#(androidx.compose.ui.draganddrop.DragAndDropEvent).toAndroidDragEvent()) extension function on the parameter before
+-passing it to the permission request.
++callback is different from the one expected by the
++`requestDragAndDropPermissions` method, so you need to call the
++[`toAndroidDragEvent()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/draganddrop/DragAndDropEvent.md.txt#(androidx.compose.ui.draganddrop.DragAndDropEvent).toAndroidDragEvent()) extension function on the parameter before passing
++it to the permission request.
+ 
+ The next snippet demonstrates how to handle dropped plain text:
+ 
+@@ -131,7 +132,7 @@ Modifier.dragAndDropTarget(
+ <br />
+ 
+ The callback function should return `true` if the event is consumed, or `false`
+-if the event is refused and does not propagate to the parent component.
++if the event is rejected.
+ 
+ ## Handle drag-and-drop events
+ 

@@ -1,0 +1,103 @@
+diff --git a/docs/agents/skills/wear/wear-compose-m3/references/material3/OneHandedGestureSamples.kt.md b/docs/agents/skills/wear/wear-compose-m3/references/material3/OneHandedGestureSamples.kt.md
+index cbc42471..97e13d39 100644
+--- a/docs/agents/skills/wear/wear-compose-m3/references/material3/OneHandedGestureSamples.kt.md
++++ b/docs/agents/skills/wear/wear-compose-m3/references/material3/OneHandedGestureSamples.kt.md
+@@ -25,6 +25,7 @@ package androidx.wear.compose.material3.samples
+ 
+ import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+ import androidx.annotation.Sampled
++import androidx.annotation.Unpreviewable
+ import androidx.compose.foundation.gestures.Orientation
+ import androidx.compose.foundation.gestures.scrollable
+ import androidx.compose.foundation.interaction.MutableInteractionSource
+@@ -82,8 +83,10 @@ import androidx.wear.compose.material3.onehandedgesture.OneHandedGestureScrollIn
+ import androidx.wear.compose.material3.onehandedgesture.OneHandedGestureVerticalPageIndicator
+ import androidx.wear.compose.material3.onehandedgesture.oneHandedGesture
+ import androidx.wear.compose.material3.onehandedgesture.rememberOneHandedGestureConfiguration
++import androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound
+ import kotlinx.coroutines.launch
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun OneHandedGestureButtonSample() {
+@@ -118,6 +121,7 @@ fun OneHandedGestureButtonSample() {
+     }
+ }
+ 
++@Unpreviewable
+ @Sampled
+ @Composable
+ fun OneHandedGestureButtonInAmbientSample() {
+@@ -169,6 +173,7 @@ fun OneHandedGestureButtonInAmbientSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun OneHandedGestureDisableButtonSample() {
+@@ -210,6 +215,7 @@ fun OneHandedGestureDisableButtonSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun OneHandedGestureTransformingLazyColumnSample() {
+@@ -297,6 +303,7 @@ fun OneHandedGestureTransformingLazyColumnSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun OneHandedGestureTransformingLazyColumnScrollFractionSample() {
+@@ -344,6 +351,7 @@ fun OneHandedGestureTransformingLazyColumnScrollFractionSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun OneHandedGestureScalingLazyColumnSample() {
+@@ -432,6 +440,7 @@ fun OneHandedGestureScalingLazyColumnSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun OneHandedGestureTransformingLazyColumnScrollToNextItemSample() {
+@@ -519,6 +528,7 @@ fun OneHandedGestureTransformingLazyColumnScrollToNextItemSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun OneHandedGestureScalingLazyColumnScrollToNextItemSample() {
+@@ -607,6 +617,7 @@ fun OneHandedGestureScalingLazyColumnScrollToNextItemSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun OneHandedGestureVisibilitySample() {
+@@ -699,6 +710,7 @@ fun OneHandedGestureVisibilitySample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun OneHandedGestureHorizontalPagerSample() {
+@@ -748,6 +760,7 @@ fun OneHandedGestureHorizontalPagerSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun OneHandedGestureVerticalPagerSample() {

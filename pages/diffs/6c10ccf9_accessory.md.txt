@@ -1,0 +1,97 @@
+diff --git a/docs/develop/connectivity/usb/accessory.md b/docs/develop/connectivity/usb/accessory.md
+index af8ef8b5..e15d051c 100644
+--- a/docs/develop/connectivity/usb/accessory.md
++++ b/docs/develop/connectivity/usb/accessory.md
+@@ -56,7 +56,10 @@ val accessory = IntentCompat.getParcelableExtra(
+ ### Java
+ 
+ ```java
+-UsbAccessory accessory = (UsbAccessory) intent.getParcelableExtra(UsbManager.EXTRA_ACCESSORY);
++UsbAccessory accessory = IntentCompat.getParcelableExtra(
++        intent,
++        UsbManager.EXTRA_ACCESSORY,
++        UsbAccessory.class);
+ ```
+ 
+ ## Android manifest requirements
+@@ -190,7 +193,10 @@ val accessory = IntentCompat.getParcelableExtra(
+ ### Java
+ 
+ ```java
+-UsbAccessory accessory = (UsbAccessory)intent.getParcelableExtra(UsbManager.EXTRA_ACCESSORY);
++UsbAccessory accessory = IntentCompat.getParcelableExtra(
++        intent,
++        UsbManager.EXTRA_ACCESSORY,
++        UsbAccessory.class);
+ ```
+ 
+ #### Enumerate accessories
+@@ -279,7 +285,10 @@ private final BroadcastReceiver usbReceiver = new BroadcastReceiver() {
+         String action = intent.getAction();
+         if (ACTION_USB_PERMISSION.equals(action)) {
+             synchronized (this) {
+-                UsbAccessory accessory = (UsbAccessory) intent.getParcelableExtra(UsbManager.EXTRA_ACCESSORY);
++                UsbAccessory accessory = IntentCompat.getParcelableExtra(
++                        intent,
++                        UsbManager.EXTRA_ACCESSORY,
++                        UsbAccessory.class);
+ 
+                 if (intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false)) {
+                     if(accessory != null){
+@@ -324,13 +333,22 @@ ContextCompat.registerReceiver(
+ ### Java
+ 
+ ```java
+-UsbManager usbManager = (UsbManager) getSystemService(Context.USB_SERVICE);
+ private static final String ACTION_USB_PERMISSION =
+     "com.android.example.USB_PERMISSION";
+-...
+-permissionIntent = PendingIntent.getBroadcast(this, 0, new Intent(ACTION_USB_PERMISSION), 0);
++// ...
++UsbManager usbManager = (UsbManager) getSystemService(Context.USB_SERVICE);
++permissionIntent = PendingIntentCompat.getBroadcast(
++        this,
++        0,
++        new Intent(ACTION_USB_PERMISSION).setPackage(getPackageName()),
++        0,
++        true);
+ IntentFilter filter = new IntentFilter(ACTION_USB_PERMISSION);
+-registerReceiver(usbReceiver, filter);
++ContextCompat.registerReceiver(
++        this,
++        usbReceiver,
++        filter,
++        ContextCompat.RECEIVER_NOT_EXPORTED);
+ ```
+ 
+ To display the dialog that asks users for permission to connect to the accessory, call the
+@@ -348,7 +366,7 @@ usbManager.requestPermission(accessory, permissionIntent)
+ 
+ ```java
+ UsbAccessory accessory;
+-...
++// ...
+ usbManager.requestPermission(accessory, permissionIntent);
+ ```
+ 
+@@ -393,7 +411,7 @@ UsbAccessory accessory;
+ ParcelFileDescriptor fileDescriptor;
+ FileInputStream inputStream;
+ FileOutputStream outputStream;
+-...
++// ...
+ 
+ private void openAccessory() {
+     Log.d(TAG, "openAccessory: " + accessory);
+@@ -456,7 +474,10 @@ BroadcastReceiver usbReceiver = new BroadcastReceiver() {
+         String action = intent.getAction();
+ 
+         if (UsbManager.ACTION_USB_ACCESSORY_DETACHED.equals(action)) {
+-            UsbAccessory accessory = (UsbAccessory)intent.getParcelableExtra(UsbManager.EXTRA_ACCESSORY);
++            UsbAccessory accessory = IntentCompat.getParcelableExtra(
++                    intent,
++                    UsbManager.EXTRA_ACCESSORY,
++                    UsbAccessory.class);
+             if (accessory != null) {
+                 // call your method that cleans up and closes communication with the accessory
+             }

@@ -1,0 +1,46 @@
+diff --git a/docs/agents/skills/wear/wear-compose-m3/references/material3/ConfirmationDialogSample.kt.md b/docs/agents/skills/wear/wear-compose-m3/references/material3/ConfirmationDialogSample.kt.md
+index d61e1e71..5ee04a20 100644
+--- a/docs/agents/skills/wear/wear-compose-m3/references/material3/ConfirmationDialogSample.kt.md
++++ b/docs/agents/skills/wear/wear-compose-m3/references/material3/ConfirmationDialogSample.kt.md
+@@ -45,7 +45,9 @@ import androidx.wear.compose.material3.SuccessConfirmationDialog
+ import androidx.wear.compose.material3.Text
+ import androidx.wear.compose.material3.confirmationDialogCurvedText
+ import androidx.wear.compose.material3.samples.icons.FavoriteIcon
++import androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun ConfirmationDialogSample() {
+@@ -71,6 +73,7 @@ fun ConfirmationDialogSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun LongTextConfirmationDialogSample() {
+@@ -99,6 +102,7 @@ fun LongTextConfirmationDialogSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun FailureConfirmationDialogSample() {
+@@ -121,6 +125,7 @@ fun FailureConfirmationDialogSample() {
+     )
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun FailureConfirmationDialogWithGenericFailureIconSample() {
+@@ -144,6 +149,7 @@ fun FailureConfirmationDialogWithGenericFailureIconSample() {
+     )
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun SuccessConfirmationDialogSample() {

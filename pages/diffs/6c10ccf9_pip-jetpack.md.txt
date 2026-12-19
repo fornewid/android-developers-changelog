@@ -1,0 +1,22 @@
+diff --git a/docs/develop/ui/compose/system/pip-jetpack.md b/docs/develop/ui/compose/system/pip-jetpack.md
+index 63d82417..84f7cfcf 100644
+--- a/docs/develop/ui/compose/system/pip-jetpack.md
++++ b/docs/develop/ui/compose/system/pip-jetpack.md
+@@ -55,7 +55,7 @@ Add the required dependencies to `build.gradle`:
+ ```xml
+ dependencies {
+ implementation("androidx.core:core:1.20.0")
+-implementation("androidx.activity:activity:1.13.0")
++implementation("androidx.activity:activity:1.13.1")
+ implementation("androidx.core:core-pip:1.0.0-beta01") }
+ ```
+ 
+@@ -103,7 +103,7 @@ aspect ratio.
+ 
+ - **Entry Logic:** Replace API-specific logic such as `setAutoEnterEnabled` for Android 12 and higher, or `onUserLeaveHint` for Android 11 and lower with [`setEnabled`](https://developer.android.com/reference/androidx/core/pip/BasicPictureInPicture.md.txt#setEnabled(kotlin.Boolean)). Trigger this whenever the PiP eligibility status changes.
+ - **Callbacks:** Consolidate `onPictureInPictureModeChanged` (layout toggling) and `onPictureInPictureUiStateChanged` (animation/states) into a unified event-based callback `onPictureInPictureEvent`.
+-- **Actions \& Params:** Update parameters using [`setActions`](https://developer.android.com/reference/androidx/core/app/PictureInPictureParamsCompat.Builder.md.txt#setActions(kotlin.collections.List)) and [`setAspectRatio`](https://developer.android.com/reference/androidx/core/app/PictureInPictureParamsCompat.Builder.md.txt#setAspectRatio(android.util.Rational)) on the template instance whenever they change.
++- **Actions \& Params:** Update parameters using [`setActions`](https://developer.android.com/reference/androidx/core/pip/BasicPictureInPicture.md.txt#setActions(kotlin.collections.List)) and [`setAspectRatio`](https://developer.android.com/reference/androidx/core/pip/BasicPictureInPicture.md.txt#setAspectRatio(android.util.Rational)) on the template instance whenever they change.
+ 
+ ## Reference Implementation Patterns
+ 

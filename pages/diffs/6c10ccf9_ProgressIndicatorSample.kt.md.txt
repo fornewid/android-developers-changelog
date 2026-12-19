@@ -1,0 +1,94 @@
+diff --git a/docs/agents/skills/wear/wear-compose-m3/references/material3/ProgressIndicatorSample.kt.md b/docs/agents/skills/wear/wear-compose-m3/references/material3/ProgressIndicatorSample.kt.md
+index ebb11b07..b824da31 100644
+--- a/docs/agents/skills/wear/wear-compose-m3/references/material3/ProgressIndicatorSample.kt.md
++++ b/docs/agents/skills/wear/wear-compose-m3/references/material3/ProgressIndicatorSample.kt.md
+@@ -63,7 +63,9 @@ import androidx.wear.compose.material3.MaterialTheme
+ import androidx.wear.compose.material3.ProgressIndicatorDefaults
+ import androidx.wear.compose.material3.SegmentedCircularProgressIndicator
+ import androidx.wear.compose.material3.drawCircularProgressIndicator
++import androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun FullScreenProgressIndicatorSample() {
+@@ -77,6 +79,7 @@ fun FullScreenProgressIndicatorSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun MediaButtonProgressIndicatorSample() {
+@@ -124,6 +127,7 @@ fun MediaButtonProgressIndicatorSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun OverflowProgressIndicatorSample() {
+@@ -143,6 +147,7 @@ fun OverflowProgressIndicatorSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun SmallValuesProgressIndicatorSample() {
+@@ -164,6 +169,7 @@ fun SmallValuesProgressIndicatorSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun CircularProgressIndicatorCustomAnimationSample() {
+@@ -197,6 +203,7 @@ fun CircularProgressIndicatorCustomAnimationSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun IndeterminateProgressIndicatorSample() {
+@@ -205,6 +212,7 @@ fun IndeterminateProgressIndicatorSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun IndeterminateProgressArcSample() {
+@@ -217,6 +225,7 @@ fun IndeterminateProgressArcSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun SegmentedProgressIndicatorSample() {
+@@ -230,6 +239,7 @@ fun SegmentedProgressIndicatorSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun SegmentedProgressIndicatorBinarySample() {
+@@ -243,6 +253,7 @@ fun SegmentedProgressIndicatorBinarySample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun SmallSegmentedProgressIndicatorSample() {
+@@ -255,6 +266,7 @@ fun SmallSegmentedProgressIndicatorSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun SmallSegmentedProgressIndicatorBinarySample() {

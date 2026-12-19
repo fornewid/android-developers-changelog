@@ -1,0 +1,38 @@
+diff --git a/docs/agents/skills/wear/wear-compose-m3/references/material3/TimeTextSample.kt.md b/docs/agents/skills/wear/wear-compose-m3/references/material3/TimeTextSample.kt.md
+index 2521408e..254782ab 100644
+--- a/docs/agents/skills/wear/wear-compose-m3/references/material3/TimeTextSample.kt.md
++++ b/docs/agents/skills/wear/wear-compose-m3/references/material3/TimeTextSample.kt.md
+@@ -38,7 +38,9 @@ import androidx.wear.compose.material3.TimeTextDefaults
+ import androidx.wear.compose.material3.curvedText
+ import androidx.wear.compose.material3.timeTextCurvedText
+ import androidx.wear.compose.material3.timeTextSeparator
++import androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun TimeTextClockOnly() {
+@@ -46,6 +48,7 @@ fun TimeTextClockOnly() {
+     TimeText()
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun TimeTextWithStatus() {
+@@ -58,6 +61,7 @@ fun TimeTextWithStatus() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun TimeTextWithStatusEllipsized() {
+@@ -73,6 +77,7 @@ fun TimeTextWithStatusEllipsized() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun TimeTextOverrideTimeSourceForTesting() {

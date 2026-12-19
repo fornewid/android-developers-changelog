@@ -1,0 +1,22 @@
+diff --git a/docs/agents/skills/wear/wear-compose-m3/references/material3/PickerGroupSample.kt.md b/docs/agents/skills/wear/wear-compose-m3/references/material3/PickerGroupSample.kt.md
+index ae1afa52..f4d69f8b 100644
+--- a/docs/agents/skills/wear/wear-compose-m3/references/material3/PickerGroupSample.kt.md
++++ b/docs/agents/skills/wear/wear-compose-m3/references/material3/PickerGroupSample.kt.md
+@@ -41,7 +41,9 @@ import androidx.compose.ui.unit.dp
+ import androidx.wear.compose.material3.PickerGroup
+ import androidx.wear.compose.material3.Text
+ import androidx.wear.compose.material3.rememberPickerState
++import androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun PickerGroupSample() {
+@@ -83,6 +85,7 @@ fun PickerGroupSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun AutoCenteringPickerGroup() {

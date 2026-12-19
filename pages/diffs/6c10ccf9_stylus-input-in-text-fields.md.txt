@@ -1,0 +1,97 @@
+diff --git a/docs/develop/ui/compose/touch-input/stylus-input/stylus-input-in-text-fields.md b/docs/develop/ui/compose/touch-input/stylus-input/stylus-input-in-text-fields.md
+index 75704ba3..25ff86e2 100644
+--- a/docs/develop/ui/compose/touch-input/stylus-input/stylus-input-in-text-fields.md
++++ b/docs/develop/ui/compose/touch-input/stylus-input/stylus-input-in-text-fields.md
+@@ -8,32 +8,30 @@ source: md.txt
+ 
+ The Jetpack
+ [`androidx.compose.material3`](https://developer.android.com/jetpack/androidx/releases/compose-material3.md.txt)
+-library enables users to write into any [`TextField`](https://developer.android.com/reference/kotlin/androidx/compose/material/TextField.composable.md.txt#TextField(androidx.compose.ui.text.input.TextFieldValue,kotlin.Function1,androidx.compose.ui.Modifier,kotlin.Boolean,kotlin.Boolean,androidx.compose.ui.text.TextStyle,kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Function0,kotlin.Boolean,androidx.compose.ui.text.input.VisualTransformation,androidx.compose.foundation.text.KeyboardOptions,androidx.compose.foundation.text.KeyboardActions,kotlin.Boolean,kotlin.Int,kotlin.Int,androidx.compose.foundation.interaction.MutableInteractionSource,androidx.compose.ui.graphics.Shape,androidx.compose.material.TextFieldColors)) component in
++library enables users to write into any [`TextField`](https://developer.android.com/reference/kotlin/androidx/compose/material3/TextField.composable.md.txt) component in
+ any app using a stylus.
+ Your browser doesn't support the video tag. **Figure 1.** Handwritten input with a stylus.
+ 
+-To enable stylus input by default, add the library dependency to your app's
+-`build.gradle` file:
++To enable stylus input by default, configure Compose in your app's
++`build.gradle` file using the [Compose BOM](https://developer.android.com/develop/ui/compose/bom.md.txt) and add the
++`foundation` and `material3` dependencies. For Kotlin 2.0 and higher, also apply
++the [Compose Compiler Gradle plugin](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler.md.txt):
+ 
+ ### Kotlin
+ 
+ ```kotlin
+ dependencies {
+-    implementation("androidx.compose.foundation:foundation:LATEST_COMPOSE_VERSION")
++    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
++    implementation(composeBom)
++
++    implementation("androidx.compose.foundation:foundation")
++    implementation("androidx.compose.material3:material3")
+ }
+ 
+ android {
+     buildFeatures {
+         compose = true
+     }
+-
+-    composeOptions {
+-        kotlinCompilerExtensionVersion = "LATEST_EXTENSION_VERSION"
+-    }
+-
+-    kotlinOptions {
+-        jvmTarget = "LATEST_JVM_VERSION"
+-    }
+ }
+ ```
+ 
+@@ -41,21 +39,17 @@ android {
+ 
+ ```groovy
+ dependencies {
+-    implementation 'androidx.compose.foundation:foundation:LATEST_COMPOSE_VERSION'
++    Dependency composeBom = platform('androidx.compose:compose-bom:2026.12.00')
++    implementation composeBom
++
++    implementation 'androidx.compose.foundation:foundation'
++    implementation 'androidx.compose.material3:material3'
+ }
+ 
+ android {
+     buildFeatures {
+         compose true
+     }
+-
+-    composeOptions {
+-        kotlinCompilerExtensionVersion = 'LATEST_EXTENSION_VERSION'
+-    }
+-
+-    kotlinOptions {
+-        jvmTarget = 'LATEST_JVM_VERSION'
+-    }
+ }
+ ```
+ 
+@@ -108,18 +102,15 @@ with root access (including emulators) using the following Android Debug Bridge
+ (adb) commands:
+ 
+ ```bash
+-
+-// Android 14
++# Android 14
+ adb shell setprop persist.debug.input.simulate_stylus_with_touch true && adb shell stop && adb shell start
+ 
+-// Android 15 and higher
+-// Property takes effect after screen reconfiguration such as orientation change.
++# Android 15 and higher
++# Property takes effect after screen reconfiguration such as orientation change.
+ adb shell setprop debug.input.simulate_stylus_with_touch true
+-
+ ```
+ 
+-Use the Gboard beta for testing if you are using a device that doesn't support
+-stylus.
++Use Gboard for testing if you are using a device that doesn't support stylus.
+ 
+ ## Additional resources
+ 

@@ -1,0 +1,174 @@
+diff --git a/docs/agents/skills/wear/wear-compose-m3/references/material3/ButtonSample.kt.md b/docs/agents/skills/wear/wear-compose-m3/references/material3/ButtonSample.kt.md
+index 2aac9d41..8dc6cdbf 100644
+--- a/docs/agents/skills/wear/wear-compose-m3/references/material3/ButtonSample.kt.md
++++ b/docs/agents/skills/wear/wear-compose-m3/references/material3/ButtonSample.kt.md
+@@ -71,14 +71,17 @@ import androidx.wear.compose.material3.onehandedgesture.OneHandedGestureClickInd
+ import androidx.wear.compose.material3.onehandedgesture.OneHandedGestureClickIndicatorState
+ import androidx.wear.compose.material3.onehandedgesture.oneHandedGesture
+ import androidx.wear.compose.material3.onehandedgesture.rememberOneHandedGestureConfiguration
++import androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound
+ import kotlinx.coroutines.launch
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun SimpleButtonSample(modifier: Modifier = Modifier) {
+     Button(onClick = { /* Do something */ }, label = { Text("Simple Button") }, modifier = modifier)
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun ButtonSample() {
+@@ -97,6 +100,7 @@ fun ButtonSample() {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun ButtonLargeIconSample(enabled: Boolean = true) {
+@@ -119,6 +123,7 @@ fun ButtonLargeIconSample(enabled: Boolean = true) {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun ButtonExtraLargeIconSample(enabled: Boolean = true) {
+@@ -141,6 +146,7 @@ fun ButtonExtraLargeIconSample(enabled: Boolean = true) {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun ButtonWithImageSample(enabled: Boolean = true) {
+@@ -163,6 +169,7 @@ fun ButtonWithImageSample(enabled: Boolean = true) {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun SimpleFilledTonalButtonSample() {
+@@ -173,6 +180,7 @@ fun SimpleFilledTonalButtonSample() {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun FilledTonalButtonSample() {
+@@ -191,6 +199,7 @@ fun FilledTonalButtonSample() {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun SimpleFilledVariantButtonSample() {
+@@ -202,6 +211,7 @@ fun SimpleFilledVariantButtonSample() {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun FilledVariantButtonSample() {
+@@ -221,6 +231,7 @@ fun FilledVariantButtonSample() {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun SimpleOutlinedButtonSample() {
+@@ -231,6 +242,7 @@ fun SimpleOutlinedButtonSample() {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun OutlinedButtonSample() {
+@@ -249,6 +261,7 @@ fun OutlinedButtonSample() {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun SimpleChildButtonSample() {
+@@ -261,6 +274,7 @@ fun SimpleChildButtonSample() {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun ChildButtonSample() {
+@@ -279,6 +293,7 @@ fun ChildButtonSample() {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun CompactButtonSample(modifier: Modifier = Modifier) {
+@@ -296,6 +311,7 @@ fun CompactButtonSample(modifier: Modifier = Modifier) {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun CompactButtonWithContentSample(modifier: Modifier = Modifier) {
+@@ -321,12 +337,13 @@ fun CompactButtonWithContentSample(modifier: Modifier = Modifier) {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun CompactButtonWithOnLongClickSample(
+-    onClickHandler: () -> Unit,
+-    onLongClickHandler: () -> Unit,
+     modifier: Modifier = Modifier,
++    onClickHandler: () -> Unit = {},
++    onLongClickHandler: () -> Unit = {},
+ ) {
+     CompactButton(
+         onClick = onClickHandler,
+@@ -342,6 +359,7 @@ fun CompactButtonWithOnLongClickSample(
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun FilledTonalCompactButtonSample(modifier: Modifier = Modifier) {
+@@ -362,6 +380,7 @@ fun FilledTonalCompactButtonSample(modifier: Modifier = Modifier) {
+     )
+ }
+ 
++@WearComponentPreview
+ @Sampled
+ @Composable
+ fun OutlinedCompactButtonSample(modifier: Modifier = Modifier) {
+@@ -403,6 +422,7 @@ fun OutlinedCompactButtonSample(modifier: Modifier = Modifier) {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun ButtonContentWithOneHandedGestureSample() {
+@@ -452,6 +472,7 @@ fun ButtonContentWithOneHandedGestureSample() {
+     }
+ }
+ 
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun CompactButtonContentWithOneHandedGestureSample() {

@@ -1,0 +1,22 @@
+diff --git a/docs/google/play/licensing/client-side-verification.md b/docs/google/play/licensing/client-side-verification.md
+index 5a9186d7..385b8675 100644
+--- a/docs/google/play/licensing/client-side-verification.md
++++ b/docs/google/play/licensing/client-side-verification.md
+@@ -392,7 +392,7 @@ A license check consists of two main actions:
+   The `allow()` and `dontAllow()` methods do provide a "reason"
+   for their response, which can be one of the `Policy` values, `LICENSED`,
+   `NOT_LICENSED`, or `RETRY`. In particular, you should handle the case in which
+-  the method receives the `RETRY` response for `dontAllow()` and provide the user with an
++  the method receives the `RETRY` response for `dontAllow()` and provide the user with a
+   "Retry" button, which might have happened because the service was unavailable during the
+   request.
+ 
+@@ -491,7 +491,7 @@ Some suggestions for handling unlicensed responses in
+ `dontAllow()` include:
+ 
+ - Display a "Try again" dialog to the user, including a button to initiate a new license check if the `reason` supplied is `Policy.RETRY`.
+-- Display a "Purchase this application" dialog, including a button that deep-links the user to the application's details page on Google Play, from which the use can purchase the application. For more information on how to set up such links, see [Linking to Your Products](https://developer.android.com/distribute/tools/promote/linking).
++- Display a "Purchase this application" dialog, including a button that deep-links the user to the application's details page on Google Play, from which the user can purchase the application. For more information on how to set up such links, see [Linking to Your Products](https://developer.android.com/distribute/tools/promote/linking).
+ - Display a Toast notification that indicates that the features of the application are limited because it isn't licensed.
+ 
+ The example below shows how the LVL sample application implements

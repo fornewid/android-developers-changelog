@@ -1,0 +1,36 @@
+diff --git a/docs/develop/ui/compose/touch-input/focus/capture-and-release-focus.md b/docs/develop/ui/compose/touch-input/focus/capture-and-release-focus.md
+index 8936c79d..1dc317b1 100644
+--- a/docs/develop/ui/compose/touch-input/focus/capture-and-release-focus.md
++++ b/docs/develop/ui/compose/touch-input/focus/capture-and-release-focus.md
+@@ -16,7 +16,7 @@ or directional keys from navigating away.
+ 
+ ## Capture focus
+ 
+-To capture focus, invoke [`captureFocus()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/package-summary.md.txt#(androidx.compose.ui.focus.FocusRequesterModifierNode).captureFocus()) on a [`FocusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt):
++To capture focus, invoke [`captureFocus()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt#captureFocus()) on a [`FocusRequester`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt):
+ 
+ 
+ ```kotlin
+@@ -25,12 +25,12 @@ val focusRequester = remember { FocusRequester() }
+ Box(
+     modifier = Modifier
+         .focusRequester(focusRequester)
+-        .focusable()
+         .onFocusChanged { focusState ->
+             if (focusState.isFocused) {
+                 focusRequester.captureFocus()
+             }
+         }
++        .focusable()
+ )
+ ```
+ 
+@@ -45,7 +45,7 @@ don't move focus to neighboring components.
+ ## Release focus
+ 
+ To exit the captured state and restore normal focus navigation across the UI,
+-call [`freeFocus()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/package-summary.md.txt#(androidx.compose.ui.focus.FocusRequesterModifierNode).freeFocus()):
++call [`freeFocus()`](https://developer.android.com/reference/kotlin/androidx/compose/ui/focus/FocusRequester.md.txt#freeFocus()):
+ 
+ 
+ ```kotlin

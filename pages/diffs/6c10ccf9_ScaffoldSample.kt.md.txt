@@ -1,0 +1,32 @@
+diff --git a/docs/agents/skills/wear/wear-compose-m3/references/material3/ScaffoldSample.kt.md b/docs/agents/skills/wear/wear-compose-m3/references/material3/ScaffoldSample.kt.md
+index cac5e1cc..38e4861c 100644
+--- a/docs/agents/skills/wear/wear-compose-m3/references/material3/ScaffoldSample.kt.md
++++ b/docs/agents/skills/wear/wear-compose-m3/references/material3/ScaffoldSample.kt.md
+@@ -33,7 +33,6 @@ import androidx.compose.foundation.rememberOverscrollEffect
+ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.graphics.Color
+-import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.unit.dp
+ import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
+ import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
+@@ -46,8 +45,9 @@ import androidx.wear.compose.material3.SurfaceTransformation
+ import androidx.wear.compose.material3.Text
+ import androidx.wear.compose.material3.lazy.rememberTransformationSpec
+ import androidx.wear.compose.material3.lazy.transformedHeight
++import androidx.wear.compose.ui.tooling.preview.WearPreviewSmallRound
+ 
+-@Preview
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun ScaffoldSample() {
+@@ -88,7 +88,7 @@ fun ScaffoldSample() {
+     }
+ }
+ 
+-@Preview
++@WearPreviewSmallRound
+ @Sampled
+ @Composable
+ fun ScaffoldWithTLCEdgeButtonSample() {
