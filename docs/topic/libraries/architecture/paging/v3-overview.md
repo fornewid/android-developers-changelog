@@ -7,14 +7,14 @@ source: md.txt
 > Documentation index: https://developer.android.com/topic/libraries/architecture/paging/llms.txt
 
 # Paging library overview
-Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
+Part of [Android Jetpack](https://developer.android.com/jetpack).
 
 The Paging library helps you load and display pages of data from a larger
 dataset from local storage or over a network. This approach lets your app use
 both network bandwidth and system resources more efficiently. The components of
 the Paging library are designed to fit into the recommended [Android app
 architecture](https://developer.android.com/jetpack/docs/guide), integrate cleanly with other
-[Jetpack](https://developer.android.com/jetpack.md.txt) components, and provide first-class Kotlin support.
+[Jetpack](https://developer.android.com/jetpack) components, and provide first-class Kotlin support.
 
 ## Benefits of using the Paging library
 

@@ -4,7 +4,9 @@ url: https://developer.android.com/training/wearables/views/confirm
 source: md.txt
 ---
 
-Try the Compose way Jetpack Compose on Wear OS is the recommended UI toolkit for Wear OS. [Try Compose on Wear OS →](https://developer.android.com/training/wearables/compose) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
+> Documentation index: https://developer.android.com/training/wearables/views/llms.txt
+
+Try the Compose way Jetpack Compose on Wear OS is the recommended UI toolkit for Wear OS. [Try Compose on Wear OS →](https://developer.android.com/training/wearables/compose.md.txt) ![](https://developer.android.com/static/images/android-compose-ui-logo.png)
 
 
 Confirmation animations give users visual feedback when they complete an action.
@@ -16,7 +18,7 @@ In most cases, you won't need to use a separate confirmation animation. Review
 
 
 The Jetpack Wearable UI Library provides
-`https://developer.android.com/reference/androidx/wear/activity/ConfirmationActivity`
+`ConfirmationActivity`
 to display a confirmation animation in your apps.
 
 ### Show confirmation animations
@@ -35,26 +37,21 @@ There are three types of confirmations:
 
 To show a confirmation animation when users complete an action in your app, create an intent that
 starts `ConfirmationActivity` from one of your activities. Set the
-`https://developer.android.com/reference/androidx/wear/activity/ConfirmationActivity#EXTRA_ANIMATION_TYPE`
+`EXTRA_ANIMATION_TYPE`
 to one of the following values:
 
-- `https://developer.android.com/reference/androidx/wear/activity/ConfirmationActivity#SUCCESS_ANIMATION`
-- `https://developer.android.com/reference/androidx/wear/activity/ConfirmationActivity#FAILURE_ANIMATION`
-- `https://developer.android.com/reference/androidx/wear/activity/ConfirmationActivity#OPEN_ON_PHONE_ANIMATION`
+- `SUCCESS_ANIMATION`
+- `FAILURE_ANIMATION`
+- `OPEN_ON_PHONE_ANIMATION`
 
 
 To use `ConfirmationActivity` in your app, first declare this activity in your
 manifest file, as shown in the following example:
 
 ```xml
-<manifest>
-  <application>
-    ...
-    <activity
-        android:name="androidx.wear.activity.ConfirmationActivity">
-    </activity>
-  </application>
-</manifest>
+<activity
+    android:name="androidx.wear.activity.ConfirmationActivity">
+</activity>
 ```
 
 Determine the result of the user action, start the activity with an intent, and

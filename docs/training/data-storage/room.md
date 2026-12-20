@@ -45,6 +45,74 @@ dependencies {
 
     implementation("androidx.room3:room3-runtime:$room_version")
     ksp("androidx.room3:room3-compiler:$room_version")
+    implementation("androidx.room3:room3-common-iosarm64:3.0.3")
+    implementation("androidx.room3:room3-common-iossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-common-js:3.0.3")
+    implementation("androidx.room3:room3-common-jvm:3.0.3")
+    implementation("androidx.room3:room3-common-linuxarm64:3.0.3")
+    implementation("androidx.room3:room3-common-linuxx64:3.0.3")
+    implementation("androidx.room3:room3-common-macosarm64:3.0.3")
+    implementation("androidx.room3:room3-common-tvosarm64:3.0.3")
+    implementation("androidx.room3:room3-common-tvossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-common-wasm-js:3.0.3")
+    implementation("androidx.room3:room3-common-watchosarm64:3.0.3")
+    implementation("androidx.room3:room3-common-watchosdevicearm64:3.0.3")
+    implementation("androidx.room3:room3-common-watchossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-migration-iosarm64:3.0.3")
+    implementation("androidx.room3:room3-migration-iossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-migration-js:3.0.3")
+    implementation("androidx.room3:room3-migration-jvm:3.0.3")
+    implementation("androidx.room3:room3-migration-linuxarm64:3.0.3")
+    implementation("androidx.room3:room3-migration-linuxx64:3.0.3")
+    implementation("androidx.room3:room3-migration-macosarm64:3.0.3")
+    implementation("androidx.room3:room3-migration-tvosarm64:3.0.3")
+    implementation("androidx.room3:room3-migration-tvossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-migration-wasm-js:3.0.3")
+    implementation("androidx.room3:room3-migration-watchosarm64:3.0.3")
+    implementation("androidx.room3:room3-migration-watchosdevicearm64:3.0.3")
+    implementation("androidx.room3:room3-migration-watchossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-paging-android:3.0.3")
+    implementation("androidx.room3:room3-paging-iosarm64:3.0.3")
+    implementation("androidx.room3:room3-paging-iossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-paging-js:3.0.3")
+    implementation("androidx.room3:room3-paging-jvm:3.0.3")
+    implementation("androidx.room3:room3-paging-linuxarm64:3.0.3")
+    implementation("androidx.room3:room3-paging-linuxx64:3.0.3")
+    implementation("androidx.room3:room3-paging-macosarm64:3.0.3")
+    implementation("androidx.room3:room3-paging-tvosarm64:3.0.3")
+    implementation("androidx.room3:room3-paging-tvossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-paging-wasm-js:3.0.3")
+    implementation("androidx.room3:room3-paging-watchosarm64:3.0.3")
+    implementation("androidx.room3:room3-paging-watchosdevicearm64:3.0.3")
+    implementation("androidx.room3:room3-paging-watchossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-runtime-android:3.0.3")
+    implementation("androidx.room3:room3-runtime-iosarm64:3.0.3")
+    implementation("androidx.room3:room3-runtime-iossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-runtime-js:3.0.3")
+    implementation("androidx.room3:room3-runtime-jvm:3.0.3")
+    implementation("androidx.room3:room3-runtime-linuxarm64:3.0.3")
+    implementation("androidx.room3:room3-runtime-linuxx64:3.0.3")
+    implementation("androidx.room3:room3-runtime-macosarm64:3.0.3")
+    implementation("androidx.room3:room3-runtime-tvosarm64:3.0.3")
+    implementation("androidx.room3:room3-runtime-tvossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-runtime-wasm-js:3.0.3")
+    implementation("androidx.room3:room3-runtime-watchosarm64:3.0.3")
+    implementation("androidx.room3:room3-runtime-watchosdevicearm64:3.0.3")
+    implementation("androidx.room3:room3-runtime-watchossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-testing-android:3.0.3")
+    implementation("androidx.room3:room3-testing-iosarm64:3.0.3")
+    implementation("androidx.room3:room3-testing-iossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-testing-js:3.0.3")
+    implementation("androidx.room3:room3-testing-jvm:3.0.3")
+    implementation("androidx.room3:room3-testing-linuxarm64:3.0.3")
+    implementation("androidx.room3:room3-testing-linuxx64:3.0.3")
+    implementation("androidx.room3:room3-testing-macosarm64:3.0.3")
+    implementation("androidx.room3:room3-testing-tvosarm64:3.0.3")
+    implementation("androidx.room3:room3-testing-tvossimulatorarm64:3.0.3")
+    implementation("androidx.room3:room3-testing-wasm-js:3.0.3")
+    implementation("androidx.room3:room3-testing-watchosarm64:3.0.3")
+    implementation("androidx.room3:room3-testing-watchosdevicearm64:3.0.3")
+    implementation("androidx.room3:room3-testing-watchossimulatorarm64:3.0.3")
 }
 ```
 
@@ -57,6 +125,74 @@ dependencies {
     implementation "androidx.room3:room3-runtime:$room_version"
 
     ksp "androidx.room3:room3-compiler:$room_version"
+    implementation "androidx.room3:room3-common-iosarm64:3.0.3"
+    implementation "androidx.room3:room3-common-iossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-common-js:3.0.3"
+    implementation "androidx.room3:room3-common-jvm:3.0.3"
+    implementation "androidx.room3:room3-common-linuxarm64:3.0.3"
+    implementation "androidx.room3:room3-common-linuxx64:3.0.3"
+    implementation "androidx.room3:room3-common-macosarm64:3.0.3"
+    implementation "androidx.room3:room3-common-tvosarm64:3.0.3"
+    implementation "androidx.room3:room3-common-tvossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-common-wasm-js:3.0.3"
+    implementation "androidx.room3:room3-common-watchosarm64:3.0.3"
+    implementation "androidx.room3:room3-common-watchosdevicearm64:3.0.3"
+    implementation "androidx.room3:room3-common-watchossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-migration-iosarm64:3.0.3"
+    implementation "androidx.room3:room3-migration-iossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-migration-js:3.0.3"
+    implementation "androidx.room3:room3-migration-jvm:3.0.3"
+    implementation "androidx.room3:room3-migration-linuxarm64:3.0.3"
+    implementation "androidx.room3:room3-migration-linuxx64:3.0.3"
+    implementation "androidx.room3:room3-migration-macosarm64:3.0.3"
+    implementation "androidx.room3:room3-migration-tvosarm64:3.0.3"
+    implementation "androidx.room3:room3-migration-tvossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-migration-wasm-js:3.0.3"
+    implementation "androidx.room3:room3-migration-watchosarm64:3.0.3"
+    implementation "androidx.room3:room3-migration-watchosdevicearm64:3.0.3"
+    implementation "androidx.room3:room3-migration-watchossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-paging-android:3.0.3"
+    implementation "androidx.room3:room3-paging-iosarm64:3.0.3"
+    implementation "androidx.room3:room3-paging-iossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-paging-js:3.0.3"
+    implementation "androidx.room3:room3-paging-jvm:3.0.3"
+    implementation "androidx.room3:room3-paging-linuxarm64:3.0.3"
+    implementation "androidx.room3:room3-paging-linuxx64:3.0.3"
+    implementation "androidx.room3:room3-paging-macosarm64:3.0.3"
+    implementation "androidx.room3:room3-paging-tvosarm64:3.0.3"
+    implementation "androidx.room3:room3-paging-tvossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-paging-wasm-js:3.0.3"
+    implementation "androidx.room3:room3-paging-watchosarm64:3.0.3"
+    implementation "androidx.room3:room3-paging-watchosdevicearm64:3.0.3"
+    implementation "androidx.room3:room3-paging-watchossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-runtime-android:3.0.3"
+    implementation "androidx.room3:room3-runtime-iosarm64:3.0.3"
+    implementation "androidx.room3:room3-runtime-iossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-runtime-js:3.0.3"
+    implementation "androidx.room3:room3-runtime-jvm:3.0.3"
+    implementation "androidx.room3:room3-runtime-linuxarm64:3.0.3"
+    implementation "androidx.room3:room3-runtime-linuxx64:3.0.3"
+    implementation "androidx.room3:room3-runtime-macosarm64:3.0.3"
+    implementation "androidx.room3:room3-runtime-tvosarm64:3.0.3"
+    implementation "androidx.room3:room3-runtime-tvossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-runtime-wasm-js:3.0.3"
+    implementation "androidx.room3:room3-runtime-watchosarm64:3.0.3"
+    implementation "androidx.room3:room3-runtime-watchosdevicearm64:3.0.3"
+    implementation "androidx.room3:room3-runtime-watchossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-testing-android:3.0.3"
+    implementation "androidx.room3:room3-testing-iosarm64:3.0.3"
+    implementation "androidx.room3:room3-testing-iossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-testing-js:3.0.3"
+    implementation "androidx.room3:room3-testing-jvm:3.0.3"
+    implementation "androidx.room3:room3-testing-linuxarm64:3.0.3"
+    implementation "androidx.room3:room3-testing-linuxx64:3.0.3"
+    implementation "androidx.room3:room3-testing-macosarm64:3.0.3"
+    implementation "androidx.room3:room3-testing-tvosarm64:3.0.3"
+    implementation "androidx.room3:room3-testing-tvossimulatorarm64:3.0.3"
+    implementation "androidx.room3:room3-testing-wasm-js:3.0.3"
+    implementation "androidx.room3:room3-testing-watchosarm64:3.0.3"
+    implementation "androidx.room3:room3-testing-watchosdevicearm64:3.0.3"
+    implementation "androidx.room3:room3-testing-watchossimulatorarm64:3.0.3"
 }
 ```
 

@@ -364,6 +364,10 @@ under `<application>`:
 - **Full code and runtime cleanup** : Loaded code and runtime metadata stay in a process for its lifetime, as explained in [App code is memory](https://developer.android.com/topic/performance/memory/guide/app-code.md.txt). Native `.so` shared libraries for image filters or real-time audio and video codecs stay mapped after they load, and the Android Runtime retains loaded classes, initialized `static` fields, and JIT code caches. Running the editor or video call in a dedicated process lets the operating system terminate that process after it becomes cached when the user exits and reclaim its code mappings, runtime state, and native allocator arenas.
 - **Bounded memory leaks**: Complex rendering, editing, and real-time media pipelines can introduce Java or native memory leaks over time. Isolating those workflows in a dedicated process bounds the lifetime of any leaked allocations to that session instead of carrying them into your long-lived main process.
 
+Figure 1 contrasts a shared package ceiling with independent process budgets:
+![Shared 180 MB application budget capping a 32 MB sync process versus
+independent 160 MB default and 320 MB call process budgets.](https://developer.android.com/static/topic/performance/memory/images/memory-budget-scoping.svg) **Figure 1.** Shared application ceilings cap every subprocess, whereas independent process budgets isolate memory-intensive workflows.
+
 The following example shows a messaging app (`com.example.messaging`) that
 budgets its default process tightly for text conversations and isolates video
 calls in `:call`:
@@ -554,6 +558,11 @@ Because the last applicable budget wins, ordering matters:
 - Place general baseline budgets before state-specific (`perceptible`, `background`) or form-factor (`android:feature`) overrides.
 - Within a given state or form factor, order `android:maxDeviceRamMb` clauses from largest RAM threshold to smallest (for example, unconstrained default first, then `8192`, then `4096`).
 
+Figure 2 shows how the platform evaluates ordered clauses from top to bottom
+across device RAM tiers:
+![Four ordered budget clauses evaluated top to bottom, resolving to
+300 MB on a 12 GB device and 150 MB on a 4 GB device.](https://developer.android.com/static/topic/performance/memory/images/memory-budget-clause-resolution.svg) **Figure 2.** Ordered budget clauses evaluated top to bottom, where the last applicable clause takes effect.
+
 The platform enforces only the last applicable clause for the process's state
 and doesn't require `android:maxMb` values to decrease from `foreground` to
 `perceptible` to `background`. When clauses appear in order from `foreground` to
@@ -577,6 +586,9 @@ memory from the Zygote).
 | `android:additionalBytesPerDisplayPixel` | Integer (≥ 0) | `0` | Additional bytes allocated per window pixel (`WindowMetrics.getBounds` width × height), useful for surface buffers and bitmaps. |
 | `android:feature` | String | Any | Restricts the clause to devices declaring specific hardware features: `watch`, `automotive`, `leanback`, `pc` (Android 18+), or `xr` (Android 18+). |
 | `android:maxDeviceRamMb` | Integer (≥ 0) | `0` (Any) | Restricts the clause to devices whose total system RAM is less than or equal to this value in MB. A value of `0` (or omitting the attribute) applies to any RAM capacity. Supported in Android 18 and higher. |
+
+> [!CAUTION]
+> **Caution:** Don't add unsupported `android:` attributes (such as `android:featureFlag`) to `<memory-budget>` elements. The manifest parser discards any `<memory-budget>` clause that contains an unknown `android:` attribute.
 
 ## Runtime APIs
 
@@ -603,6 +615,7 @@ your app's `minSdk` is lower than 36, check [`SDK_INT`](https://developer.androi
 devices running Android 15 (API level 35) or lower don't throw
 `NoSuchFieldError` when reading `SDK_INT_FULL`:
 
+
 ```kotlin
 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA &&
     Build.VERSION.SDK_INT_FULL >= Build.VERSION_CODES_FULL.CINNAMON_BUN_2
@@ -611,7 +624,10 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA &&
 }
 ```
 
+<br />
+
 #### Query usage and budgets
+
 
 ```kotlin
 // Query current memory charged to this process and the package UID
@@ -622,6 +638,8 @@ val packageUsageBytes = budgetManager.packageCurrentUsageBytes
 val processBudgetBytes = budgetManager.processBudgetBytes
 val packageBudgetBytes = budgetManager.packageBudgetBytes
 ```
+
+<br />
 
 #### Dynamically set or clear budgets
 
@@ -647,12 +665,16 @@ budgetManager.clearProcessBudget()
 > stages](https://developer.android.com/topic/performance/memory/app-memory-budgets#staged-rollout), though runtime budgets also work without a manifest budget. If `<memory-budget>` clauses are declared in `AndroidManifest.xml`, a runtime budget can only tighten memory limits within each state's manifest and system ceilings. In Android 18 (API level 38) and higher, setting a positive runtime budget higher than a state's manifest or system limit clamps to that state's ceiling, and setting a zero or negative budget throws `IllegalArgumentException`. In Android 17 QPR2 (API level 37.2), setting a runtime budget that exceeds an applicable manifest or system limit throws `IllegalArgumentException`, so catch `IllegalArgumentException` or gate calls on Android 18 and higher if your app supports Android 17 QPR2.
 
 Unlike `<memory-budget>` manifest clauses, which specify separate limits for
-`foreground`, `perceptible`, and `background` states, a dynamic budget set
-through `MemoryBudgetManager` applies a single runtime ceiling until your code
-updates or clears it. If you use the runtime API to run field experiments or
-manage state-specific limits, update or clear the dynamic budget across
-lifecycle transitions, such as through
-[`ProcessLifecycleOwner`](https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner.md.txt) or activity lifecycle
+`foreground`, `perceptible`, and `background` states and scale dynamically with
+display attributes, a dynamic budget set through `MemoryBudgetManager` applies a
+single fixed runtime ceiling until your code updates or clears it. While a
+dynamic budget is active, automatic recalculation for
+`android:additionalBytesPerDisplayPixel` and `android:additionalMbPerDensity` is
+paused, so apps that override display-scaled manifests at run time must
+recompute and update the ceiling when window bounds or display density change.
+If you use the runtime API to run field experiments or manage state-specific
+limits, update or clear the dynamic budget across lifecycle transitions, such as
+through [`ProcessLifecycleOwner`](https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner.md.txt) or activity lifecycle
 callbacks, as shown in the [Adaptive image editor example](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#example-sdk).
 
 #### Performance and idempotency
@@ -1407,6 +1429,11 @@ foreground sweep for a hypothetical app with a 138 MB unconstrained peak:
 | 85 MB | 85 MB | 68 MB | 17 MB | 2,050 | 12.8 ms | Below the knee |
 | 70 MB | 70 MB | 54 MB | 16 MB | 8,771 | 16.5 ms | Well below the knee |
 
+Figure 3 plots how resident memory and working-set refaults diverge as the
+candidate budget drops below the knee:
+![Calibration curve from 138 MB to 70 MB showing refaults rising
+sharply below the 110 MB knee and the target budget at 125 MB.](https://developer.android.com/static/topic/performance/memory/images/memory-budget-knee.svg) **Figure 3.** Resident memory and working-set refaults across the three calibration regimes.
+
 When a candidate budget fails because `workingset_refault_file` climbs sharply,
 subtract `file_mapped` from `file` to measure unmapped page cache. If unmapped
 page cache makes up a large share of `memory.current`, reduce avoidable
@@ -1459,7 +1486,9 @@ Before you release a new or tighter budget, check the following:
 - **Every budgeted state** : Run your foreground, perceptible, and background flows, and [validate the warm return](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#validate-warm-return) for each non-foreground budget.
 - **Low-RAM devices**: Include at least one device from your lowest supported RAM tier.
 - **Window sizes** : If you use `android:additionalBytesPerDisplayPixel`, test split-screen and resizable windows as well as full screen, because the scaled budget is computed from the app's window size.
-- **Realistic data**: Test with populated on-disk SQLite databases and disk caches alongside large accounts, long lists, many media items, and the locales you ship in, because both anonymous heaps and unmapped file cache grow with on-disk user data.
+- **Realistic data and aged sessions**: Test with populated on-disk SQLite databases, large accounts, long lists, many media items, and the locales you ship in because both anonymous heaps and unmapped file cache grow with on-disk user data. Run repeated navigation or multi-pass scrolling so long-lived caches populate before you measure. If one flow spikes alone whereas other flows stay flat, check that flow for a memory leak before raising the budget.
+- **Large downloads and restores** : Exercise one-time asset downloads, media imports, and backup or restore streams. Buffered file I/O charges unmapped page cache to your budget, so evict read-once streams with `posix_fadvise` and `POSIX_FADV_DONTNEED` before loosening `android:maxMb`. For write-once streams, flush dirty pages to storage with `fdatasync` before calling `posix_fadvise` with `POSIX_FADV_DONTNEED` because `POSIX_FADV_DONTNEED` evicts only clean pages. For more information, see [Evict file cache pages](https://developer.android.com/topic/performance/memory/guide/page-advice.md.txt#evict-file-cache-pages) and [Follow page advice guidelines](https://developer.android.com/topic/performance/memory/guide/page-advice.md.txt#follow-page-advice-guidelines).
+- **Work profiles and Private Space**: Test with secondary users, work profiles, and Private Space if your app syncs enterprise or per-profile data because populated profile databases can require a larger working set than a lightly used primary profile.
 - **Multi-process apps** : Exercise each process that has its own `<memory-budget>` clause.
 - **Regression gates** : Run your existing [Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview.md.txt) startup and jank tests with and without the budget, and fail the test if the budgeted run regresses beyond the [pass criteria](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#three-regimes).
 
@@ -1502,6 +1531,10 @@ release new budgets in two phases:
    budgets into `<memory-budget>` clauses. Release that version in stages
    and watch the same metrics.
 
+Figure 4 summarizes the two-phase rollout flow:
+![Two-phase rollout from Phase 1 runtime tightening under a manifest
+safety ceiling to Phase 2 static manifest declarations.](https://developer.android.com/static/topic/performance/memory/images/memory-budget-rollout.svg) **Figure 4.** Two-phase rollout from remote validation to static manifest declarations.
+
 During runtime validation, your remote configuration flag is your kill switch.
 When you turn the flag off, newly started processes skip setting runtime
 budgets, and calling `clearProcessBudget` or `clearPackageBudget` clears any
@@ -1517,3 +1550,112 @@ code. You can also inspect them without running your app by calling
 `<application>` declarations. Loosening a manifest budget later requires an app
 update, but you can still run experiments that tighten budgets at run time
 below the manifest ceiling.
+
+### Monitor and troubleshoot budgets
+
+If you ship static `<memory-budget>` declarations without server-side remote
+configuration or fleet-wide cgroup telemetry, adjust your safety margin and use
+built-in diagnostics to catch regressions early:
+
+- **Add wider headroom without remote rollback** : The 10% to 20% headroom in [Pick your budget](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#add-headroom-per-state) assumes phased validation with a remote rollback switch. Without server-side rollback or fleet cgroup metrics, start 25% to 40% above your aged, populated lab knee and validate across multi-day internal or beta testing before tightening `perceptible` or `background` clauses.
+- **Inspect budget state in test and bug reports** : Monitor Android vitals ANRs and `ApplicationExitInfo` across releases. On Android 18 (API level 38) and higher, review the [Memory budget section](https://developer.android.com/topic/performance/memory/guide/tools-overview.md.txt#memory-budget) of `adb shell dumpsys meminfo --package <package-name>` to verify the active limit, limit source, throttle events, and refaults, and log `PRESSURE_HIGH` or `PRESSURE_CRITICAL` occurrences in `OnOverBudgetListener` during beta testing to spot unexpected field pressure. Don't log routine `PRESSURE_LOW` events. On Android 17 QPR2 (API level 37.2), inspect the [memcg statistics](https://developer.android.com/topic/performance/memory/guide/tools-overview.md.txt#memcg) directly as described in [Quick assessment tools](https://developer.android.com/topic/performance/memory/guide/tools-overview.md.txt).
+- **Verify causality with a limit-off baseline** : When triaging jank or an ANR on a test device, pause limiting for your app's UID, reproduce on a fresh process, and then restore normal limiting, as described after this list. If the regression persists without the budget, investigate the app rather than raising `android:maxMb`.
+- **Trace reclaim stalls, zRAM pressure, and trim loops** : Capture a 30-second Perfetto trace to separate direct-reclaim stalls, zRAM exhaustion, and `onTrimMemory` or `OnOverBudgetListener` handlers that evict caches only to re-decode them immediately. Check `SwapFree` in `/proc/meminfo` or Perfetto `meminfo` counters, because `SwapFree` near 0 causes reclaim sleeps even when swap refaults look flat. Remember that `WorkManager` and `JobService` tasks run under your `background` budget, and that lowering your budget sharply when leaving `foreground` can trigger synchronous reclaim during UI transitions.
+
+On Android 17 QPR2, `am memory-limiter ignore <UID>` doesn't remove limits
+already applied to running processes. To start from a clean, unconstrained
+baseline on any release, pause limiting for your app's UID and force-stop the
+app:
+
+```bash
+adb shell am memory-limiter ignore <UID>
+adb shell am force-stop <package-name>
+```
+
+Relaunch the app and confirm that no limit is active before reproducing the
+baseline. On Android 18 and higher, check that the `Memory Budget` section of
+`adb shell dumpsys meminfo --package <package-name>` reports `Limit: none` for
+both the process and the package. On Android 17 QPR2, checking or resetting
+`memory.high` in the process and parent UID cgroup directories requires
+`adb root` on a `userdebug` build or an emulator image without Google Play. On a
+rooted device, verify that `memory.high` is `max` and write `max` if a
+previously written UID ceiling persists. On an unrooted `user` build running
+Android 17 QPR2, run `adb shell am memory-limiter ignore <UID>` after rebooting
+the device and before launching your app, or test a build without
+`<memory-budget>` declarations.
+
+Restore normal limiting and force-stop the app after the baseline run so
+subsequent launches pick up your configured budgets again:
+
+```bash
+adb shell am memory-limiter ignore none
+adb shell am force-stop <package-name>
+```
+
+The following 30-second Perfetto configuration captures frame timelines,
+per-process RSS, `/proc/meminfo` counters (including `SwapFree`), and reclaim
+events:
+
+```protobuf
+buffers {
+  size_kb: 65536
+  fill_policy: RING_BUFFER
+}
+duration_ms: 30000
+
+data_sources {
+  config {
+    name: "linux.process_stats"
+    process_stats_config {
+      scan_all_processes_on_start: true
+      proc_stats_poll_ms: 1000
+      record_process_dmabuf_rss: true
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "linux.sys_stats"
+    sys_stats_config {
+      meminfo_period_ms: 1000
+      vmstat_period_ms: 1000
+      psi_period_ms: 1000
+    }
+  }
+}
+
+data_sources {
+  config {
+    name: "android.surfaceflinger.frametimeline"
+  }
+}
+
+data_sources {
+  config {
+    name: "linux.ftrace"
+    ftrace_config {
+      ftrace_events: "sched/sched_switch"
+      ftrace_events: "sched/sched_wakeup"
+      ftrace_events: "sched/sched_blocked_reason"
+      ftrace_events: "kmem/rss_stat"
+      ftrace_events: "oom/oom_score_adj_update"
+      ftrace_events: "vmscan/mm_vmscan_memcg_reclaim_begin"
+      ftrace_events: "vmscan/mm_vmscan_memcg_reclaim_end"
+      ftrace_events: "vmscan/mm_vmscan_direct_reclaim_begin"
+      ftrace_events: "vmscan/mm_vmscan_direct_reclaim_end"
+      ftrace_events: "lowmemorykiller/lowmemory_kill"
+      symbolize_ksyms: true
+      throttle_rss_stat: true
+      atrace_categories: "am"
+      atrace_categories: "gfx"
+      atrace_categories: "view"
+      atrace_categories: "wm"
+      atrace_apps: "<package-name>"
+    }
+  }
+}
+```
+
+> [!NOTE]
+> **Note:** Recording the `vmscan/mm_vmscan_memcg_reclaim_begin` and `vmscan/mm_vmscan_memcg_reclaim_end` events requires a `userdebug` or `eng` build. On `user` builds, Perfetto skips those two events and still records the rest of the trace, including `vmscan/mm_vmscan_direct_reclaim_begin`, `vmscan/mm_vmscan_direct_reclaim_end`, and `SwapFree`.
