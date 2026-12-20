@@ -1,0 +1,127 @@
+diff --git a/docs/training/wearables/views/exit.md b/docs/training/wearables/views/exit.md
+index 4c95448a..45815019 100644
+--- a/docs/training/wearables/views/exit.md
++++ b/docs/training/wearables/views/exit.md
+@@ -63,26 +63,26 @@ class SwipeDismissFragment : Fragment() {
+     }
+ 
+     override fun onCreateView(
+-            inflater: LayoutInflater,
+-            container: ViewGroup?,
+-            savedInstanceState: Bundle?
++        inflater: LayoutInflater,
++        container: ViewGroup?,
++        savedInstanceState: Bundle?
+     ): View =
+-            SwipeDismissFrameLayout(activity).apply {
+-
+-                // If the fragment should fill the screen (optional), then in the layout file,
+-                // in the androidx.wear.widget.SwipeDismissFrameLayout element,
+-                // set the android:layout_width and android:layout_height attributes
+-                // to "match_parent".
+-
+-                inflater.inflate(
+-                        R.layout.swipe_dismiss_frame_layout,
+-                        this,
+-                        false
+-                ).also { inflatedView ->
+-                    addView(inflatedView)
+-                }
+-                addCallback(callback)
++        SwipeDismissFrameLayout(activity).apply {
++
++            // If the fragment should fill the screen (optional), then in the layout file,
++            // in the androidx.wear.widget.SwipeDismissFrameLayout element,
++            // set the android:layout_width and android:layout_height attributes
++            // to "match_parent".
++
++            inflater.inflate(
++                R.layout.swipe_dismiss_frame_layout,
++                this,
++                false
++            ).also { inflatedView ->
++                addView(inflatedView)
+             }
++            addCallback(callback)
++        }
+ }
+ ```
+ 
+@@ -90,39 +90,41 @@ class SwipeDismissFragment : Fragment() {
+ 
+ ```java
+ public class SwipeDismissFragment extends Fragment {
+-  private final Callback callback =
+-    new Callback() {
+-      @Override
+-        public void onSwipeStart() {
+-          // Optional
+-        }
++    private final Callback callback =
++        new Callback() {
++            @Override
++            public void onSwipeStarted(SwipeDismissFrameLayout layout) {
++                // Optional
++            }
+ 
+-        @Override
+-        public void onSwipeCancelled() {
+-          // Optional
+-        }
++            @Override
++            public void onSwipeCanceled(SwipeDismissFrameLayout layout) {
++                // Optional
++            }
+ 
+-        @Override
+-        public void onDismissed(SwipeDismissFrameLayout layout) {
+-          // Code here for custom behavior, such as going up the
+-          // back stack and destroying the fragment but staying in the app.
+-        }
+-      };
++            @Override
++            public void onDismissed(SwipeDismissFrameLayout layout) {
++                // Code here for custom behavior, such as going up the
++                // back stack and destroying the fragment but staying in the app.
++            }
++        };
+ 
+-  @Override
+-  public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+-    SwipeDismissFrameLayout swipeLayout = new SwipeDismissFrameLayout(getActivity());
++    @Override
++    public View onCreateView(
++            LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
++        SwipeDismissFrameLayout swipeLayout = new SwipeDismissFrameLayout(getActivity());
+ 
+-    // If the fragment should fill the screen (optional), then in the layout file,
+-    // in the androidx.wear.widget.SwipeDismissFrameLayout element,
+-    // set the android:layout_width and android:layout_height attributes
+-    // to "match_parent".
++        // If the fragment should fill the screen (optional), then in the layout file,
++        // in the androidx.wear.widget.SwipeDismissFrameLayout element,
++        // set the android:layout_width and android:layout_height attributes
++        // to "match_parent".
+ 
+-    View inflatedView = inflater.inflate(R.layout.swipe_dismiss_frame_layout, swipeLayout, false);
+-    swipeLayout.addView(inflatedView);
+-    swipeLayout.addCallback(callback);
++        View inflatedView =
++                inflater.inflate(R.layout.swipe_dismiss_frame_layout, swipeLayout, false);
++        swipeLayout.addView(inflatedView);
++        swipeLayout.addCallback(callback);
+ 
+-    return swipeLayout;
++        return swipeLayout;
+     }
+ }
+ ```
+@@ -230,7 +232,7 @@ When pressed, the power button returns the user to the watch face home screen. T
+ - If the user is at the watch face, pressing the hardware button opens the app launcher.
+ 
+ 
+-**Note** that when the power button is pressed, the
++**Note:** When the power button is pressed, the
+ `
+ isFinishing()` method of the `Activity` class does
+ not return `true`, and you can't intercept the key event.

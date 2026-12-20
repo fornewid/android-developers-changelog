@@ -1,5 +1,51 @@
 [
   {
+    "date": "2026-12-20T15:09:35Z",
+    "commit_hash": "d49dfbe1",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/ai/gemini-nano\" target=\"_blank\">Gemini Nano</a>",
+        "path": "ai/gemini-nano.md",
+        "summary": "The Gemini Nano documentation was updated to introduce the new Decisions API (Alpha) for on-device structured decisions, alongside reorganization and expansion of the Android skills section to include installation instructions for the Prompt, Embedding, and Decision APIs.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d49dfbe1_gemini-nano.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/memory/app-memory-budgets\" target=\"_blank\">Set app memory budgets</a>",
+        "path": "topic/performance/memory/app-memory-budgets.md",
+        "summary": "The app-memory-budgets.md documentation has been updated to include four new explanatory diagrams illustrating memory budget scoping, clause evaluation order, working-set refault curves, and the two-phase rollout process. Additionally, the guide expands on validation best practices (covering aged sessions, file cache eviction, and Private Space), clarifies the interactions between dynamic runtime budgets and display-scaling properties, adds a warning against unsupported manifest attributes, and introduces a new monitoring and troubleshooting section detailing diagnostics like `dumpsys` inspection, Perfetto tracing, and debug overrides.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d49dfbe1_app-memory-budgets.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/data-storage/room\" target=\"_blank\">Save data in a local database using Room</a>",
+        "path": "training/data-storage/room.md",
+        "summary": "The Room database documentation has been updated to include multiplatform target dependencies (such as iOS, macOS, Linux, WebAssembly, and Windows/JVM targets) for Room 3.0.3 in both Gradle Kotlin DSL and Groovy code snippets. This change matters because it guides developers on how to properly configure Room dependencies when building Kotlin Multiplatform projects.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d49dfbe1_room.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/views/confirm\" target=\"_blank\">Show confirmations on Wear</a>",
+        "path": "training/wearables/views/confirm.md",
+        "summary": "Updated documentation for Wear OS confirmation animations by cleaning up fully qualified class and constant URLs into concise references (e.g., using `ConfirmationActivity` and `EXTRA_ANIMATION_TYPE`), simplified the manifest XML snippet, and added an LLM documentation index link.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d49dfbe1_confirm.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/wearables/views/exit\" target=\"_blank\">Exit full-screen activities on Wear</a>",
+        "path": "training/wearables/views/exit.md",
+        "summary": "The documentation updates code snippets for implementing swipe-to-dismiss functionality in Wear OS fragments, reflecting API method renames (such as changing `onSwipeStart` to `onSwipeStarted` and `onSwipeCancelled` to `onSwipeCanceled` with layout parameters). Additionally, minor formatting and grammatical corrections were made to text sections.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/d49dfbe1_exit.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-19T15:09:13Z",
     "commit_hash": "6c10ccf9",
     "entries": [
