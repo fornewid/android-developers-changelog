@@ -40,7 +40,7 @@ Use the `play-policy-insights` [Android skill](https://developer.android.com/too
 <br />
 
 To see if there are any Play Policy Insights for your project, go to **Code \>
-Inspect for Play Policy Insights** Insights appear in the **Problems** tool
+Inspect for Play Policy Insights** . Insights appear in the **Problems** tool
 window and also as lint warnings in the corresponding files.
 ![](https://developer.android.com/static/studio/images/publish/ppi-window.png)
 

@@ -84,7 +84,7 @@ fun ScrollingGrid() {
   In the following code, the `20.dp` value
   specifies that every column is at least 20.dp, and all columns have equal
   widths. If the screen is 88.dp wide, there are 4 columns at 22.dp each.
-  <iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-scrollable-grid_4399ab70509ba11c2e463b45834900da68a8bddcb6a31058ddf4ed4a20018a35.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+  <iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-scrollable-grid_2d63b3ab626bf05abeeb2ffa6e726fd11dfd4e071e722ed3ba53d97808067812.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
 
 ## Collections that contain this guide
 

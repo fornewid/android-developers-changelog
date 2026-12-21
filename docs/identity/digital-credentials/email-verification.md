@@ -4,6 +4,8 @@ url: https://developer.android.com/identity/digital-credentials/email-verificati
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/identity/digital-credentials/llms.txt
+
 This document describes using Credential Manager to get a cryptographically
 verified email address from a user's device. This process removes the need for
 your app users to verify their email with one-time passwords (OTPs) or magic
@@ -15,12 +17,12 @@ This document explains the following areas:
 - User experience
 - Accounts supported
 - Implication of email deliverability
-- Comparison with [Sign in with Google](https://developer.android.com/identity/sign-in/credential-manager-siwg)
+- Comparison with [Sign in with Google](https://developer.android.com/identity/sign-in/credential-manager-siwg.md.txt)
 
 This guide assumes you are familiar with the following concepts:
 
-- [Credential Manager](https://developer.android.com/identity/credential-manager)
-- [Digital Credentials](https://developer.android.com/identity/digital-credentials)
+- [Credential Manager](https://developer.android.com/identity/credential-manager.md.txt)
+- [Digital Credentials](https://developer.android.com/identity/digital-credentials.md.txt)
 
 
 ## Android skills
@@ -29,7 +31,7 @@ This guide assumes you are familiar with the following concepts:
 
 ### Retrieve verified email
 
-Use an [Android skill](https://developer.android.com/tools/agents/android-skills) to integrate a secure, OTP-less email verification flow into your app. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli), run:
+Use an [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to integrate a secure, OTP-less email verification flow into your app. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
 
     android skills add verified-email
 
@@ -55,7 +57,7 @@ The user experience for sharing a verified email is as follows:
 2. A bottom sheet appears, showing the information that will be shared with the app. If no information is available on that device, the user sees a generic error message.
 3. After the user taps **Agree and Continue**, display a success or failure message.
 4. **Note**: If the verified email you receive does not match what you expect, inform the user about the mismatch and either ask them to try again with a different credential or provide an alternate verification method, such as through OTPs.
-5. (Optional, recommended) If the user is signing up for your service, you should prompt the user to [create](https://developer.android.com/identity/passkeys/create-passkeys) a [passkey](https://developer.android.com/identity/passkeys) to make it easier for them to sign in subsequently.
+5. (Optional, recommended) If the user is signing up for your service, you should prompt the user to [create](https://developer.android.com/identity/passkeys/create-passkeys.md.txt) a [passkey](https://developer.android.com/identity/passkeys.md.txt) to make it easier for them to sign in subsequently.
 6. **Note**: The email verification process doesn't automatically trigger passkey creation. However, it is highly recommended to include the steps for passkey creation. Passkeys help users by making it easier and more secure for them to sign in, and remove the need for the conventional username and password interaction.
 
 ### Include primary and fallback flows
@@ -75,7 +77,7 @@ suggested user experience, for email verification.
 
 Users can immediately create an account with a verified email without a separate
 verification step. Optionally, prompt the user to add a passkey. If they opt to
-add a passkey, trigger the [passkey creation](https://developer.android.com/identity/passkeys/create-passkeys) flow.
+add a passkey, trigger the [passkey creation](https://developer.android.com/identity/passkeys/create-passkeys.md.txt) flow.
 ![Image showing the digital credentials UI in Credential Manager](https://developer.android.com/static/identity/digital-credentials/images/email-verification-figure1.png) **Figure 1.** Email verification during sign up.
 
 #### Account recovery
@@ -119,7 +121,7 @@ Verification](https://firebase.google.com/docs/phone-number-verification).
 
 ## Validity and freshness
 
-The system issues [verifiable credentials](https://developer.android.com/identity/digital-credentials) (VCs) based on the user's current
+The system issues [verifiable credentials](https://developer.android.com/identity/digital-credentials.md.txt) (VCs) based on the user's current
 email from the active Google Accounts on the device. These credentials are
 issued to the device in advance, typically while the device is idle. While these
 credentials might remain valid for multiple days, the system performs a check at
@@ -141,7 +143,7 @@ definitive method for confirming email deliverability.
 
 ## Comparison with Sign in with Google
 
-While both Digital Credentials and [Sign in with Google](https://developer.android.com/identity/sign-in/credential-manager-siwg) solutions provide a
+While both Digital Credentials and [Sign in with Google](https://developer.android.com/identity/sign-in/credential-manager-siwg.md.txt) solutions provide a
 verified email, the user flows and use cases are different:
 
 - **Use cases**: The Credential Manager email verification flow is not exclusively used in sign up or sign in use cases, but rather can be used in any use case involving the retrieval of verified email. This could include account recovery as well.
@@ -155,4 +157,4 @@ verified email, the user flows and use cases are different:
 
 ## Next steps
 
-To implement this feature in your app, see the [Implementation guide](https://developer.android.com/identity/digital-credentials/email-verification-implementation).
+To implement this feature in your app, see the [Implementation guide](https://developer.android.com/identity/digital-credentials/email-verification-implementation.md.txt).

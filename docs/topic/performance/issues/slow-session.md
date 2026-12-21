@@ -202,7 +202,7 @@ Here are the main ADPF features:
 - [CPU Performance Hint API](https://source.android.com/docs/core/perf/performance-hint-api): Provide performance hints that let Android choose the right performance settings (for example, CPU operating point or core) for the workload.
 - [Game Mode API and Game State API](https://developer.android.com/games/optimize/adpf/gamemode/about-API-and-interventions.md.txt): Enable game play optimization by prioritizing performance or battery life characteristics, based on user's settings and game specific configurations.
 - [Fixed Performance Mode](https://developer.android.com/games/optimize/adpf/fixed-performance-mode.md.txt): Enable fixed-performance mode on a device during benchmarking to get measurements that aren't altered by dynamic CPU clocking.
-- [Power Efficiency Mode](https://developer.android.com/reference/android/os/PerformanceHintManager.Session.md.txt#setPreferPowerEfficiency(boolean)): Tells the session that the threads in Performance Hint Session can be safely scheduled to prefer power efficiency over performance. Available in Android 15 (API leve 35).
+- [Power Efficiency Mode](https://developer.android.com/reference/android/os/PerformanceHintManager.Session.md.txt#setPreferPowerEfficiency(boolean)): Tells the session that the threads in Performance Hint Session can be safely scheduled to prefer power efficiency over performance. Available in Android 15 (API level 35).
 
 ### How to use ADPF in native Android projects
 

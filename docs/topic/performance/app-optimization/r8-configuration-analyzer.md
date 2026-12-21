@@ -43,7 +43,9 @@ using a dedicated standalone Gradle task or automatically during an R8 build.
 When actively iterating on keep rules, use the standalone Gradle task to quickly
 evaluate the impact of your changes without fully building the APK or Bundle:
 
-    ./gradlew :app:analyzeReleaseR8Config
+```bash
+./gradlew :app:analyzeReleaseR8Config
+```
 
 Because this task skips APK or Bundle generation, it provides a much shorter
 feedback loop. This lets you rapidly analyze how your keep rules affect
@@ -87,18 +89,22 @@ Now you can set the
 `com.android.tools.r8.dumpkeepradiushtmltodirectory` system property when
 running a Gradle task with a build enabled with R8.
 
-    ./gradlew assembleRelease \
-        -Dcom.android.tools.r8.dumpkeepradiushtmltodirectory=<output_directory>
+```bash
+./gradlew assembleRelease \
+    -Dcom.android.tools.r8.dumpkeepradiushtmltodirectory=<output_directory>
+```
 
 For example, use the following command to generate the HTML report in the
 `/tmp/r8analysis` directory:
 
-    # To create the /tmp/r8analysis folder.
-    mkdir -p /tmp/r8analysis
+```bash
+# To create the /tmp/r8analysis folder.
+mkdir -p /tmp/r8analysis
 
-    # To generate the report in the /tmp/r8analysis folder.
-    ./gradlew assembleRelease \
-        -Dcom.android.tools.r8.dumpkeepradiushtmltodirectory=/tmp/r8analysis
+# To generate the report in the /tmp/r8analysis folder.
+./gradlew assembleRelease \
+    -Dcom.android.tools.r8.dumpkeepradiushtmltodirectory=/tmp/r8analysis
+```
 
 ## Understand the report
 
@@ -150,7 +156,7 @@ your app, do the following:
 
 1. For each keep rule, see the percentage of classes, fields, and methods that cannot be optimized by R8 in Configuration Analyzer. Use this to identify the keep rules preventing optimization in a large number of classes, fields, or methods. The optimization properties prevented by each keep rule is also listed.
 2. If you see a keep rule that is preventing optimization of a large number of classes, you should make sure to check which classes, fields and methods are prevented from optimization by the keep rule to see if this rule is keeping items that are not invoked dynamically using reflection.
-3. Reduce the optimization blocked by keep rules by targeting only necessary classes, fields, or methods by [choosing the right keep option](https://developer.android.com/topic/performance/app-optimization/add-keep-rules#choose-keep) and [following the best practices](https://developer.android.com/topic/performance/app-optimization/keep-rules-best-practices).
+3. Reduce the optimization blocked by keep rules by targeting only necessary classes, fields, or methods by [choosing the right keep option](https://developer.android.com/topic/performance/app-optimization/add-keep-rules.md.txt#choose-keep) and [following the best practices](https://developer.android.com/topic/performance/app-optimization/keep-rules-best-practices.md.txt).
 4. Investigate and run tests that cover the affected classes, fields and methods of the keep rule and refine the keep rules.
 
 ## Inspect optimization of libraries

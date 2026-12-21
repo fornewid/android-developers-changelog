@@ -4,6 +4,8 @@ url: https://developer.android.com/design/ui/mobile/guides/widgets/layouts
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/design/ui/mobile/guides/widgets/llms.txt
+
 Craft effective widget layouts by first identifying your core content. Your
 layout dictates how information and interactive elements are organized within
 your widget. Android offers several prebuilt layouts for toolbars, text, list
@@ -19,7 +21,7 @@ and grid-type widgets to streamline this process.
 
 ### Glance canonical widget layouts
 
-Use the Glance canonical widget layouts [Android skill](https://developer.android.com/tools/agents/android-skills) to create home screen widgets using Jetpack Glance canonical layouts. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli), run:
+Use the Glance canonical widget layouts [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to create home screen widgets using Jetpack Glance canonical layouts. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
 
     android skills add glance-canonical-layouts
 
@@ -38,7 +40,7 @@ where a single line of text effectively conveys the message.
 
 
 Include an image for added visual impact. For more information, see
-[Breakpoints](https://developer.android.com/design/ui/mobile/guides/widgets/sizing#breakpoints)
+[Breakpoints](https://developer.android.com/design/ui/mobile/guides/widgets/sizing.md.txt#breakpoints)
 to learn how to adapt this layout for different screen sizes.
 ![](https://developer.android.com/static/images/design/ui/mobile/widgets/02_Text_and_Image.jpg)
 
@@ -60,7 +62,7 @@ quick access to frequently used functions.
 Toolbars present app branding followed by buttons for the most used tasks
 that are ideal for toggleable settings or task links. When resizing, less
 commonly used options can be hidden in favor of more common actions. Use
-[Breakpoints](https://developer.android.com/design/ui/mobile/guides/widgets/sizing#breakpoints)
+[Breakpoints](https://developer.android.com/design/ui/mobile/guides/widgets/sizing.md.txt#breakpoints)
 to add a new minimum 48dp tappable button when there's room.
 ![](https://developer.android.com/static/images/design/ui/mobile/widgets/02_Toolbar.jpg)
 

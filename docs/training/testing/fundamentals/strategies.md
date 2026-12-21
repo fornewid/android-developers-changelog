@@ -4,6 +4,8 @@ url: https://developer.android.com/training/testing/fundamentals/strategies
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/training/testing/fundamentals/llms.txt
+
 [Video](https://www.youtube.com/watch?v=qeFWCYc7u3E)
 
 Automated testing helps you improve app quality in multiple ways. For example,
@@ -32,7 +34,7 @@ where to run them and how often.
 
 ### Create a testing strategy
 
-Use the Testing Setup [Android skill](https://developer.android.com/tools/agents/android-skills) to analyze and create a testing strategy for native Android apps. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli), run:
+Use the Testing Setup [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to analyze and create a testing strategy for native Android apps. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
 
     android skills add testing-setup
 
@@ -101,13 +103,13 @@ define their categories differently, for example using 5 layers:
 - **A unit** test is run on the host machine and verifies a single functional unit of logic with no dependencies on the Android framework.
   - Example: verifying off-by-one errors in a mathematical function.
 - A **component** test verifies the functionality or appearance of a module or component independently from other components in the system. Unlike unit tests, the surface area of a component test extends to higher abstractions above individual methods and classes.
-  - Example: [Screenshot test](https://developer.android.com/training/testing/ui-tests/screenshot) for a custom button
+  - Example: [Screenshot test](https://developer.android.com/training/testing/ui-tests/screenshot.md.txt) for a custom button
 - A **feature** test verifies the interaction of two or more independent components or modules. Feature tests are larger and more complex, and usually operate at the feature level.
-  - Example: [UI behavior tests](https://developer.android.com/training/testing/ui-tests/behavior) that verifies the state management in a screen
+  - Example: [UI behavior tests](https://developer.android.com/training/testing/ui-tests/behavior.md.txt) that verifies the state management in a screen
 - An **application** test verifies the functionality of the entire application in the form of a deployable binary. They are large integration tests that use a debuggable binary, such as a dev build that can contain testing hooks, as the system under test.
   - Example: UI behavior test to verify configuration changes in a foldable, localization and accessibility tests
 - **A release candidate** test verifies the functionality of a release build. They are similar to application tests, except that the application binary is **minified and optimized** . These are large end-to-end integration tests that run in an environment as close to production as possible without exposing the app to public user accounts or public backends.
-  - Example: Critical user journeys, [performance testing](https://developer.android.com/training/testing/instrumented-tests/performance)
+  - Example: Critical user journeys, [performance testing](https://developer.android.com/training/testing/instrumented-tests/performance.md.txt)
 
 This categorization takes into account fidelity, time, scope and level of
 isolation. You can have different types of tests across multiple layers. For
@@ -117,8 +119,8 @@ performance tests.
 |   | Scope | Network access | Execution | Build type | Lifecycle |
 |---|---|---|---|---|---|
 | **Unit** | Single method or class with minimal dependencies. | No | Local | Debuggable | Pre-merge |
-| **Component** | Module or component level Multiple classes together | No | Local [**Robolectric**](https://developer.android.com/training/testing/local-tests/robolectric) **Emulator** | Debuggable | Pre-merge |
-| **Feature** | Feature level Integration with components owned by other teams | **Mocked** | Local [Robolectric](https://developer.android.com/training/testing/local-tests/robolectric) Emulator **Devices** | Debuggable | Pre-merge |
+| **Component** | Module or component level Multiple classes together | No | Local [**Robolectric**](https://developer.android.com/training/testing/local-tests/robolectric.md.txt) **Emulator** | Debuggable | Pre-merge |
+| **Feature** | Feature level Integration with components owned by other teams | **Mocked** | Local [Robolectric](https://developer.android.com/training/testing/local-tests/robolectric.md.txt) Emulator **Devices** | Debuggable | Pre-merge |
 | **Application** | Application level Integration with features and/or services owned by other teams | Mocked **Staging server** **Prod server** | Emulator Devices | Debuggable | Pre-merge **Post-merge** |
 | **Release Candidate** | Application level Integration with features and/or services owned by other teams | Prod server | Emulator Devices | **Minified release build** | Post-merge **Pre-release** |
 
@@ -136,12 +138,12 @@ categories:
 
 | Subject under test | Description of what is being testing | Test category | Example type of test |
 |---|---|---|---|
-| Form validator logic | A class that validates the email address against a regular expression and checks that the password field was entered. It has no dependencies. | Unit tests | [Local JVM unit test](https://developer.android.com/training/testing/local-tests) |
-| Sign-in form UI behavior | A form with a button that is only enabled when the form has been validated | Component tests | [UI behavior test](https://developer.android.com/training/testing/ui-tests/behavior) running on [Robolectric](https://developer.android.com/training/testing/local-tests/robolectric) |
-| Sign-in form UI appearance | A form following a UX specification | Component tests | [Compose Preview Screenshot test](https://developer.android.com/studio/preview/compose-screenshot-testing-with-testsuites) |
-| Integration with the auth manager | The UI that sends credentials to an auth manager and receives responses that can contain different errors. | Feature tests | [JVM test with fakes](https://developer.android.com/training/testing/fundamentals/test-doubles) |
-| Sign-in dialog | A screen showing the sign-in form when the login button is pressed. | Application tests | [UI behavior test](https://developer.android.com/training/testing/ui-tests/behavior) running on [Robolectric](https://developer.android.com/training/testing/local-tests/robolectric) |
-| Critical user journey: Signing in | A complete sign-in flow using a test account against a staging server | Release Candidate | End-to-end [Compose UI behavior test](https://developer.android.com/develop/ui/compose/testing) running on device |
+| Form validator logic | A class that validates the email address against a regular expression and checks that the password field was entered. It has no dependencies. | Unit tests | [Local JVM unit test](https://developer.android.com/training/testing/local-tests.md.txt) |
+| Sign-in form UI behavior | A form with a button that is only enabled when the form has been validated | Component tests | [UI behavior test](https://developer.android.com/training/testing/ui-tests/behavior.md.txt) running on [Robolectric](https://developer.android.com/training/testing/local-tests/robolectric.md.txt) |
+| Sign-in form UI appearance | A form following a UX specification | Component tests | [Compose Preview Screenshot test](https://developer.android.com/studio/preview/compose-screenshot-testing-with-testsuites.md.txt) |
+| Integration with the auth manager | The UI that sends credentials to an auth manager and receives responses that can contain different errors. | Feature tests | [JVM test with fakes](https://developer.android.com/training/testing/fundamentals/test-doubles.md.txt) |
+| Sign-in dialog | A screen showing the sign-in form when the login button is pressed. | Application tests | [UI behavior test](https://developer.android.com/training/testing/ui-tests/behavior.md.txt) running on [Robolectric](https://developer.android.com/training/testing/local-tests/robolectric.md.txt) |
+| Critical user journey: Signing in | A complete sign-in flow using a test account against a staging server | Release Candidate | End-to-end [Compose UI behavior test](https://developer.android.com/develop/ui/compose/testing.md.txt) running on device |
 
 In some cases, whether something belongs to one category or another can be
 subjective. There can be additional reasons why a test is moved up or down, such
@@ -186,4 +188,4 @@ For example, if you move tests to a nightly cadence, you might decrease CI build
 and test times, but you could also prolong the feedback loop.
 
 > [!NOTE]
-> **Note:** See [Continuous Integration basics](https://developer.android.com/training/testing/continuous-integration) for more information on how to automate your build and tests.
+> **Note:** See [Continuous Integration basics](https://developer.android.com/training/testing/continuous-integration.md.txt) for more information on how to automate your build and tests.

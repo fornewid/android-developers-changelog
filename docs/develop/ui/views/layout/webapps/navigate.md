@@ -224,6 +224,9 @@ configuration changes. Note that this persistence applies only when using
 `WebViewCompat.navigate`. If you use `WebView.loadUrl`, custom headers aren't
 saved in the `WebView` state bundle and are lost upon restoration.
 
+> [!CAUTION]
+> **Caution:** `WebViewCompat.navigate` ignores a `Referer` header passed to `addAdditionalHeaders`, unlike `WebView.loadUrl`, which uses a `Referer` entry in `additionalHttpHeaders` as the navigation's referrer. To set the referrer of a navigation, see [Set the referrer](https://developer.android.com/develop/ui/views/layout/webapps/navigate.md.txt#set-the-referrer).
+
 ### Common use cases
 
 Common use cases for passing host app context include the following:
@@ -269,6 +272,110 @@ NavigationParameters params = new NavigationParameters.Builder()
 WebViewCompat.navigate(webView, "https://www.example.com", params);
 ```
 
+## Set the referrer
+
+Use the experimental [`NavigationParameters.Builder.setReferrer`](https://developer.android.com/reference/androidx/webkit/NavigationParameters.Builder.md.txt#setReferrer(java.lang.String)) method,
+available in `androidx.webkit` 1.19.0-alpha03 and higher, to set the HTTP
+referrer of a `WebViewCompat.navigate` navigation. `WebView` sends the referrer
+to the server in the `Referer` request header and exposes it to the page as
+`document.referrer`. This behavior matches `WebView.loadUrl` when you pass a
+`Referer` entry in `additionalHttpHeaders`. For example, set the referrer so
+that your site's analytics attribute the visit to the referring page instead
+of to direct traffic.
+
+By default, the referrer is `null`, so `WebView` doesn't send a `Referer`
+header and `document.referrer` is empty. Setting a referrer doesn't change any
+other `WebViewCompat.navigate` behavior.
+
+When you use `setReferrer`, keep the following in mind:
+
+- **Feature check:** Setting the referrer requires
+  `WebViewFeature.WEBVIEW_NAVIGATE_REFERRER`, in addition to
+  `WebViewFeature.WEBVIEW_NAVIGATE_EXPERIMENTAL_V1`, which is required for
+  `WebViewCompat.navigate` itself. If `WEBVIEW_NAVIGATE_REFERRER` isn't
+  supported, `setReferrer` has no effect and doesn't throw an exception, so
+  the navigation proceeds without a referrer. If your app requires the
+  referrer, fall back to `WebView.loadUrl` with a `Referer` header, which
+  `WebView` honors on versions that don't support `WEBVIEW_NAVIGATE_REFERRER`.
+
+- **Valid URL required:** A non-null referrer must be a valid `http` or
+  `https` URL. Passing `null` sends no referrer. Any other value, such as an
+  `android-app://` URL, causes `WebViewCompat.navigate` to throw an
+  `IllegalArgumentException`, and no navigation starts.
+
+- **Referrer policy:** `WebView` applies the default
+  `strict-origin-when-cross-origin` referrer policy. The destination receives
+  the full URL only for same-origin navigations. For cross-origin
+  navigations, the destination receives only the origin, such as
+  `https://www.example.com/`. For an `https` to `http` downgrade, the
+  destination receives no referrer. There is no API to choose a different
+  referrer policy.
+
+- **Precedence over headers:** `WebViewCompat.navigate` ignores a `Referer`
+  header passed through `addAdditionalHeaders`. If you supply both a
+  `Referer` header and `setReferrer`, `WebView` uses the value from
+  `setReferrer`.
+
+- **Per-navigation scope:** Like all `NavigationParameters`, the referrer
+  applies only to this navigation, not to subsequent user-initiated
+  navigations.
+
+- **Saved state:** `WebView` saves and restores the referrer as part of its
+  saved state, as it does for `WebView.loadUrl`. The referrer is saved as a
+  separate field, not as part of the additional headers.
+
+### Implementation example
+
+The following example checks for both required features,
+`WebViewFeature.WEBVIEW_NAVIGATE_EXPERIMENTAL_V1` and
+`WebViewFeature.WEBVIEW_NAVIGATE_REFERRER`, falls back to `WebView.loadUrl`
+with a `Referer` header when the referrer isn't supported, and otherwise
+navigates with a referrer:
+
+### Kotlin
+
+```kotlin
+@OptIn(WebViewCompat.ExperimentalNavigate::class)
+fun navigateWithReferrer(webView: WebView, url: String, referrer: String) {
+    if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEBVIEW_NAVIGATE_EXPERIMENTAL_V1) ||
+        !WebViewFeature.isFeatureSupported(WebViewFeature.WEBVIEW_NAVIGATE_REFERRER)) {
+        // Fallback: loadUrl() honors a Referer extra header on all WebView versions.
+        webView.loadUrl(url, mapOf("Referer" to referrer))
+        return
+    }
+    val params = NavigationParameters.Builder()
+        .setReferrer(referrer) // must be a valid http(s) URL
+        .build()
+    WebViewCompat.navigate(webView, url, params)
+}
+```
+
+### Java
+
+```java
+@OptIn(markerClass = WebViewCompat.ExperimentalNavigate.class)
+void navigateWithReferrer(WebView webView, String url, String referrer) {
+    if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEBVIEW_NAVIGATE_EXPERIMENTAL_V1)
+            || !WebViewFeature.isFeatureSupported(WebViewFeature.WEBVIEW_NAVIGATE_REFERRER)) {
+        // Fallback: loadUrl() honors a Referer extra header on all WebView versions.
+        webView.loadUrl(url, Collections.singletonMap("Referer", referrer));
+        return;
+    }
+    NavigationParameters params = new NavigationParameters.Builder()
+            .setReferrer(referrer) // must be a valid http(s) URL
+            .build();
+    WebViewCompat.navigate(webView, url, params);
+}
+```
+
+No changes to your web content are required. The destination page reads the
+referrer the same way as for any other navigation:
+
+```javascript
+// In the page's JavaScript, read the referrer that the WebView navigation supplied.
+console.log(document.referrer); // e.g. "https://www.example.com/" (origin only if cross-origin)
+```
+
 ## Failure modes and error handling
 
 The `WebViewCompat.navigate` API provides distinct mechanisms for handling
@@ -277,11 +384,13 @@ configuration errors and runtime navigation failures:
 ### Invalid argument exceptions
 
 Passing invalid arguments triggers a synchronous `IllegalArgumentException`.
+
 Common causes include the following:
 
 - Passing `null` for required non-null parameters (`webView`, `url`, or `params`).
 - Supplying an unsupported URL scheme, such as `javascript:`.
 - Passing malformed HTTP header keys or values that don't conform to RFC 2616 specifications.
+- Supplying a non-null referrer with `setReferrer` that isn't a valid `http` or `https` URL.
 
 ### Navigation process errors
 
@@ -343,7 +452,8 @@ follow these recommendations:
 - **Migrate from `loadUrl` to `navigate`:** Migrate all legacy
   `WebView.loadUrl` calls to `WebViewCompat.navigate`. This ensures uniform
   history management and ensures headers are always saved as part of the
-  saved state.
+  saved state. If a `loadUrl` call passes a `Referer` header, use
+  `setReferrer` instead. See [Set the referrer](https://developer.android.com/develop/ui/views/layout/webapps/navigate.md.txt#set-the-referrer).
 
 - **Always verify feature support:** Before invoking the API, confirm
   runtime support with `WebViewFeature.isFeatureSupported` to safeguard

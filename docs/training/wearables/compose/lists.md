@@ -138,9 +138,8 @@ of the items and the direction of scrolling gestures:
 - Items are composed from the bottom to the top, meaning index 0 appears at the bottom of the screen.
 - Scrolling up reveals items with higher indexes.
 
-To add a snap-and-fling behavior along with reverse layout, you can combine
-`flingBehavior` and `rotaryScrollableBehavior` as shown in the following
-snippet:
+The following snippet shows how to use `reverseLayout = true` with
+`TransformingLazyColumn`:
 
 ```kotlin
 val columnState = rememberTransformingLazyColumnState()
@@ -231,7 +230,7 @@ ScreenScaffold(
 ## SwipeToReveal in Lists
 
 The [`SwipeToReveal`](https://developer.android.com/reference/kotlin/androidx/wear/compose/material3/SwipeToReveal.composable.md.txt#SwipeToReveal(kotlin.Function1,kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Function1,kotlin.Function1,kotlin.Function1,androidx.wear.compose.material3.RevealState,androidx.wear.compose.material3.RevealDirection,kotlin.Boolean,androidx.wear.compose.foundation.GestureInclusion,androidx.compose.ui.unit.Dp,kotlin.Function0)) component lets you access actions for a list item, such
-as a `Card` or `Chip`, by swiping. Swiping typically reveals one or two action
+as a `Card` or `Button`, by swiping. Swiping typically reveals one or two action
 buttons (such as "Delete" or "More") from the side.
 
 When using `SwipeToReveal` within a `TransformingLazyColumn`, follow these
@@ -240,7 +239,7 @@ guidelines:
 - **Reset on scroll**: When the user scrolls the list, reset any swiped-open items to their covered state.
 - **Consistent heights** : Set the action button heights to match the inner swiped item (whether it's a `Button` or a `Card`) to ensure a consistent look.
 - **Transform the container** : Apply the `transformedHeight` modifier and `transformationSpec` to the `SwipeToReveal` component itself.
-- **Do not double-transform** : Don't apply `transformedHeight` or `transformation` modifiers to the inner swiped item (the card or button inside the `SwipeToReveal` container).
+- **Do not double-transform** : Don't apply the `transformedHeight` modifier or `transformation` parameter to the inner swiped item (the card or button inside the `SwipeToReveal` container).
 
 ## Custom composables in lists
 

@@ -4,13 +4,15 @@ url: https://developer.android.com/develop/ui/compose/build-adaptive-apps
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/ui/llms.txt
+
 ## Android skills
 
 [View on GitHub](https://github.com/android/skills/tree/main/jetpack-compose/adaptive)
 
 ### Build adaptive layouts with Jetpack Compose
 
-Use an Android skill to build UI that adapts to different Android devices including foldables, tablets, and desktops. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli), run:
+Use an Android skill to build UI that adapts to different Android devices including foldables, tablets, and desktops. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
 
     android skills add adaptive
 

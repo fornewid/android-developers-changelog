@@ -4,6 +4,8 @@ url: https://developer.android.com/guide/playcore/engage
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/guide/playcore/engage/llms.txt
+
 Boost app engagement by reaching your users where they are. Integrate **Engage
 SDK** to deliver personalized recommendations and continuation content directly
 to users across multiple on-device Google surfaces, like
@@ -14,7 +16,7 @@ takes most apps about a week of developer time. Learn more at our
 [business site](http://play.google.com/console/about/programs/EngageSDK).
 
 > [!NOTE]
-> **Note:** **Get started:** Review the **[Eligibility, reach, and requirements](https://developer.android.com/guide/playcore/engage/eligibility)** guide and [submit the Engage SDK interest form](https://support.google.com/googleplay/contact/Engage_SDK).
+> **Note:** **Get started:** Review the **[Eligibility, reach, and requirements](https://developer.android.com/guide/playcore/engage/eligibility.md.txt)** guide and [submit the Engage SDK interest form](https://support.google.com/googleplay/contact/Engage_SDK).
 
 ## Engage SDK content surfaces
 
@@ -26,15 +28,15 @@ takes most apps about a week of developer time. Learn more at our
 Engage SDK supports content across several different verticals. For
 vertical-specific integration instructions, see the following guides:
 
-- [Engage SDK Watch integration guide](https://developer.android.com/guide/playcore/engage/watch)
-- [Engage SDK Listen integration guide](https://developer.android.com/guide/playcore/engage/listen)
-- [Engage SDK Read integration guide](https://developer.android.com/guide/playcore/engage/read)
-- [Engage SDK Shopping integration guide](https://developer.android.com/guide/playcore/engage/shopping)
-- [Engage SDK Food integration guide](https://developer.android.com/guide/playcore/engage/food)
-- [Engage SDK Social integration guide](https://developer.android.com/guide/playcore/engage/social)
-- [Engage SDK Travel integration guide](https://developer.android.com/guide/playcore/engage/travel)
-- [Engage SDK Health \& Fitness integration guide](https://developer.android.com/guide/playcore/engage/healthandfitness)
-- [Engage SDK Other Verticals integration guide](https://developer.android.com/guide/playcore/engage/otherverticals)
+- [Engage SDK Watch integration guide](https://developer.android.com/guide/playcore/engage/watch.md.txt)
+- [Engage SDK Listen integration guide](https://developer.android.com/guide/playcore/engage/listen.md.txt)
+- [Engage SDK Read integration guide](https://developer.android.com/guide/playcore/engage/read.md.txt)
+- [Engage SDK Shopping integration guide](https://developer.android.com/guide/playcore/engage/shopping.md.txt)
+- [Engage SDK Food integration guide](https://developer.android.com/guide/playcore/engage/food.md.txt)
+- [Engage SDK Social integration guide](https://developer.android.com/guide/playcore/engage/social.md.txt)
+- [Engage SDK Travel integration guide](https://developer.android.com/guide/playcore/engage/travel.md.txt)
+- [Engage SDK Health \& Fitness integration guide](https://developer.android.com/guide/playcore/engage/healthandfitness.md.txt)
+- [Engage SDK Other Verticals integration guide](https://developer.android.com/guide/playcore/engage/otherverticals.md.txt)
 
 Engage SDK is also available for TV. Refer to the
 [Engage for TV](https://developer.android.com/guide/playcore/engage/tv) guidelines to integrate for TV.
@@ -49,7 +51,7 @@ for information about how to add recommended content to TV.
 
 ### Integrate Engage SDK
 
-Use the Engage SDK [Android skill](https://developer.android.com/tools/agents/android-skills) to integrate, debug, and resolve implementation issues. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli), run:
+Use the Engage SDK [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to integrate, debug, and resolve implementation issues. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
 
     android skills add engage-sdk-integration
 
