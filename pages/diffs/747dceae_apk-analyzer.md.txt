@@ -1,0 +1,22 @@
+diff --git a/docs/studio/debug/apk-analyzer.md b/docs/studio/debug/apk-analyzer.md
+index 108338b2..d1beba22 100644
+--- a/docs/studio/debug/apk-analyzer.md
++++ b/docs/studio/debug/apk-analyzer.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/studio/debug/apk-analyzer
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/studio/debug/llms.txt
++
+ Android Studio includes an APK Analyzer that provides immediate insight into the
+ composition of your APK or Android App Bundle after the build process completes.
+ Using the APK Analyzer can reduce the time you spend debugging issues with DEX
+@@ -37,7 +39,7 @@ There are three ways to access the APK Analyzer when a project is open:
+ 
+ ### R8 analyzer
+ 
+-Use an [Android skill](https://developer.android.com/tools/agents/android-skills) to optimize your app's size and performance using R8. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli), run:
++Use an [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to optimize your app's size and performance using R8. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
+ 
+     android skills add r8-analyzer
+ 

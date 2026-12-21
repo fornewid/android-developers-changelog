@@ -1,0 +1,13 @@
+diff --git a/docs/training/testing/other-components/ui-automator-legacy.md b/docs/training/testing/other-components/ui-automator-legacy.md
+index 5648387d..ec1bbbdc 100644
+--- a/docs/training/testing/other-components/ui-automator-legacy.md
++++ b/docs/training/testing/other-components/ui-automator-legacy.md
+@@ -387,7 +387,7 @@ fun testTwoPlusThreeEqualsFive() {
+ 
+ ## Run UI Automator tests on a device or emulator
+ 
+-You can run UI Automator tests from [Android Studio](https://developer.android.com/studio.md.txt) or from the
++You can run UI Automator tests from [Android Studio](https://developer.android.com/studio) or from the
+ command-line. Make sure to specify `AndroidJUnitRunner` as the default
+ instrumentation runner in your project.
+ 
