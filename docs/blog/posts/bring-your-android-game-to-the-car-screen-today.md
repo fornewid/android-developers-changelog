@@ -105,28 +105,49 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/jan-kleinert) ![View Jan Kleinert's profile](https://developer.android.com/static/blog/assets/Jan_Kleinert_044ab3d483_va23A.webp) ![View Jan Kleinert's profile](https://developer.android.com/static/blog/assets/Jan_Kleinert_044ab3d483_va23A.webp)
 Continue reading
-- 3 Authors 19 May 2026 19 May 2026 ![](https://developer.android.com/static/blog/assets/Google_For_Developers_Android_Text_Strapi_2000x1000_2d4221d884_2cdxMf.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Google_For_Developers_Android_Text_Strapi_2000x1000_2d4221d884_2cdxMf.webp) [![View Jan Kleinert's profile](https://developer.android.com/static/blog/assets/Jan_Kleinert_044ab3d483_va23A.webp)](https://developer.android.com/blog/authors/jan-kleinert.md.txt)[![View Noam Gefen's profile](https://developer.android.com/static/blog/assets/PXL_20250405_073558833_2_6db88dff58_46HBa.webp)](https://developer.android.com/blog/authors/noam-gefen.md.txt)[![View Thomas Weathers's profile](https://developer.android.com/static/blog/assets/DSC_0714_1_d2ffa1fb8f_Z1ktX8N.webp)](https://developer.android.com/blog/authors/thomas-weathers.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [What's new in Android for Cars: Unifying platforms and unlocking premium experiences](https://developer.android.com/blog/posts/whats-new-in-android-for-cars-unifying-platforms-and-unlocking-premium-experiences.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/whats-new-in-android-for-cars-unifying-platforms-and-unlocking-premium-experiences.md.txt) We're thrilled to see developers continuing to bring their apps and experiences to Android for Cars! Over the past year, we've continued to see strong growth and momentum in the app ecosystem on Android Auto and cars with Google built-in.
-  [Jan Kleinert](https://developer.android.com/blog/authors/jan-kleinert.md.txt), [Noam Gefen](https://developer.android.com/blog/authors/noam-gefen.md.txt), [Thomas Weathers](https://developer.android.com/blog/authors/thomas-weathers.md.txt) • 3 min read
+  [Jan Kleinert](https://developer.android.com/blog/authors/jan-kleinert.md.txt), [Noam Gefen](https://developer.android.com/blog/authors/noam-gefen.md.txt), [Thomas Weathers](https://developer.android.com/blog/authors/thomas-weathers.md.txt)
+
+
+  We're thrilled to see developers continuing to bring their apps and experiences to Android for Cars! Over the past year, we've continued to see strong growth and momentum in the app ecosystem on Android Auto and cars with Google built-in.
+  May 19, 2026 3 min read
   - [#Adaptive \& Differentiated](https://developer.android.com/blog/topics/adaptive-and-differentiated.md.txt)
-- [![View Meghan Mehta's profile](https://developer.android.com/static/blog/assets/meghan_d663ed9c69_e0a5b5a564_Z2r6wan.webp)](https://developer.android.com/blog/authors/meghan-mehta.md.txt) 18 Nov 2026 18 Nov 2026 ![](https://developer.android.com/static/blog/assets/0420_Compose_1_11_Strapi_812f851abd_WuQ5h.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/0420_Compose_1_11_Strapi_812f851abd_WuQ5h.webp) [![View Meghan Mehta's profile](https://developer.android.com/static/blog/assets/meghan_d663ed9c69_e0a5b5a564_Z2r6wan.webp)](https://developer.android.com/blog/authors/meghan-mehta.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [What's new in the Jetpack Compose November '26 release](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/jetpack-compose-november-2026-release.md.txt) The Jetpack Compose November '26 release is stable! This release brings version 1.13 across core Compose modules (see the full BOM mapping), introducing updates to text, graphics, layouts, performance, and more---along with a few important deprecations and behavior changes to be aware of.
-  [Meghan Mehta](https://developer.android.com/blog/authors/meghan-mehta.md.txt) • 10 min read
+  [Meghan Mehta](https://developer.android.com/blog/authors/meghan-mehta.md.txt)
+
+
+  The Jetpack Compose November '26 release is stable! This release brings version 1.13 across core Compose modules (see the full BOM mapping), introducing updates to text, graphics, layouts, performance, and more---along with a few important deprecations and behavior changes to be aware of.
+
+  November 18, 2026 10 min read
   - [#Adaptive \& Differentiated](https://developer.android.com/blog/topics/adaptive-and-differentiated.md.txt)
-- 3 Authors 24 Aug 2026 24 Aug 2026 ![](https://developer.android.com/static/blog/assets/Android_1_Strapi_6f49d09922_1I8TFC.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Android_1_Strapi_6f49d09922_1I8TFC.webp) [![View Markus Vill's profile](https://developer.android.com/static/blog/assets/unnamed_19_3405162c1c_ZhcqoU.webp)](https://developer.android.com/blog/authors/markus-vill.md.txt)[![View Sean Keys's profile](https://developer.android.com/static/blog/assets/unnamed_20_bdf4e82cc6_2wjKGS.webp)](https://developer.android.com/blog/authors/sean-keys.md.txt)[![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/istvan-nador.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [AAOS SDV - Secure by Design](https://developer.android.com/blog/posts/aaos-sdv-secure-by-design.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/aaos-sdv-secure-by-design.md.txt) At Google, we believe our products should be secure by design, which is why we built the Android Automotive Operating System for Software Defined Vehicle (AAOS SDV) on existing, market-proven platforms, leveraging virtualization technologies like Cuttlefish.
-  [Markus Vill](https://developer.android.com/blog/authors/markus-vill.md.txt), [Sean Keys](https://developer.android.com/blog/authors/sean-keys.md.txt), [István Nádor](https://developer.android.com/blog/authors/istvan-nador.md.txt) • 5 min read
+  [Markus Vill](https://developer.android.com/blog/authors/markus-vill.md.txt), [Sean Keys](https://developer.android.com/blog/authors/sean-keys.md.txt), [István Nádor](https://developer.android.com/blog/authors/istvan-nador.md.txt)
+
+
+  At Google, we believe our products should be secure by design, which is why we built the Android Automotive Operating System for Software Defined Vehicle (AAOS SDV) on existing, market-proven platforms, leveraging virtualization technologies like Cuttlefish.
+
+  August 24, 2026 5 min read
   - [#Android Auto](https://developer.android.com/blog/topics/android-auto.md.txt)
   - [#Security](https://developer.android.com/blog/topics/security.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Compose_first_Meta_04fd0498ba_21k6io.webp) [![View Nick Butcher's profile](https://developer.android.com/static/blog/assets/Nick_Butcher_5393f4552a_2d47S.webp)](https://developer.android.com/blog/authors/nick-butcher.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Android UI Development is Compose First](https://developer.android.com/blog/posts/android-ui-development-is-compose-first.md.txt)
+
+  [Nick Butcher](https://developer.android.com/blog/authors/nick-butcher.md.txt)
+
+
+  In the almost-5-years since Jetpack Compose launched, we've invested in bringing you all the features, performance and tools that you need to build amazing UIs across the variety of Android devices.
+  May 19, 2026 2 min read
+  - [#Adaptive \& Differentiated](https://developer.android.com/blog/topics/adaptive-and-differentiated.md.txt)
 Stay in the loop
 
 

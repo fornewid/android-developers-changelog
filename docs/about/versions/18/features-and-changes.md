@@ -34,14 +34,14 @@ on 4 GB, 6 GB to 8 GB, and 12 GB and higher devices. Exact
 role limits vary by device RAM and configuration and might change across Android
 18 Beta builds as thresholds are calibrated.
 
-Crossing an elevated process limit doesn't immediately terminate your app. After
-a brief grace period above the limit, the operating system reclaims cold
-file-backed pages and swaps idle anonymous pages to zRAM while keeping your
-active working set resident. For more information, see [How memory budgets
-work](https://developer.android.com/topic/performance/memory/app-memory-budgets#over-budget-behavior). Setting `android:largeHeap="true"` doesn't raise these
-platform-enforced process limits. If a single process runs multiple roles at the
-same time, such as `mediaProjection` alongside `microphone`, the highest
-applicable limit or unconstrained status applies.
+Crossing an elevated process limit doesn't immediately terminate your app.
+Instead, the operating system reclaims cold file-backed pages and swaps idle
+anonymous pages to zRAM while keeping your active working set resident. For more
+information, see [How memory budgets work](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#over-budget-behavior). Setting
+`android:largeHeap="true"` doesn't raise these platform-enforced process limits.
+If a single process runs multiple roles at the same time, such as
+`mediaProjection` alongside `microphone`, the highest applicable limit or
+unconstrained status applies.
 ![Two-column flow diagram showing which background processes and
 service roles fall under Android 18 elevated process memory limits
 and the ordered remediation steps to take under active memory

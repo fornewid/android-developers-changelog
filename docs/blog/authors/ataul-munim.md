@@ -13,12 +13,13 @@ source: md.txt
 Developer Relations Engineer
 
 Android
-- 02 Jun 2026 02 Jun 2026 ![](https://developer.android.com/static/blog/assets/MM_Differentiated_Experiences_Strapi_bbe8e7618b_Z2f8lth.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/MM_Differentiated_Experiences_Strapi_bbe8e7618b_Z2f8lth.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Building Premium Android Experiences at Google I/O '26](https://developer.android.com/blog/posts/building-premium-android-experiences-at-google-i-o-26.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/building-premium-android-experiences-at-google-i-o-26.md.txt) At Google I/O '26, we showcased how the latest advancements in the Android ecosystem can help you elevate your app's quality while maximizing development efficiency.
-  3 min read
+
+  At Google I/O '26, we showcased how the latest advancements in the Android ecosystem can help you elevate your app's quality while maximizing development efficiency.
+  June 2, 2026 3 min read
   - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
   - [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
   - [#Widgets](https://developer.android.com/blog/topics/widgets.md.txt)

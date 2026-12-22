@@ -20,7 +20,9 @@ Use Android CLI to create projects, run apps on devices, manage virtual devices,
 ### Adapt parked apps for cars
 Adapt existing Android video streaming apps, games, and web browsers to run as parked apps on Android Auto and Android Automotive OS.](https://github.com/android/skills/tree/main/cars/android-for-cars-parked-apps) [![](https://developer.android.com/static/images/picto-icons/lock.svg)
 ### Android Intent security
-Secure Android components and handle Intents safely, preventing privilege escalation and unauthorized access.](https://github.com/android/skills/tree/main/security/android-intent-security) [![](https://developer.android.com/static/images/picto-icons/fingerprint.svg)
+Secure Android components and handle Intents safely, preventing privilege escalation and unauthorized access.](https://github.com/android/skills/tree/main/security/android-intent-security) [![](https://developer.android.com/static/images/picto-icons/security-2.svg)
+### Audit and fix JNI security
+Audit, detect, and remediate Android JNI boundary security vulnerabilities in C and C++ code.](https://github.com/android/skills/tree/main/security/android-jni-security) [![](https://developer.android.com/static/images/picto-icons/fingerprint.svg)
 ### Audit and fix permission security
 Audit, detect gaps, and remediate Android permissions and IPC component security vulnerabilities.](https://github.com/android/skills/tree/main/security/android-permissions-security) [![](https://developer.android.com/static/images/picto-icons/send-data.svg)
 ### Use Android profilers
@@ -36,7 +38,13 @@ Build responsive UIs that adapt to different Android devices, handling varying w
 ### Migrate to Compose
 Instructions to help you migrate your view-based UI to Jetpack Compose.](https://github.com/android/skills/tree/main/jetpack-compose/migration/migrate-xml-views-to-jetpack-compose) [![](https://developer.android.com/static/images/spot-icons/tools-update.svg)
 ### Optimize Compose performance
-Diagnose and optimize Jetpack Compose UI code to minimize recomposition overhead and prevent dropped frames and UI lag.](https://github.com/android/skills/tree/main/jetpack-compose/jetpack-compose-performance) [![](https://developer.android.com/static/images/spot-icons/apps-games-insights.svg)
+Diagnose and optimize Jetpack Compose UI code to minimize recomposition overhead and prevent dropped frames and UI lag.](https://github.com/android/skills/tree/main/jetpack-compose/jetpack-compose-performance) [![](https://developer.android.com/static/images/picto-icons/badge.svg)
+### Implement a credential holder
+Implement digital credential registration, presentation, and issuance handling in a wallet app using Credential Manager.](https://github.com/android/skills/tree/main/identity/digital-credentials/credential-holder) [![](https://developer.android.com/static/images/picto-icons/cryptography-1.svg)
+### Issue digital credentials
+Issue digital credentials to holder wallets over OpenID4VCI using Credential Manager and Android Keystore attestation.](https://github.com/android/skills/tree/main/identity/digital-credentials/credential-issuer) [![](https://developer.android.com/static/images/picto-icons/trustworthy-reliable.svg)
+### Verify digital credentials
+Request and verify ISO mdoc and SD-JWT digital credentials from a holder wallet using Credential Manager.](https://github.com/android/skills/tree/main/identity/digital-credentials/credential-verifier) [![](https://developer.android.com/static/images/spot-icons/apps-games-insights.svg)
 ### Make app edge-to-edge
 Modernize your app UI by implementing edge-to-edge layout support.](https://github.com/android/skills/tree/main/system/edge-to-edge) [![](https://developer.android.com/static/images/picto-icons/user-friendly-integration.svg)
 ### Integrate Play Engage SDK
@@ -48,7 +56,9 @@ Create home screen widgets using Jetpack Glance canonical layouts from the Andro
 ### Build Ink drawing apps
 Build freehand drawing surfaces in Jetpack Compose with the Jetpack Ink API, handling stylus input, wet-to-dry stroke handoff, erasing, and persistence.](https://github.com/android/skills/tree/main/jetpack-compose/ink/ink-app-builder) [![](https://developer.android.com/static/images/picto-icons/pencils.svg)
 ### Create custom Ink brushes
-Design custom BrushFamily styles in Jetpack Compose for the Jetpack Ink API with custom tips, dynamic behaviors, textures, and coats.](https://github.com/android/skills/tree/main/jetpack-compose/ink/ink-custom-brush-builder) [![](https://developer.android.com/static/images/picto-icons/hardware.svg)
+Design custom BrushFamily styles in Jetpack Compose for the Jetpack Ink API with custom tips, dynamic behaviors, textures, and coats.](https://github.com/android/skills/tree/main/jetpack-compose/ink/ink-custom-brush-builder) [![](https://developer.android.com/static/images/picto-icons/interoperable.svg)
+### Migrate from iOS to Android
+Migrate iOS apps or individual Swift and SwiftUI features to Android using Kotlin and Jetpack Compose.](https://github.com/android/skills/tree/main/migration/ios-to-android) [![](https://developer.android.com/static/images/picto-icons/hardware.svg)
 ### Migrate Leanback to Compose for TV
 Migrate Android TV apps from the legacy Leanback UI Toolkit to Jetpack Compose for TV.](https://github.com/android/skills/tree/main/tv/leanback-to-compose-tv-migration) [![](https://developer.android.com/static/images/logos/gemini-blue.svg)
 ### Run on-device LLMs with LiteRT-LM
@@ -57,6 +67,10 @@ Build an Android app that runs an open text LLM on-device on CPU or GPU using th
 Configure and implement on-device .tflite inference on CPU and GPU in Kotlin using the LiteRT CompiledModel API.](https://github.com/android/skills/tree/main/device-ai/litert/litert-runtime) [![](https://developer.android.com/static/images/picto-icons/cast.svg)
 ### Integrate Media3 Cast
 Implement Google Cast support in Android apps.](https://github.com/android/skills/tree/main/media/media3-cast-integration) [![](https://developer.android.com/static/images/logos/ml-kit.svg)
+### Use ML Kit GenAI Decisions API
+Implement calibrated on-device boolean, choice, and score decisions using the ML Kit GenAI Decisions API.](https://github.com/android/skills/tree/main/device-ai/ml-kit-genai-decision) [![](https://developer.android.com/static/images/logos/ml-kit.svg)
+### Use ML Kit GenAI Embeddings API
+Generate on-device text and multimodal vector embeddings for semantic search with AppSearch.](https://github.com/android/skills/tree/main/device-ai/ml-kit-genai-embedding) [![](https://developer.android.com/static/images/logos/ml-kit.svg)
 ### Use ML Kit GenAI Prompt API
 Send natural language requests on-device to Gemini Nano.](https://github.com/android/skills/tree/main/device-ai/ml-kit-genai-prompt-api) [![](https://developer.android.com/static/images/logos/ml-kit.svg)
 ### Build agents with ML Kit GenAI
@@ -64,7 +78,9 @@ Build autonomous on-device agentic workflows in Android apps using the ML Kit Ge
 ### Set up Navigation 3
 Best practices for setting up and using Navigation 3 in your app.](https://github.com/android/skills/tree/main/navigation/navigation-3) [![](https://developer.android.com/static/images/picto-icons/platform.svg)
 ### Use the NavigationEvent library
-Intercept back gestures and run Predictive Back animations.](https://github.com/android/skills/tree/main/navigation/navigation-event) [![](https://developer.android.com/static/images/picto-icons/billing.svg)
+Intercept back gestures and run Predictive Back animations.](https://github.com/android/skills/tree/main/navigation/navigation-event) [![](https://developer.android.com/static/images/picto-icons/phone.svg)
+### Verify phone numbers without SMS
+Verify user phone numbers without SMS using Credential Manager, OpenID4VP, and carrier-issued TS.43 tokens.](https://github.com/android/skills/tree/main/identity/digital-credentials/phone-number-verification) [![](https://developer.android.com/static/images/picto-icons/billing.svg)
 ### Upgrade Play Billing library
 Access new features by upgrading your Play Billing Library.](https://github.com/android/skills/tree/main/play/play-billing-library-version-upgrade) [![](https://developer.android.com/static/images/picto-icons/policy.svg)
 ### Audit Play policy compliance

@@ -12,7 +12,7 @@ source: md.txt
 
 | Latest Update | Stable Release | Release Candidate | Beta Release | Alpha Release |
 |---|---|---|---|---|
-| November 25, 2026 | [1.11.1](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.11.1) | [1.12.0-rc01](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.12.0-rc01) | - | - |
+| December 21, 2026 | [1.11.2](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.11.2) | [1.12.0-rc02](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.12.0-rc02) | - | - |
 
 ## Declaring dependencies
 
@@ -27,7 +27,7 @@ your app or module:
 
 ```groovy
 dependencies {
-    def media3_version = "1.11.1"
+    def media3_version = "1.11.2"
 
     // For media playback using ExoPlayer
     implementation "androidx.media3:media3-exoplayer:$media3_version"
@@ -114,7 +114,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    val media3_version = "1.11.1"
+    val media3_version = "1.11.2"
 
     // For media playback using ExoPlayer
     implementation("androidx.media3:media3-exoplayer:$media3_version")
@@ -206,6 +206,20 @@ Your feedback helps make Jetpack better. You can use the
 to questions, known issues and feature requests, and to file new issues.
 
 ## Version 1.12.0
+
+### Version 1.12.0-rc02
+
+December 21, 2026
+
+Version 1.12.0-rc02 contains the following
+[commits](https://github.com/androidx/media/commits/1.12.0-rc02).
+
+- Audio:
+  - Fix an issue during consecutive offloaded audio playback where `AudioTrack` timestamps could continue polling at 10-second intervals across a track transition, losing up to 10 seconds from the reported playback position.
+- Session:
+  - Add a Gradle dependency constraint requiring `androidx.mediarouter:mediarouter` `1.9.1` or later when also used by the app, avoiding `BadParcelableException` and `ClassCastException` crashes when unparceling route descriptor bundles on API 30+.
+- Cast extension:
+  - Update `androidx.mediarouter:mediarouter` dependency to `1.9.1`, fixing a race condition when selecting a newly visible route via the system output switcher, crashes when unparceling route descriptor bundles with unknown `Parcelable` classes or unexpected types, and accessibility click activation in `MediaRouteChooserDialog`.
 
 ### Version 1.12.0-rc01
 
@@ -512,6 +526,16 @@ Version 1.12.0-alpha01 contains the following
 
 ## Version 1.11.0
 
+### 1.11.2
+
+December 21, 2026
+
+Version 1.11.2 contains the following
+[commits](https://github.com/androidx/media/commits/1.11.2).
+
+- Audio:
+  - Fix an issue during consecutive offloaded audio playback where `AudioTrack` timestamps could continue polling at 10-second intervals across a track transition, losing up to 10 seconds from the reported playback position.
+
 ### 1.11.1
 
 September 10, 2026
@@ -719,6 +743,16 @@ Use the 1.11.0 [stable version](https://developer.android.com/jetpack/androidx/r
 
 ## Version 1.10.0
 
+### 1.10.2
+
+December 21, 2026
+
+Version 1.10.2 contains the following
+[commits](https://github.com/androidx/media/commits/1.10.2).
+
+- Audio:
+  - Fix an issue during consecutive offloaded audio playback where `AudioTrack` timestamps could continue polling at 10-second intervals across a track transition, losing up to 10 seconds from the reported playback position.
+
 ### 1.10.1
 
 May 12, 2026
@@ -879,6 +913,16 @@ February 6, 2026
 Use the 1.10.0 [stable version](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.10.0).
 
 ## Version 1.9.0
+
+### 1.9.5
+
+December 21, 2026
+
+Version 1.9.5 contains the following
+[commits](https://github.com/androidx/media/commits/1.9.5).
+
+- Audio:
+  - Fix an issue during consecutive offloaded audio playback where `AudioTrack` timestamps could continue polling at 10-second intervals across a track transition, losing up to 10 seconds from the reported playback position.
 
 ### 1.9.4
 

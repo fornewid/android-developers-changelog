@@ -61,12 +61,15 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/eser-erdem) ![View Eser Erdem's profile](https://developer.android.com/static/blog/assets/Eser_Blue_ae0cb5cc85_Z2lhw4j.webp) ![View Eser Erdem's profile](https://developer.android.com/static/blog/assets/Eser_Blue_ae0cb5cc85_Z2lhw4j.webp)
 Continue reading
-- [![View Ataul Munim's profile](https://developer.android.com/static/blog/assets/Ataul_Munim_cf0796f68c_ZXRdHk.webp)](https://developer.android.com/blog/authors/ataul-munim.md.txt) 02 Jun 2026 02 Jun 2026 ![](https://developer.android.com/static/blog/assets/MM_Differentiated_Experiences_Strapi_bbe8e7618b_Z2f8lth.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/MM_Differentiated_Experiences_Strapi_bbe8e7618b_Z2f8lth.webp) [![View Ataul Munim's profile](https://developer.android.com/static/blog/assets/Ataul_Munim_cf0796f68c_ZXRdHk.webp)](https://developer.android.com/blog/authors/ataul-munim.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Building Premium Android Experiences at Google I/O '26](https://developer.android.com/blog/posts/building-premium-android-experiences-at-google-i-o-26.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/building-premium-android-experiences-at-google-i-o-26.md.txt) At Google I/O '26, we showcased how the latest advancements in the Android ecosystem can help you elevate your app's quality while maximizing development efficiency.
-  [Ataul Munim](https://developer.android.com/blog/authors/ataul-munim.md.txt) • 3 min read
+  [Ataul Munim](https://developer.android.com/blog/authors/ataul-munim.md.txt)
+
+
+  At Google I/O '26, we showcased how the latest advancements in the Android ecosystem can help you elevate your app's quality while maximizing development efficiency.
+  June 2, 2026 3 min read
   - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
   - [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
   - [#Widgets](https://developer.android.com/blog/topics/widgets.md.txt)
@@ -74,21 +77,36 @@ Continue reading
   - [#Wear OS](https://developer.android.com/blog/topics/wear-os.md.txt)
   - [#Automotive OS](https://developer.android.com/blog/topics/automotive-os.md.txt)
   - +4 ↩
-- [![View Richard Uhler's profile](https://developer.android.com/static/blog/assets/Code_Generated_Image_ca4815efd8_1BGS8B.webp)](https://developer.android.com/blog/authors/richard-uhler.md.txt) 17 Dec 2026 17 Dec 2026 ![](https://developer.android.com/static/blog/assets/Timed_Garbage_strapi_83efb00db9_19jIPH.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Timed_Garbage_strapi_83efb00db9_19jIPH.webp) [![View Richard Uhler's profile](https://developer.android.com/static/blog/assets/Code_Generated_Image_ca4815efd8_1BGS8B.webp)](https://developer.android.com/blog/authors/richard-uhler.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [How it works: time-based garbage collection triggering](https://developer.android.com/blog/posts/time-based-garbage-collection-triggering.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/time-based-garbage-collection-triggering.md.txt) Android is fundamentally changing the way garbage collection is triggered in apps managed by the Android Runtime (ART).
-  [Richard Uhler](https://developer.android.com/blog/authors/richard-uhler.md.txt) • 19 min read
+  [Richard Uhler](https://developer.android.com/blog/authors/richard-uhler.md.txt)
+
+
+  Android is fundamentally changing the way garbage collection is triggered in apps managed by the Android Runtime (ART).
+  December 17, 2026 19 min read
   - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
   - [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
-- [![View Sam Bright's profile](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_Gv1hT.webp)](https://developer.android.com/blog/authors/sam-bright.md.txt) 16 Dec 2026 16 Dec 2026 ![](https://developer.android.com/static/blog/assets/04_Blog_Strapi_Banner_V6_cb105d2df4_1qAgX9.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/04_Blog_Strapi_Banner_V6_cb105d2df4_1qAgX9.webp) [![View Sam Bright's profile](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_Gv1hT.webp)](https://developer.android.com/blog/authors/sam-bright.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Notes from Google Play 2026: Broader reach, smarter tools, lasting growth](https://developer.android.com/blog/posts/notes-from-google-play-2026.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/notes-from-google-play-2026.md.txt) Thank you for making 2026 our best year yet. Together, we continued to deliver delightful experiences to over 3 billion users and make Google Play so much more than a store.
-  [Sam Bright](https://developer.android.com/blog/authors/sam-bright.md.txt) • 7 min read
+  [Sam Bright](https://developer.android.com/blog/authors/sam-bright.md.txt)
+
+
+  Thank you for making 2026 our best year yet. Together, we continued to deliver delightful experiences to over 3 billion users and make Google Play so much more than a store.
+  December 16, 2026 7 min read
   - [#Google Play](https://developer.android.com/blog/topics/google-play.md.txt)
+- ![](https://developer.android.com/static/blog/assets/ABL_186_1_24313f7522_Z1EOl0B.webp) [![View Simona Milanovic's profile](https://developer.android.com/static/blog/assets/Screenshot_2026_05_19_at_9_30_31_AM_4ebf3b750d_OxFbo.webp)](https://developer.android.com/blog/authors/simona-milanovic.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Compose Previews, Crashlytics signals, profiling, and 40+ skills --- what's new in Android CLI and skills](https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling.md.txt)
+
+  [Simona Milanovic](https://developer.android.com/blog/authors/simona-milanovic.md.txt)
+
+
+  Today, we're sharing the latest updates to Android CLI.
+  December 15, 2026 5 min read
 Stay in the loop
 
 

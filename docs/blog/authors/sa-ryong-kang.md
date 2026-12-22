@@ -11,12 +11,13 @@ source: md.txt
 # Sa-ryong Kang
 
 Developer Relations Engineer
-- 30 Oct 2025 30 Oct 2025 ![](https://developer.android.com/static/blog/assets/kakao_Mobility_fa49c20743_ciMAI.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
+- ![](https://developer.android.com/static/blog/assets/kakao_Mobility_fa49c20743_ciMAI.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
 
   ## [Kakao Mobility uses Gemini Nano on-device to reduce costs and boost call conversion by 45%](https://developer.android.com/blog/posts/kakao-mobility-uses-gemini-nano-on-device-to-reduce-costs-and-boost-call-conversion-by-45.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/kakao-mobility-uses-gemini-nano-on-device-to-reduce-costs-and-boost-call-conversion-by-45.md.txt) Kakao Mobility is South Korea's leading mobility business, offering a range of transportation and delivery services, including taxi-hailing, navigation, bike and scooter-sharing, parking, and parcel delivery, through its Kakao T app.
-  3 min read
+
+  Kakao Mobility is South Korea's leading mobility business, offering a range of transportation and delivery services, including taxi-hailing, navigation, bike and scooter-sharing, parking, and parcel delivery, through its Kakao T app.
+  October 30, 2025 3 min read
 Stay in the loop
 
 

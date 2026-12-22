@@ -13,12 +13,13 @@ source: md.txt
 Strategic Partner Development Principal Lead
 
 Android XR
-- 17 Dec 2026 17 Dec 2026 ![](https://developer.android.com/static/blog/assets/1216_ABL_187_Aura_feature_drop_moment_x_Catalyst_Program_03_b07bcbc389_Z2vv8DY.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
+- ![](https://developer.android.com/static/blog/assets/1216_ABL_187_Aura_feature_drop_moment_x_Catalyst_Program_03_b07bcbc389_Z2vv8DY.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
 
   ## [Meet the developers shaping the next wave of Android XR apps](https://developer.android.com/blog/posts/meet-the-developers-shaping-the-next-wave-of-android-xr-apps-2026.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/meet-the-developers-shaping-the-next-wave-of-android-xr-apps-2026.md.txt) Google Play now features more than 200 differentiated Made for XR apps and games for immersive experiences, and several Catalyst Program teams are right in the middle of that momentum.
-  3 min read
+
+  Google Play now features more than 200 differentiated Made for XR apps and games for immersive experiences, and several Catalyst Program teams are right in the middle of that momentum.
+  December 17, 2026 3 min read
   - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
 Stay in the loop
 

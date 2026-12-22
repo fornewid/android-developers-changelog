@@ -48,17 +48,17 @@ Media3 modules:
 ### Kotlin
 
 ```kotlin
-testImplementation("androidx.media3:media3-test-utils:1.11.1")
-testImplementation("androidx.media3:media3-test-utils-robolectric:1.11.1")
-androidTestImplementation("androidx.media3:media3-test-utils:1.11.1")
+testImplementation("androidx.media3:media3-test-utils:1.11.2")
+testImplementation("androidx.media3:media3-test-utils-robolectric:1.11.2")
+androidTestImplementation("androidx.media3:media3-test-utils:1.11.2")
 ```
 
 ### Groovy
 
 ```groovy
-testImplementation "androidx.media3:media3-test-utils:1.11.1"
-testImplementation "androidx.media3:media3-test-utils-robolectric:1.11.1"
-androidTestImplementation "androidx.media3:media3-test-utils:1.11.1"
+testImplementation "androidx.media3:media3-test-utils:1.11.2"
+testImplementation "androidx.media3:media3-test-utils-robolectric:1.11.2"
+androidTestImplementation "androidx.media3:media3-test-utils:1.11.2"
 ```
 
 The two modules divide responsibilities by runtime environment:

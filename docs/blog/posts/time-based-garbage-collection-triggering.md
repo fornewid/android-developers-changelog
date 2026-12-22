@@ -292,12 +292,15 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/richard-uhler) ![View Richard Uhler's profile](https://developer.android.com/static/blog/assets/Code_Generated_Image_ca4815efd8_1BGS8B.webp) ![View Richard Uhler's profile](https://developer.android.com/static/blog/assets/Code_Generated_Image_ca4815efd8_1BGS8B.webp)
 Continue reading
-- [![View Ataul Munim's profile](https://developer.android.com/static/blog/assets/Ataul_Munim_cf0796f68c_ZXRdHk.webp)](https://developer.android.com/blog/authors/ataul-munim.md.txt) 02 Jun 2026 02 Jun 2026 ![](https://developer.android.com/static/blog/assets/MM_Differentiated_Experiences_Strapi_bbe8e7618b_Z2f8lth.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/MM_Differentiated_Experiences_Strapi_bbe8e7618b_Z2f8lth.webp) [![View Ataul Munim's profile](https://developer.android.com/static/blog/assets/Ataul_Munim_cf0796f68c_ZXRdHk.webp)](https://developer.android.com/blog/authors/ataul-munim.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Building Premium Android Experiences at Google I/O '26](https://developer.android.com/blog/posts/building-premium-android-experiences-at-google-i-o-26.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/building-premium-android-experiences-at-google-i-o-26.md.txt) At Google I/O '26, we showcased how the latest advancements in the Android ecosystem can help you elevate your app's quality while maximizing development efficiency.
-  [Ataul Munim](https://developer.android.com/blog/authors/ataul-munim.md.txt) • 3 min read
+  [Ataul Munim](https://developer.android.com/blog/authors/ataul-munim.md.txt)
+
+
+  At Google I/O '26, we showcased how the latest advancements in the Android ecosystem can help you elevate your app's quality while maximizing development efficiency.
+  June 2, 2026 3 min read
   - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
   - [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
   - [#Widgets](https://developer.android.com/blog/topics/widgets.md.txt)
@@ -305,25 +308,40 @@ Continue reading
   - [#Wear OS](https://developer.android.com/blog/topics/wear-os.md.txt)
   - [#Automotive OS](https://developer.android.com/blog/topics/automotive-os.md.txt)
   - +4 ↩
-- [![View Blair Harmon's profile](https://developer.android.com/static/blog/assets/unnamed_16_ca18834db7_27tpBh.webp)](https://developer.android.com/blog/authors/blair-harmon.md.txt) 19 Aug 2026 19 Aug 2026 ![](https://developer.android.com/static/blog/assets/ABL_116_Preparing_your_app_for_expanded_memory_limits_strapi_0aac62fa12_1o8xIO.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/ABL_116_Preparing_your_app_for_expanded_memory_limits_strapi_0aac62fa12_1o8xIO.webp) [![View Blair Harmon's profile](https://developer.android.com/static/blog/assets/unnamed_16_ca18834db7_27tpBh.webp)](https://developer.android.com/blog/authors/blair-harmon.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Preparing your app for broader memory limits](https://developer.android.com/blog/posts/preparing-your-app-for-broader-memory-limits.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/preparing-your-app-for-broader-memory-limits.md.txt) A great user experience is central to Android's mission, and delivering on that promise requires keeping devices fast, responsive, and reliable.
-  [Blair Harmon](https://developer.android.com/blog/authors/blair-harmon.md.txt) • 2 min read
+  [Blair Harmon](https://developer.android.com/blog/authors/blair-harmon.md.txt)
+
+
+  A great user experience is central to Android's mission, and delivering on that promise requires keeping devices fast, responsive, and reliable.
+  August 19, 2026 2 min read
   - [#App Memory Limits](https://developer.android.com/blog/topics/app-memory-limits.md.txt)
   - [#Android Vitals](https://developer.android.com/blog/topics/android-vitals.md.txt)
   - [#Multi-Process Architecture](https://developer.android.com/blog/topics/multi-process-architecture.md.txt)
   - [#Android 17](https://developer.android.com/blog/topics/android-17.md.txt)
   - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
   - +3 ↩
-- [![View Sam Bright's profile](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_Gv1hT.webp)](https://developer.android.com/blog/authors/sam-bright.md.txt) 16 Dec 2026 16 Dec 2026 ![](https://developer.android.com/static/blog/assets/04_Blog_Strapi_Banner_V6_cb105d2df4_1qAgX9.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/04_Blog_Strapi_Banner_V6_cb105d2df4_1qAgX9.webp) [![View Sam Bright's profile](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_Gv1hT.webp)](https://developer.android.com/blog/authors/sam-bright.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Notes from Google Play 2026: Broader reach, smarter tools, lasting growth](https://developer.android.com/blog/posts/notes-from-google-play-2026.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/notes-from-google-play-2026.md.txt) Thank you for making 2026 our best year yet. Together, we continued to deliver delightful experiences to over 3 billion users and make Google Play so much more than a store.
-  [Sam Bright](https://developer.android.com/blog/authors/sam-bright.md.txt) • 7 min read
+  [Sam Bright](https://developer.android.com/blog/authors/sam-bright.md.txt)
+
+
+  Thank you for making 2026 our best year yet. Together, we continued to deliver delightful experiences to over 3 billion users and make Google Play so much more than a store.
+  December 16, 2026 7 min read
   - [#Google Play](https://developer.android.com/blog/topics/google-play.md.txt)
+- ![](https://developer.android.com/static/blog/assets/ABL_186_1_24313f7522_Z1EOl0B.webp) [![View Simona Milanovic's profile](https://developer.android.com/static/blog/assets/Screenshot_2026_05_19_at_9_30_31_AM_4ebf3b750d_OxFbo.webp)](https://developer.android.com/blog/authors/simona-milanovic.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Compose Previews, Crashlytics signals, profiling, and 40+ skills --- what's new in Android CLI and skills](https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling.md.txt)
+
+  [Simona Milanovic](https://developer.android.com/blog/authors/simona-milanovic.md.txt)
+
+
+  Today, we're sharing the latest updates to Android CLI.
+  December 15, 2026 5 min read
 Stay in the loop
 
 

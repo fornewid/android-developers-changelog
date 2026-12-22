@@ -198,7 +198,7 @@ stack trace.
 You can download this package with the SDK manager, which installs
 R8 retrace in `android_sdk/cmdline-tools`.
 Alternatively, you can
-[download the standalone command-line tools package](https://developer.android.com/studio.md.txt#command-tools).
+[download the standalone command-line tools package](https://developer.android.com/studio#command-tools).
 
 For usage information, see
 [R8 retrace](https://developer.android.com/studio/command-line/retrace) in the user guide.

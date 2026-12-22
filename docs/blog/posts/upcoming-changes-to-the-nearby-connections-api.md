@@ -37,28 +37,48 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/wei-wang) ![View Wei Wang's profile](https://developer.android.com/static/blog/assets/weiwa_web_6a7b6f6114_ZCJJeG.webp) ![View Wei Wang's profile](https://developer.android.com/static/blog/assets/weiwa_web_6a7b6f6114_ZCJJeG.webp)
 Continue reading
-- [![View Aurimas Liutikas's profile](https://developer.android.com/static/blog/assets/DSC_0986_3a2188d130_1xTHBJ.webp)](https://developer.android.com/blog/authors/aurimas-liutikas.md.txt) 09 Dec 2026 09 Dec 2026 ![](https://developer.android.com/static/blog/assets/ABL_176_Opinionated_Build_Guidance_for_Large_Projects_02_63ea297b64_xLsNM.webp) [Documentation](https://developer.android.com/blog/categories/documentation.md.txt)
+- ![](https://developer.android.com/static/blog/assets/ABL_176_Opinionated_Build_Guidance_for_Large_Projects_02_63ea297b64_xLsNM.webp) [![View Aurimas Liutikas's profile](https://developer.android.com/static/blog/assets/DSC_0986_3a2188d130_1xTHBJ.webp)](https://developer.android.com/blog/authors/aurimas-liutikas.md.txt) [Documentation](https://developer.android.com/blog/categories/documentation.md.txt)
 
   ## [Opinionated Build Guidance for Large Projects](https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects.md.txt) Over the years, we have heard from many development teams that one of their biggest challenges as their app grows in size and complexity, is around build performance and speed. To add to the difficulty, our Android documentation didn't provide many specifics around how to tackle these challenges.
-  [Aurimas Liutikas](https://developer.android.com/blog/authors/aurimas-liutikas.md.txt) • 1 min read
+  [Aurimas Liutikas](https://developer.android.com/blog/authors/aurimas-liutikas.md.txt)
+
+
+  Over the years, we have heard from many development teams that one of their biggest challenges as their app grows in size and complexity, is around build performance and speed. To add to the difficulty, our Android documentation didn't provide many specifics around how to tackle these challenges.
+  December 9, 2026 1 min read
   - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
-- [![View Rob Orgiu's profile](https://developer.android.com/static/blog/assets/Rob_Orgiu_f45ebe80ce_Z2l461S.webp)](https://developer.android.com/blog/authors/rob-orgiu.md.txt) 31 Aug 2026 31 Aug 2026 ![](https://developer.android.com/static/blog/assets/ABL_123_Streamline_adaptive_testing_with_emulator_commands_Strapi_0d1336f9a2_1recRz.webp) [Documentation](https://developer.android.com/blog/categories/documentation.md.txt)
+- ![](https://developer.android.com/static/blog/assets/ABL_123_Streamline_adaptive_testing_with_emulator_commands_Strapi_0d1336f9a2_1recRz.webp) [![View Rob Orgiu's profile](https://developer.android.com/static/blog/assets/Rob_Orgiu_f45ebe80ce_Z2l461S.webp)](https://developer.android.com/blog/authors/rob-orgiu.md.txt) [Documentation](https://developer.android.com/blog/categories/documentation.md.txt)
 
   ## [Emulator control for adaptive app development](https://developer.android.com/blog/posts/emulator-control-for-adaptive-app-development.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/emulator-control-for-adaptive-app-development.md.txt) Adaptive app development is fundamental on Android, but making sure everything looks good and every feature works the way it should require multiple tests on multiple devices. Or does it?
-  [Rob Orgiu](https://developer.android.com/blog/authors/rob-orgiu.md.txt) • 2 min read
+  [Rob Orgiu](https://developer.android.com/blog/authors/rob-orgiu.md.txt)
+
+
+  Adaptive app development is fundamental on Android, but making sure everything looks good and every feature works the way it should require multiple tests on multiple devices. Or does it?
+  August 31, 2026 2 min read
   - [#Adaptive apps](https://developer.android.com/blog/topics/adaptive-apps.md.txt)
   - [#Adaptive development](https://developer.android.com/blog/topics/adaptive-development.md.txt)
-- [![View Loryn Hairston's profile](https://developer.android.com/static/blog/assets/unnamed_13_777347786d_24gdiI.webp)](https://developer.android.com/blog/authors/loryn-hairston.md.txt)[![View Bryan Dellorusso's profile](https://developer.android.com/static/blog/assets/bryan_9de7407503_d30Ca.webp)](https://developer.android.com/blog/authors/bryan-dellorusso.md.txt) 17 Dec 2026 17 Dec 2026 ![](https://developer.android.com/static/blog/assets/1216_ABL_187_Aura_feature_drop_moment_x_Catalyst_Program_03_b07bcbc389_Z2vv8DY.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
+- ![](https://developer.android.com/static/blog/assets/1216_ABL_187_Aura_feature_drop_moment_x_Catalyst_Program_03_b07bcbc389_Z2vv8DY.webp) [![View Loryn Hairston's profile](https://developer.android.com/static/blog/assets/unnamed_13_777347786d_24gdiI.webp)](https://developer.android.com/blog/authors/loryn-hairston.md.txt)[![View Bryan Dellorusso's profile](https://developer.android.com/static/blog/assets/bryan_9de7407503_d30Ca.webp)](https://developer.android.com/blog/authors/bryan-dellorusso.md.txt) [Community](https://developer.android.com/blog/categories/community.md.txt)
 
   ## [Meet the developers shaping the next wave of Android XR apps](https://developer.android.com/blog/posts/meet-the-developers-shaping-the-next-wave-of-android-xr-apps-2026.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/meet-the-developers-shaping-the-next-wave-of-android-xr-apps-2026.md.txt) Google Play now features more than 200 differentiated Made for XR apps and games for immersive experiences, and several Catalyst Program teams are right in the middle of that momentum.
-  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Bryan Dellorusso](https://developer.android.com/blog/authors/bryan-dellorusso.md.txt) • 3 min read
+  [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Bryan Dellorusso](https://developer.android.com/blog/authors/bryan-dellorusso.md.txt)
+
+
+  Google Play now features more than 200 differentiated Made for XR apps and games for immersive experiences, and several Catalyst Program teams are right in the middle of that momentum.
+  December 17, 2026 3 min read
   - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Timed_Garbage_strapi_83efb00db9_19jIPH.webp) [![View Richard Uhler's profile](https://developer.android.com/static/blog/assets/Code_Generated_Image_ca4815efd8_1BGS8B.webp)](https://developer.android.com/blog/authors/richard-uhler.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [How it works: time-based garbage collection triggering](https://developer.android.com/blog/posts/time-based-garbage-collection-triggering.md.txt)
+
+  [Richard Uhler](https://developer.android.com/blog/authors/richard-uhler.md.txt)
+
+
+  Android is fundamentally changing the way garbage collection is triggered in apps managed by the Android Runtime (ART).
+  December 17, 2026 19 min read
+  - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
+  - [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
 Stay in the loop
 
 

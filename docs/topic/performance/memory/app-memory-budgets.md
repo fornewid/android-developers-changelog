@@ -722,7 +722,7 @@ budgetManager.registerPackageOverBudgetListener(Looper.getMainLooper()) { _ ->
 Instead, dispatch over-budget callbacks on the `Looper` of a background
 [`HandlerThread`](https://developer.android.com/reference/android/os/HandlerThread.md.txt). In Android 18 (API level 38) and higher,
 override `OnOverBudgetListener.onOverBudget(OverBudgetEvent)` to receive an
-`OverBudgetEvent` payload containing a graduated
+[`OverBudgetEvent`](https://developer.android.com/reference/android/app/MemoryBudgetManager.OverBudgetEvent.md.txt) payload containing a graduated
 pressure classification, current anonymous and file-backed residency, and
 window deltas since the previous callback. Because `onOverBudget(long)` is the
 interface's abstract method, implement it as a no-op when targeting only

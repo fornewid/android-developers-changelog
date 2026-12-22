@@ -11,18 +11,20 @@ source: md.txt
 # Sandhya Mohan
 
 Product Manager
-- 15 Jan 2026 15 Jan 2026 ![](https://developer.android.com/static/blog/assets/as_Otter3feb_2dc12a1b18_ZUOMxT.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/as_Otter3feb_2dc12a1b18_ZUOMxT.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [LLM flexibility, Agent Mode improvements, and new agentic experiences in Android Studio Otter 3 Feature Drop](https://developer.android.com/blog/posts/llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop.md.txt) We are excited to announce that Android Studio Otter 3 Feature Drop is now stable! This feature-packed release brings a huge update to your agentic workflows in Android Studio, and offers you more flexibility and control for how you use AI to help you build Android apps.
-  9 min read
-- 04 Dec 2025 04 Dec 2025 ![](https://developer.android.com/static/blog/assets/as_Otter2_96831eedef_hH9yT.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  We are excited to announce that Android Studio Otter 3 Feature Drop is now stable! This feature-packed release brings a huge update to your agentic workflows in Android Studio, and offers you more flexibility and control for how you use AI to help you build Android apps.
+  January 15, 2026 9 min read
+- ![](https://developer.android.com/static/blog/assets/as_Otter2_96831eedef_hH9yT.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Android Studio Otter 2 Feature Drop is stable!](https://developer.android.com/blog/posts/android-studio-otter-2-feature-drop-is-stable.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/android-studio-otter-2-feature-drop-is-stable.md.txt) The Android Studio Otter 2 Feature Drop is here to supercharge your productivity.
-  3 min read
+
+  The Android Studio Otter 2 Feature Drop is here to supercharge your productivity.
+  December 4, 2025 3 min read
 Stay in the loop
 
 

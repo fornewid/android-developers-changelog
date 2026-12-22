@@ -48,7 +48,7 @@ and Gradle plugins in your `libs.versions.toml` file:
 ```toml
 [versions]
 appstate = "1.0.0-alpha01"
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 kotlinxSerializationCore = "1.11.0"
 
 [libraries]

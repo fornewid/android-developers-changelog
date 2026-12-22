@@ -117,9 +117,14 @@ is to start playing audio from silence and use a `VolumeShaper` to implement a
 fade-in when playback starts. Create a `VolumeShaper` that starts at 0 volume
 and fades up. For example:
 
+
 ```kotlin
-setCurve(new float[] {0.f, 1.f}, new float[] {0.f, 1.f})
+val fadeInConfig = VolumeShaper.Configuration.Builder()
+    .setCurve(floatArrayOf(0f, 1f), floatArrayOf(0f, 1f))
+    .build()
 ```
+
+<br />
 
 Start playback and the shaper at the same time. This ensures that playback
 begins from silence and the volume ramps up to full volume. This is explained in

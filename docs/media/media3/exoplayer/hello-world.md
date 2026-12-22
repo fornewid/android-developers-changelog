@@ -35,24 +35,24 @@ you can add dependencies on the modules like this:
 ### Kotlin
 
 ```kotlin
-implementation("androidx.media3:media3-exoplayer:1.11.1")
-implementation("androidx.media3:media3-exoplayer-dash:1.11.1")
+implementation("androidx.media3:media3-exoplayer:1.11.2")
+implementation("androidx.media3:media3-exoplayer-dash:1.11.2")
 // Include either the Views or Jetpack Compose UI module
-implementation("androidx.media3:media3-ui:1.11.1")
-implementation("androidx.media3:media3-ui-compose-material3:1.11.1")
+implementation("androidx.media3:media3-ui:1.11.2")
+implementation("androidx.media3:media3-ui-compose-material3:1.11.2")
 ```
 
 ### Groovy
 
 ```groovy
-implementation "androidx.media3:media3-exoplayer:1.11.1"
-implementation "androidx.media3:media3-exoplayer-dash:1.11.1"
+implementation "androidx.media3:media3-exoplayer:1.11.2"
+implementation "androidx.media3:media3-exoplayer-dash:1.11.2"
 // Include either the Views or Jetpack Compose UI module
-implementation "androidx.media3:media3-ui:1.11.1"
-implementation "androidx.media3:media3-ui-compose-material3:1.11.1"
+implementation "androidx.media3:media3-ui:1.11.2"
+implementation "androidx.media3:media3-ui-compose-material3:1.11.2"
 ```
 
-where 1.11.1 is your preferred version (the latest version can be
+where 1.11.2 is your preferred version (the latest version can be
 found by consulting the [release notes](https://github.com/androidx/media/tree/release/RELEASENOTES.md)). All modules must be of
 the same version.
 

@@ -217,7 +217,7 @@ The following units of measure are supported by Android:
 
 `sp`
 :   Scale-independent Pixels - This is like the dp unit, but it is also scaled by the user's font
-    size preference. It is recommend you use this unit when specifying font sizes, so they will be adjusted
+    size preference. It is recommended you use this unit when specifying font sizes, so they will be adjusted
     for both the screen density and the user's preference.
 
 `pt`

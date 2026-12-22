@@ -9,6 +9,19 @@ security features provided by Android to define their own permissions. By
 defining custom permissions, an app can share its resources and capabilities
 with other apps. For more information about permissions, see the [permissions overview](https://developer.android.com/guide/topics/permissions/requesting).
 
+
+## Android skills
+
+[View on GitHub](https://github.com/android/skills/tree/main/security/android-permissions-security)
+
+### Android permissions security
+
+Use the permissions security [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to audit, detect, and remediate Android permissions and IPC component security vulnerabilities. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
+
+    android skills add android-permissions-security
+
+<br />
+
 ## Background
 
 

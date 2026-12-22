@@ -36,7 +36,7 @@ biometric authentication within your app before a transaction. When your users
 want to make a financial transaction, the biometric dialog shows in order to
 verify that it is indeed the intended user who is making the transaction. This
 best practice would protect against an attacker stealing a device regardless of
-the attacker knowing or not the LSKF, as they will need to probe that they are
+the attacker knowing or not the LSKF, as they will need to prove that they are
 the owner of the device.
 
 For additional levels of security, we recommend app developers request Class 3

@@ -30,13 +30,13 @@ enabling advanced delivery options, such as on demand deliver, instead
 
 This page helps you add a feature module to your app project and
 configure it for on demand delivery. Before you begin, make sure you're
-using [Android Studio 3.5](https://developer.android.com/studio.md.txt) or higher and Android Gradle Plugin 3.5.0
+using [Android Studio 3.5](https://developer.android.com/studio) or higher and Android Gradle Plugin 3.5.0
 or higher.
 
 ## Configure a new module for on demand delivery
 
 The easiest way to create a new feature module is by using
-[Android Studio 3.5](https://developer.android.com/studio.md.txt) or higher.
+[Android Studio 3.5](https://developer.android.com/studio) or higher.
 Because feature modules have an
 inherent dependency on the base app module, you can add them only to existing
 app projects.

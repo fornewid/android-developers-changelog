@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/devices/assistant/overview
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/develop/llms.txt
+
 Google Assistant enables voice-forward control of Android apps. Using
 Assistant, users can launch apps, perform tasks, access content, and more by
 using their voice to say things like, *"Hey Google, start a run on
@@ -40,8 +42,8 @@ perform tasks like:
 - **Displaying app information on Google surfaces** : Provide [Android widgets](https://developer.android.com/guide/app-actions/widgets) for Assistant to display, offering inline answers, simple confirmations, and brief interactions to users without changing context.
 - **Suggesting voice shortcuts from Assistant**: Use Assistant to proactively suggest tasks in the right context for users to discover or replay.
 
-App Actions use [built-in intents](https://developer.android.com/reference/app-actions/built-in-intents) (BIIs) to enable these and dozens more use
-cases across popular task categories. See the [App Actions](https://developer.android.com/develop/devices/assistant/overview#app_actions)
+App Actions use [built-in intents](https://developer.android.com/reference/app-actions/built-in-intents.md.txt) (BIIs) to enable these and dozens more use
+cases across popular task categories. See the [App Actions](https://developer.android.com/develop/devices/assistant/overview.md.txt#app_actions)
 overview on this page for details on supporting BIIs in your apps.
 
 ### Multidevice development
@@ -50,8 +52,8 @@ You can use App Actions to provide voice-forward control on device surfaces
 beyond mobile. For example, with BIIs optimized for Auto use cases, drivers
 can perform the following tasks using their voice:
 
-- [Find the closest parking garage](https://developer.android.com/reference/app-actions/built-in-intents/travel/get-parking-facility)
-- [Locate nearby EV charging stations](https://developer.android.com/reference/app-actions/built-in-intents/travel/get-charging-station)
+- [Find the closest parking garage](https://developer.android.com/reference/app-actions/built-in-intents/travel/get-parking-facility.md.txt)
+- [Locate nearby EV charging stations](https://developer.android.com/reference/app-actions/built-in-intents/travel/get-charging-station.md.txt)
 
 ## App Actions overview
 
@@ -101,13 +103,13 @@ capabilities declared in your app and makes them available for users to access
 from Assistant.
 
 > [!NOTE]
-> **Note:** The [Built-in intents reference](https://developer.android.com/reference/app-actions/built-in-intents) offers BIIs across several functional categories, or "verticals," making it simple for developers to enable voice control of their app by matching their app shortcuts to supported voice intents.
+> **Note:** The [Built-in intents reference](https://developer.android.com/reference/app-actions/built-in-intents.md.txt) offers BIIs across several functional categories, or "verticals," making it simple for developers to enable voice control of their app by matching their app shortcuts to supported voice intents.
 
 For example, you might provide a capability for starting exercise in your app.
 When a user says, *"Hey Google, start a run on Example App,"* the following
 steps occur:
 
-- Assistant performs natural language analysis on the query, matching the semantics of the request to the predefined pattern of a BII. In this case, the [`actions.intent.START_EXERCISE`](https://developer.android.com/reference/app-actions/built-in-intents/health-and-fitness/start-exercise) BII matches the query.
+- Assistant performs natural language analysis on the query, matching the semantics of the request to the predefined pattern of a BII. In this case, the [`actions.intent.START_EXERCISE`](https://developer.android.com/reference/app-actions/built-in-intents/health-and-fitness/start-exercise.md.txt) BII matches the query.
 - Assistant checks whether the BII was previously registered for your app and uses that configuration to determine how to launch it.
 - Assistant generates an Android intent to launch the in-app destination of the request, using information you provide in the `<capability>`. Assistant extracts the parameters of the query and passes them as extras in a generated Android intent.
 - Assistant fulfills the user request by launching the generated Android intent. You configure the `intent` to launch a screen in your app or to display a widget within Assistant.
@@ -138,7 +140,7 @@ you specify in `shortcuts.xml`.
 When you build an App Action, the first step is to identify the activity you
 want to allow users to access from Assistant. Then, using that information,
 find the closest matching BII from the
-[App Actions BII reference](https://developer.android.com/reference/app-actions/built-in-intents).
+[App Actions BII reference](https://developer.android.com/reference/app-actions/built-in-intents.md.txt).
 
 BIIs model some of the common ways that users express tasks they
 want to do using an app or information they seek. For example, BIIs exist for
@@ -161,7 +163,7 @@ your defined fulfillment. This process commonly takes the form of mapping the
 expected inputs of your in-app functionality to a BII's semantic parameters.
 
 > [!NOTE]
-> **Note:** If your app [exports its activities](https://developer.android.com/guide/topics/manifest/activity-element#exported) by allowing other on-device apps to invoke the exported activity, Assistant may automatically use these intents to bootstrap your app's support for Assistant queries. You can override this behavior by implementing your own App Actions as covered in this section or opt out using the [App Actions support form](https://developer.android.com/guide/app-actions/app-actions-support).
+> **Note:** If your app [exports its activities](https://developer.android.com/guide/topics/manifest/activity-element.md.txt#exported) by allowing other on-device apps to invoke the exported activity, Assistant may automatically use these intents to bootstrap your app's support for Assistant queries. You can override this behavior by implementing your own App Actions as covered in this section or opt out using the [App Actions support form](https://developer.android.com/guide/app-actions/app-actions-support).
 
 ## Test App Actions
 

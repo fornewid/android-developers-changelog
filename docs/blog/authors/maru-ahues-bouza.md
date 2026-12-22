@@ -13,12 +13,13 @@ source: md.txt
 PM Director
 
 Games on Google Play
-- 11 Mar 2026 11 Mar 2026 ![](https://developer.android.com/static/blog/assets/Google_Play_Level_Up_metadata_banner_2048x1323_33658d545a_27oFVg.webp) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Google_Play_Level_Up_metadata_banner_2048x1323_33658d545a_27oFVg.webp) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
 
   ## [Level Up: Test Sidekick and prepare for upcoming program milestones](https://developer.android.com/blog/posts/level-up-test-sidekick-and-prepare-for-upcoming-program-milestones.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/level-up-test-sidekick-and-prepare-for-upcoming-program-milestones.md.txt) Last September, we shared our vision for the future of Google Play Games grounded in a core belief: the best way to drive your game's success is to deliver a world-class player experience.
-  3 min read
+
+  Last September, we shared our vision for the future of Google Play Games grounded in a core belief: the best way to drive your game's success is to deliver a world-class player experience.
+  March 11, 2026 3 min read
 Stay in the loop
 
 

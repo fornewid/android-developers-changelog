@@ -7,7 +7,7 @@ source: md.txt
 > Documentation index: https://developer.android.com/media/camera/camerax/llms.txt
 
 # CameraX overview
-Part of [Android Jetpack](https://developer.android.com/jetpack).
+Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
 
 
 ## Android skills

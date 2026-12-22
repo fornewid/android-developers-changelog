@@ -137,27 +137,46 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/roxanna-walker) ![View Roxanna Aliabadi Walker's profile](https://developer.android.com/static/blog/assets/roxana_02dc1d3afc_1Q1ceg.webp) ![View Roxanna Aliabadi Walker's profile](https://developer.android.com/static/blog/assets/roxana_02dc1d3afc_1Q1ceg.webp)
 Continue reading
-- [![View Roxanna Aliabadi Walker's profile](https://developer.android.com/static/blog/assets/roxana_02dc1d3afc_1Q1ceg.webp)](https://developer.android.com/blog/authors/roxanna-walker.md.txt) 21 Oct 2026 21 Oct 2026 ![](https://developer.android.com/static/blog/assets/1009_ABL_142_A_more_reliable_way_to_add_and_edit_contacts_on_Android_Strapi_b510ec4fc0_ZXfljU.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/1009_ABL_142_A_more_reliable_way_to_add_and_edit_contacts_on_Android_Strapi_b510ec4fc0_ZXfljU.webp) [![View Roxanna Aliabadi Walker's profile](https://developer.android.com/static/blog/assets/roxana_02dc1d3afc_1Q1ceg.webp)](https://developer.android.com/blog/authors/roxanna-walker.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [A more reliable way to add and edit contacts on Android](https://developer.android.com/blog/posts/reliable-way-to-add-and-edit-contacts-android.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/reliable-way-to-add-and-edit-contacts-android.md.txt) Apps that target the upcoming Android release will no longer be able to directly write to contacts with the WRITE_CONTACTS permission.
-  [Roxanna Aliabadi Walker](https://developer.android.com/blog/authors/roxanna-walker.md.txt) • 6 min read
+  [Roxanna Aliabadi Walker](https://developer.android.com/blog/authors/roxanna-walker.md.txt)
+
+
+  Apps that target the upcoming Android release will no longer be able to directly write to contacts with the WRITE_CONTACTS permission.
+  October 21, 2026 6 min read
   - [#Android](https://developer.android.com/blog/topics/android.md.txt)
-- [![View Roxanna Aliabadi Walker's profile](https://developer.android.com/static/blog/assets/roxana_02dc1d3afc_1Q1ceg.webp)](https://developer.android.com/blog/authors/roxanna-walker.md.txt)[![View Michael Stillwell's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/yacine-rezgui.md.txt) 27 Jan 2026 27 Jan 2026 ![](https://developer.android.com/static/blog/assets/Android_Photo_Picker_Blogger_60fa0ede59_ZODDpJ.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Android_Photo_Picker_Blogger_60fa0ede59_ZODDpJ.webp) [![View Roxanna Aliabadi Walker's profile](https://developer.android.com/static/blog/assets/roxana_02dc1d3afc_1Q1ceg.webp)](https://developer.android.com/blog/authors/roxanna-walker.md.txt)[![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/yacine-rezgui.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [The Embedded Photo Picker](https://developer.android.com/blog/posts/the-embedded-photo-picker.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/the-embedded-photo-picker.md.txt) The Embedded Photo Picker: A more seamless way to privately request photos and videos in your app.
-  [Roxanna Aliabadi Walker](https://developer.android.com/blog/authors/roxanna-walker.md.txt), [Yacine Rezgui](https://developer.android.com/blog/authors/yacine-rezgui.md.txt) • 8 min read
-- [![View Richard Uhler's profile](https://developer.android.com/static/blog/assets/Code_Generated_Image_ca4815efd8_1BGS8B.webp)](https://developer.android.com/blog/authors/richard-uhler.md.txt) 17 Dec 2026 17 Dec 2026 ![](https://developer.android.com/static/blog/assets/Timed_Garbage_strapi_83efb00db9_19jIPH.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+  [Roxanna Aliabadi Walker](https://developer.android.com/blog/authors/roxanna-walker.md.txt), [Yacine Rezgui](https://developer.android.com/blog/authors/yacine-rezgui.md.txt)
+
+
+  The Embedded Photo Picker: A more seamless way to privately request photos and videos in your app.
+  January 27, 2026 8 min read
+- ![](https://developer.android.com/static/blog/assets/Timed_Garbage_strapi_83efb00db9_19jIPH.webp) [![View Richard Uhler's profile](https://developer.android.com/static/blog/assets/Code_Generated_Image_ca4815efd8_1BGS8B.webp)](https://developer.android.com/blog/authors/richard-uhler.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [How it works: time-based garbage collection triggering](https://developer.android.com/blog/posts/time-based-garbage-collection-triggering.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/time-based-garbage-collection-triggering.md.txt) Android is fundamentally changing the way garbage collection is triggered in apps managed by the Android Runtime (ART).
-  [Richard Uhler](https://developer.android.com/blog/authors/richard-uhler.md.txt) • 19 min read
+  [Richard Uhler](https://developer.android.com/blog/authors/richard-uhler.md.txt)
+
+
+  Android is fundamentally changing the way garbage collection is triggered in apps managed by the Android Runtime (ART).
+  December 17, 2026 19 min read
   - [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
   - [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+- ![](https://developer.android.com/static/blog/assets/04_Blog_Strapi_Banner_V6_cb105d2df4_1qAgX9.webp) [![View Sam Bright's profile](https://developer.android.com/static/blog/assets/Sam_Bright_Headshot_2023_ca4877d69c_Gv1hT.webp)](https://developer.android.com/blog/authors/sam-bright.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  ## [Notes from Google Play 2026: Broader reach, smarter tools, lasting growth](https://developer.android.com/blog/posts/notes-from-google-play-2026.md.txt)
+
+  [Sam Bright](https://developer.android.com/blog/authors/sam-bright.md.txt)
+
+
+  Thank you for making 2026 our best year yet. Together, we continued to deliver delightful experiences to over 3 billion users and make Google Play so much more than a store.
+  December 16, 2026 7 min read
+  - [#Google Play](https://developer.android.com/blog/topics/google-play.md.txt)
 Stay in the loop
 
 

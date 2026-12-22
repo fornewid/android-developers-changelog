@@ -139,7 +139,7 @@ come less often when the device is in ambient mode or isn't being worn.
 
 
 If required, a data source can include a configuration activity that is
-shown to the user when the user chooses that particularly data source from the
+shown to the user when the user chooses that particular data source from the
 complication picker. For example, a world clock data source might have a configuration
 activity that allows the user to choose the city or time zone to display.
 

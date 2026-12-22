@@ -46,7 +46,7 @@ your device runs Android 17 QPR3 Beta and you want to receive the stable Android
 [Android Beta program](https://www.google.com/android/beta) site, ignore the downgrade OTA
 update, and wait for the stable Android 17 QPR3
 release. To report issues or share feedback on Beta 1, see
-[Feedback and issues](https://developer.android.com/about/versions/18/feedback).
+[Feedback and issues](https://developer.android.com/about/versions/18/feedback.md.txt).
 
 ### Known issue with leaving the beta program
 

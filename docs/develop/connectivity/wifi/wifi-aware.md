@@ -361,8 +361,8 @@ Wi-Fi Aware supports client-server networking between two Wi-Fi Aware devices.
 
 To set up the client-server connection:
 
-1. Use Wi-Fi Aware discovery to [publish a service](https://developer.android.com/develop/connectivity/wifi/on%20the%20server) and
-   [subscribe to a service](https://developer.android.com/develop/connectivity/wifi/on%20the%20client).
+1. Use Wi-Fi Aware discovery to [publish a service](https://developer.android.com/develop/connectivity/wifi/wifi-aware.md.txt#publish_a_service) (on the server) and
+   [subscribe to a service](https://developer.android.com/develop/connectivity/wifi/wifi-aware.md.txt#subscribe_to_a_service) (on the client).
 
 2. After the subscriber discovers the publisher, [send a message](https://developer.android.com/develop/connectivity/wifi/wifi-aware.md.txt#send_a_message) from the
    subscriber to the publisher.

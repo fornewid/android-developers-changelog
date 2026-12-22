@@ -11,12 +11,13 @@ source: md.txt
 # Yacine Rezgui
 
 Developer Relations Engineer
-- 27 Jan 2026 27 Jan 2026 ![](https://developer.android.com/static/blog/assets/Android_Photo_Picker_Blogger_60fa0ede59_ZODDpJ.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Android_Photo_Picker_Blogger_60fa0ede59_ZODDpJ.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [The Embedded Photo Picker](https://developer.android.com/blog/posts/the-embedded-photo-picker.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/the-embedded-photo-picker.md.txt) The Embedded Photo Picker: A more seamless way to privately request photos and videos in your app.
-  8 min read
+
+  The Embedded Photo Picker: A more seamless way to privately request photos and videos in your app.
+  January 27, 2026 8 min read
 Stay in the loop
 
 

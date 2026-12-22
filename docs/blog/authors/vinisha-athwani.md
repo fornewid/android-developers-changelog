@@ -11,12 +11,13 @@ source: md.txt
 # Vinisha Athwani
 
 Technical Writer
-- 04 Sep 2025 04 Sep 2025 ![](https://developer.android.com/static/blog/assets/passkeys_Credential_27ba66338c_Z1W7Rjo.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
+- ![](https://developer.android.com/static/blog/assets/passkeys_Credential_27ba66338c_Z1W7Rjo.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
 
   ## [Best practices for migrating users to passkeys with Credential Manager](https://developer.android.com/blog/posts/best-practices-for-migrating-users-to-passkeys-with-credential-manager.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/best-practices-for-migrating-users-to-passkeys-with-credential-manager.md.txt) For Android developers, the Credential Manager API helps you guide your users towards using passkeys while ensuring continued support for traditional sign-in mechanisms, such as passwords.
-  6 min read
+
+  For Android developers, the Credential Manager API helps you guide your users towards using passkeys while ensuring continued support for traditional sign-in mechanisms, such as passwords.
+  September 4, 2025 6 min read
 Stay in the loop
 
 

@@ -38,7 +38,8 @@ Games.
 ## **Step 1**: Enable developer mode in the manifest
 
 > [!WARNING]
-> **Warning:** Make sure to remove the `<IsDeveloperMode>` tag before publishing your game.
+> **Warning:** Remove the `<IsDeveloperMode>` tag before you package or publish your game. Local success in developer mode doesn't validate production code signing or Authenticode certificate registration. Before publishing, validate your signed release candidate by following [Verify a release build without early-access partner
+> configuration](https://developer.android.com/games/playgames/native-pc/checklist#verify-non-eap-release) in the launch checklist.
 
 Enable developer mode for your application by setting `IsDeveloperMode` to
 `true` inside of your application's `manifest.xml`.
@@ -108,3 +109,8 @@ Add Google Play PC features to your app:
 - Sell digital goods with [Play Billing](https://developer.android.com/games/playgames/native-pc/unity/billing.md.txt)
 - Measure your marketing with [Play Install Referrer](https://developer.android.com/games/playgames/native-pc/unity/install_referrer.md.txt)
 - Protect your game with [Play Integrity for PC](https://developer.android.com/games/playgames/native-pc/unity/integrity.md.txt)
+
+Before you publish your game, validate your production-signed release candidate
+on a PC without EAP configuration by following
+[Verify a release build without early-access partner
+configuration](https://developer.android.com/games/playgames/native-pc/checklist#verify-non-eap-release).

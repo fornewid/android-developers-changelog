@@ -13,12 +13,13 @@ source: md.txt
 Developer Relations Engineer
 
 Wear OS
-- 19 May 2026 19 May 2026 ![](https://developer.android.com/static/blog/assets/Developer_Blog_2_1_1440x720_6_64da0326e3_b0x4M.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Developer_Blog_2_1_1440x720_6_64da0326e3_b0x4M.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [What's New in Wear OS 7](https://developer.android.com/blog/posts/what-s-new-in-wear-os-7.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/what-s-new-in-wear-os-7.md.txt) We are excited to introduce Wear OS 7, a major update that brings a new era of power efficiency and intelligence to users and developers alike.
-  9 min read
+
+  We are excited to introduce Wear OS 7, a major update that brings a new era of power efficiency and intelligence to users and developers alike.
+  May 19, 2026 9 min read
   - [#AppFunctions](https://developer.android.com/blog/topics/app-functions.md.txt)
   - [#Wear OS](https://developer.android.com/blog/topics/wear-os.md.txt)
   - [#Compose](https://developer.android.com/blog/topics/compose.md.txt)

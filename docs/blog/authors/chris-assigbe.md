@@ -11,12 +11,13 @@ source: md.txt
 # Chris Assigbe
 
 Developer Relations Engineer
-- 29 Oct 2025 29 Oct 2025 ![](https://developer.android.com/static/blog/assets/introducing_Cahier_792458c981_Z2owFHS.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
+- ![](https://developer.android.com/static/blog/assets/introducing_Cahier_792458c981_Z2owFHS.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
 
   ## [Introducing Cahier: A new Android GitHub sample for large screen productivity and creativity](https://developer.android.com/blog/posts/introducing-cahier-a-new-android-git-hub-sample-for-large-screen-productivity-and-creativity.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/introducing-cahier-a-new-android-git-hub-sample-for-large-screen-productivity-and-creativity.md.txt) Ink API is now in beta and is ready to be integrated in your app.. This milestone was made possible by valuable developer feedback, leading to continuous improvements in the API's performance, stability, and visual quality.
-  11 min read
+
+  Ink API is now in beta and is ready to be integrated in your app.. This milestone was made possible by valuable developer feedback, leading to continuous improvements in the API's performance, stability, and visual quality.
+  October 29, 2025 11 min read
 Stay in the loop
 
 

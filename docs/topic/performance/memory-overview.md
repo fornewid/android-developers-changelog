@@ -147,7 +147,7 @@ for each app. The exact heap size limit varies
 between devices based on how much RAM the device
 has available overall. If your app has reached the
 heap capacity and tries to allocate more
-memory, it can receive an `https://developer.android.com/reference/java/lang/OutOfMemoryError`.
+memory, it can receive an `OutOfMemoryError`.
 
 
 In some cases, you might want to query the
@@ -155,7 +155,7 @@ system to determine exactly how much heap space you
 have available on the current device---for example, to
 determine how much data is safe to keep in a
 cache. You can query the system for this figure by calling
-`https://developer.android.com/reference/android/app/ActivityManager#getMemoryClass()`.
+`getMemoryClass()`.
 This method returns an integer indicating the number of
 megabytes available for your app's heap.
 
@@ -195,7 +195,7 @@ For more information about how processes are cached while
 not running in the foreground and how
 Android decides which ones
 can be killed, see the
-[Processes and Threads](https://developer.android.com/guide/components/processes-and-threads)
+[Processes and Threads](https://developer.android.com/guide/components/processes-and-threads.md.txt)
 guide.
 
 ## Memory stress test
@@ -217,9 +217,6 @@ behavior and improve the experience for your users on low-memory devices.
 
   
 ```
-
-<br />
-
 See the [`stressapptest`](https://android.googlesource.com/platform/external/stressapptest/) documentation for more information on installing the tool, common arguments, and error handling information.
 
 ### Observations on stressapptest
@@ -228,4 +225,4 @@ Tools like `stressapptest` can be used to request memory allocations larger than
 
 - SIGABRT: This is a fatal, native crash for your process due to requesting allocations of size larger than free memory, while the system is already under memory pressure.
 - [`SIGQUIT`](https://www.gnu.org/software/libc/manual/html_node/Termination-Signals.html#index-SIGQUIT): Produces a core memory dump and terminates the process when detected by your instrumentation test.
-- [`TRIM_MEMORY_EVENTS`](https://developer.android.com/reference/android/content/ComponentCallbacks2#constants_1): These callbacks are available on Android 4.1 (API level 16) and higher, and provide detailed memory alerts for your process.
+- [`TRIM_MEMORY_EVENTS`](https://developer.android.com/reference/android/content/ComponentCallbacks2.md.txt#constants_1): These callbacks are available on Android 4.1 (API level 16) and higher, and provide detailed memory alerts for your process.

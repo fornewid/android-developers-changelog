@@ -437,6 +437,9 @@ When a device action fails, [`runOnDevice`](https://developer.android.com/refere
 Call [`getOrThrow`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupActionResult.md.txt#getOrThrow()) to get the returned [`data`](https://developer.android.com/reference/kotlin/androidx/test/backup/host/BackupActionResult.md.txt#data()) map
 on success or throw an `IOException` on failure.
 
+> [!NOTE]
+> **Note:** Calling `runOnDevice` restarts your app's process when starting instrumentation, which stops any activity previously launched by `launchApp` before asynchronous startup work completes. To test foreground startup work, such as a launcher activity's `onCreate` sign-in restore, launch and await your activity inside a [`BackupDeviceAction`](https://developer.android.com/reference/kotlin/androidx/test/backup/BackupDeviceAction.md.txt) using [`ActivityScenario`](https://developer.android.com/reference/kotlin/androidx/test/core/app/ActivityScenario.md.txt). Using `ActivityScenario` in a device action requires `androidx.test.backup` `1.0.0-alpha07` or later.
+
 ### Test transfers between devices
 
 To test a transfer between two devices, declare a `BackupRestoreController`

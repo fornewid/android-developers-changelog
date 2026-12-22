@@ -28,7 +28,7 @@ The `sdkmanager` tool is provided in the
 [Android SDK Command-Line Tools](https://developer.android.com/tools.md.txt#tools-sdk) package. To use the SDK Manager
 to install a version of the command-line tools, follow these steps:
 
-1. Download the latest [command line tools package](https://developer.android.com/studio.md.txt#command-line-tools-only) from the [Android Studio](https://developer.android.com/studio.md.txt) page and extract the package.
+1. Download the latest [command line tools package](https://developer.android.com/studio#command-line-tools-only) from the [Android Studio](https://developer.android.com/studio) page and extract the package.
 2. Move the unzipped `cmdline-tools` directory into a new directory of your choice, such as <var translate="no">android_sdk</var>. This new directory is your Android SDK directory.
 3. In the unzipped `cmdline-tools` directory, create a subdirectory called `latest`.
 4. Move the original `cmdline-tools` directory contents, including the `lib` directory, `bin` directory, `NOTICE.txt` file, and `source.properties` file, into the newly created `latest` directory. You can now use the command-line tools from this location.

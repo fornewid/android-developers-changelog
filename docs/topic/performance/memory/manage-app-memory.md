@@ -12,12 +12,12 @@ of memory management](https://developer.android.com/topic/performance/memory-ove
 
 Random-access memory (RAM) is a valuable resource for any software development
 environment, and it's even more valuable for a mobile operating system where
-physical memory is often constrained. Although both the Android Runtime (ART)
-and Dalvik virtual machine perform routine garbage collection, this doesn't mean
-you can ignore when and where your app allocates and releases memory. You still
-need to avoid introducing memory leaks---usually caused by holding onto
-object references in static member variables---and release any [`Reference`](https://developer.android.com/reference/java/lang/ref/Reference.md.txt)
-objects at the appropriate time as defined by lifecycle callbacks.
+physical memory is often constrained. Although the Android Runtime (ART)
+performs routine garbage collection, this doesn't mean you can ignore when and
+where your app allocates and releases memory. You still need to avoid
+introducing memory leaks---usually caused by holding onto object references in
+static member variables---and release any [`Reference`](https://developer.android.com/reference/java/lang/ref/Reference.md.txt) objects at the
+appropriate time as defined by lifecycle callbacks.
 
 ## Reduce your app's code and resource footprint
 
@@ -129,9 +129,8 @@ compressed image file can expand into a very large bitmap.
 
 For example, most bitmaps use the `ARGB_8888` configuration, which means each
 pixel requires 4 bytes of memory---one byte each for red, green, blue, and alpha
-(transparency). If you have a 100KB JPEG and you display it in a 1000×1000 pixel
-view, the bitmap will require 4 bytes for each of those 1,000,000 pixels, adding
-up to 4MB of memory.
+(transparency). A 100 KB JPEG in a 1000 × 1000 pixel view requires 4 bytes per
+pixel: 4,000,000 bytes (about 3.8 MiB) of memory.
 
 There are several things you can do to optimize your use of images. For example,
 using image loading libraries can help you release memory when it isn't needed.
@@ -151,7 +150,8 @@ in the following ways:
 The memory profiler also integrates with the [LeakCanary](https://square.github.io/leakcanary/) leak detection
 library. By using LeakCanary, you can move memory leak analysis from the test
 device to your development machine, which can significantly speed up your
-workflow. For more information, see the [Android Studio release notes](https://developer.android.com/studio/preview/features.md.txt#leakcanary).
+workflow. For more information, see [LeakCanary in Android Studio
+Profiler](https://developer.android.com/studio/releases/past-releases/as-quail-2-release-notes#leakcanary).
 
 There are other tools you can use to diagnose memory issues based on data from
 users running your production app:
@@ -164,12 +164,12 @@ users running your production app:
 Android can reclaim memory from your app or stop your app entirely if necessary
 to free up memory for critical tasks, as explained in [Overview of memory
 management](https://developer.android.com/topic/performance/memory-overview). To further balance system memory and avoid the system's
-need to stop your app process, you can implement the [`ComponentCallbacks2`](https://developer.android.com/reference/kotlin/android/content/ComponentCallbacks2.md.txt)
-interface in your [`Activity`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt) classes. The provided [`onTrimMemory`](https://developer.android.com/reference/kotlin/android/content/ComponentCallbacks2.md.txt#ontrimmemory)
-callback method notifies your app of lifecycle or memory-related events that
+need to stop your app process, override [`onTrimMemory`](https://developer.android.com/reference/kotlin/android/content/ComponentCallbacks2.md.txt#ontrimmemory) in your
+[`Activity`](https://developer.android.com/reference/kotlin/android/app/Activity.md.txt) classes (which already implement [`ComponentCallbacks2`](https://developer.android.com/reference/kotlin/android/content/ComponentCallbacks2.md.txt)).
+This callback notifies your app of lifecycle or memory-related events that
 present a good opportunity for your app to voluntarily reduce its memory usage.
 Freeing memory may reduce the frequency of your app being killed by the
-[low-memory killer](https://developer.android.com/topic/performance/memory-management.md.txt#low-memory_killer).
+[low-memory killer](https://developer.android.com/topic/performance/memory-management.md.txt#low-memory-killer).
 
 In your implementation of `onTrimMemory`, focus exclusively on the
 `TRIM_MEMORY_UI_HIDDEN` and `TRIM_MEMORY_BACKGROUND` events. (Beginning with
@@ -188,14 +188,18 @@ constants. Those constants were formally deprecated in Android 15.)
   should aggressively release any resources that can be easily reconstructed
   once the user resumes their session.
 
-This code sample shows how to implement the `onTrimMemory` callback in a
-composable to respond to different memory-related events:
+> [!IMPORTANT]
+> **Important:** When a foreground service runs in the same process, the system delivers neither `TRIM_MEMORY_UI_HIDDEN` nor `TRIM_MEMORY_BACKGROUND`. If your app runs a foreground service in its UI process, also observe [`ProcessLifecycleOwner`](https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner.md.txt) `ON_STOP` to release UI-bound caches once all activities stop, as shown in [Defeat the `ForegroundService` trap with
+> `ProcessLifecycleOwner`](https://developer.android.com/topic/performance/memory/bitmaps#fgs-trap).
+
+This code sample shows how to override the `onTrimMemory` callback in an
+activity to respond to different memory-related events:
 
 ```kotlin
 import android.content.ComponentCallbacks2
 // Other import statements.
 
-class MainActivity : AppCompatActivity(), ComponentCallbacks2 {
+class MainActivity : AppCompatActivity() {
 
     // Other activity code.
 
@@ -204,6 +208,7 @@ class MainActivity : AppCompatActivity(), ComponentCallbacks2 {
     * @param level the memory-related event that is raised.
     */
     override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
 
         // The app's UI is no longer visible to the user.
         if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
@@ -229,11 +234,11 @@ app. Keeping this logic in your `Activity` or `Fragment` (rather than your
 
 When this occurs, focus on releasing heavy visual elements:
 
-- Bitmap caches: Images consume large amounts of memory. Third-party image libraries such as Coil and Glide don't clear their full memory caches on `TRIM_MEMORY_UI_HIDDEN` by default, and active foreground services prevent `TRIM_MEMORY_BACKGROUND` from firing. Configure explicit background cache eviction and [`ProcessLifecycleOwner`](https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner.md.txt) `ON_STOP` cleanup as shown in [Optimize bitmap memory](https://developer.android.com/topic/performance/memory/bitmaps.md.txt#recycle).
+- Bitmap caches: Images consume large amounts of memory. Third-party image libraries such as Coil and Glide don't clear their full memory caches on `TRIM_MEMORY_UI_HIDDEN` by default. Configure explicit background cache eviction, including `ON_STOP` cleanup when running a foreground service in the same process, as shown in [Optimize bitmap memory](https://developer.android.com/topic/performance/memory/bitmaps.md.txt#recycle).
 - Media buffers: If your UI includes video or audio playback (such as ExoPlayer), release the player or clear its media buffers.
 - Custom view caches: If you have highly customized UI components that pre-render or cache `Bitmap` or `Canvas` objects for complex animations, nullify those caches.
 
-### Check how much memory you need
+### Plan for memory limits
 
 To allow multiple running processes, Android sets a hard limit on the heap size
 allotted for each app. The exact heap size limit varies between devices based on
@@ -241,37 +246,17 @@ how much RAM the device has available overall. If your app reaches the heap
 capacity and tries to allocate more memory, the system throws an
 [`OutOfMemoryError`](https://developer.android.com/reference/java/lang/OutOfMemoryError.md.txt).
 
-To avoid running out of memory, you can query the system to determine how much
-heap space is available on the current device by calling
-[`getMemoryInfo`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.md.txt#getmemoryinfo). This returns an
-[`ActivityManager.MemoryInfo`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.MemoryInfo.md.txt) object that provides information about the
-device's current memory status, including available memory, total memory, and
-the memory threshold---the memory level at which the system begins to stop
-processes. The `ActivityManager.MemoryInfo` object also exposes
-[`lowMemory`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.MemoryInfo.md.txt#lowmemory), which is a boolean that tells you whether the device
-is running low on memory.
+Avoid gating work on `ActivityManager.MemoryInfo.lowMemory` or calling
+`ActivityManager.getMemoryInfo` to estimate safe allocation headroom. The
+`ActivityManager.MemoryInfo` fields reflect a point-in-time, device-wide
+snapshot rather than your app's per-process budget or heap limit. Instead, take
+the following approaches:
 
-The following code snippet shows how to use the `getMemoryInfo` method
-in your app.
-
-```kotlin
-fun doSomethingMemoryIntensive() {
-
-    // Before doing something that requires a lot of memory,
-    // check whether the device is in a low memory state.
-    if (!getAvailableMemory().lowMemory) {
-        // Do memory intensive work.
-    }
-}
-
-// Get a MemoryInfo object for the device's current memory status.
-private fun getAvailableMemory(): ActivityManager.MemoryInfo {
-    val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-    return ActivityManager.MemoryInfo().also { memoryInfo ->
-        activityManager.getMemoryInfo(memoryInfo)
-    }
-}
-```
+- Size caches and allocations to your app's active working set, and release them reactively when your UI leaves the foreground. For more information, see [Release memory in response to events](https://developer.android.com/topic/performance/memory/manage-app-memory.md.txt#release) and [Optimize bitmap
+  memory](https://developer.android.com/topic/performance/memory/bitmaps).
+- On devices running Android 17 QPR2 (API level 37.2) and higher, declare [app memory budgets](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt) and register an [`OnOverBudgetListener`](https://developer.android.com/reference/kotlin/android/app/MemoryBudgetManager.OnOverBudgetListener.md.txt). When your app exceeds its budget, the system reclaims cold pages and notifies your app.
+- To monitor your process's own memory usage at runtime, use [`MemorySnapshot`](https://developer.android.com/reference/kotlin/androidx/core/os/MemorySnapshot.md.txt) as described in [At
+  runtime](https://developer.android.com/topic/performance/memory/manage-app-memory#track-runtime).
 
 ### Monitor low memory kills
 
@@ -295,6 +280,14 @@ that the LMK daemon is frequently killing processes while they are in the
 background, which degrades "warm start" performance and multitasking fluidity.
 Therefore, we recommend adhering to memory best practices regardless of your
 current LMK score to ensure long-term stability and device health.
+![Four-tier ladder mapping Android oom_score_adj bands from 0 to 199
+for foreground visible UI, through the TRIM_MEMORY_UI_HIDDEN transition
+and legacy constant deprecation in Android 14 and higher, to 200 to
+249 for user-perceived services that suppress trim callbacks and
+require ProcessLifecycleOwner ON_STOP cleanup, 250 to 699 and 800 to
+899 for background processes receiving TRIM_MEMORY_BACKGROUND, and 700
+to 799 and 900 and higher for cached processes where lmkd kills highest
+scores first.](https://developer.android.com/static/topic/performance/memory/images/manage-memory-trim-ladder.svg) **Figure 1.** Process priority tiers, OOM score bands, and trim ladder.
 
 ### Use `ProfilingManager` to track memory issues
 
@@ -309,6 +302,13 @@ useful for spotting memory problems:
 - [`TRIGGER_TYPE_OOM`](https://developer.android.com/reference/kotlin/android/os/ProfilingTrigger.md.txt#trigger_type_oom) indicates that the app has thrown an `OutOfMemoryError`. It triggers the next time the app starts *after* the crash, when the app registers for profiling triggers.
 - [`TRIGGER_TYPE_ANOMALY`](https://developer.android.com/reference/kotlin/android/os/ProfilingTrigger.md.txt#trigger_type_anomaly) triggers when the system detects anomalous behavior from the app. Among other things, this can be triggered by excessive memory usage. It triggers after the app has exhibited excessive memory usage and *before* the system takes any action to stop the offending process. For example, if the app exceeds the [memory limits introduced in Android
   17](https://developer.android.com/about/versions/17/behavior-changes-all#app-memory-limits), `TRIGGER_TYPE_ANOMALY` triggers before the system kills the app.
+
+![Two-lane timeline comparing Android 17 and higher ProfilingManager
+memory triggers. Top lane shows TRIGGER_TYPE_ANOMALY firing after
+memory crosses a threshold to capture a live heap dump or profile
+before system or MemoryLimiter action. Bottom lane shows
+TRIGGER_TYPE_OOM firing on the next app launch after an
+OutOfMemoryError crash.](https://developer.android.com/static/topic/performance/memory/images/manage-memory-profiling-triggers.svg) **Figure 2.** ProfilingManager trigger timelines for live anomalies and post-OOM restarts.
 
 For more information on using `ProfilingManager` to programmatically register
 and retrieve triggers, see the [trigger-based
@@ -347,7 +347,7 @@ python3 android_mem_monitor.py your.package.name
 For detailed instructions on dashboard features and usage, see the
 README file or the script's inline comments.
 
-#### At runtime with `ActivityManager`
+#### At runtime
 
 To retrieve information about your running processes at runtime, you can query
 [`ActivityManager.getRunningAppProcesses`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.md.txt#getRunningAppProcesses()). This returns a list of objects
@@ -360,33 +360,84 @@ places on the process, and maps to constants such as:
 - [`IMPORTANCE_CACHED`](https://developer.android.com/reference/kotlin/android/app/ActivityManager.RunningAppProcessInfo.md.txt#IMPORTANCE_CACHED): This process contains cached code. The process is frozen and its unused memory is reclaimed by Android. In this state, the OS [`MemoryLimiter`](https://source.android.com/docs/core/perf/memory-limiter) won't terminate the app for exceeding its app-specific memory threshold. However, if the overall system runs low on memory, the app is a prime candidate for the low-memory killer.
 
 > [!NOTE]
-> **Note:** Querying the `ActivityManager` requires inter-process communication with the system server, which can be slow and create garbage collection overhead. If you need to monitor memory metrics at a higher frequency (such as in a background telemetry thread), you can read directly from the Linux process file system instead with [`FileReader`](https://developer.android.com/reference/java/io/FileReader.md.txt). For example, reading `/proc/<pid>/status` provides detailed breakdowns of Anonymous RSS and Swap memory, and reading `/proc/<pid>/oom_score_adj` reveals the process's current LMK priority score. We still recommend that you poll these metrics sparingly or only when needed to prevent overloading the device, such as when starting or stopping background work like a Foreground Service or `WorkManager`, or when the `onTrimMemory` callback is triggered.
+> **Note:** Querying `ActivityManager` requires inter-process communication with the system server, which can add latency and garbage collection overhead.
+
+For low-overhead runtime memory metrics, such as periodic telemetry, use
+Jetpack's [`MemorySnapshot`](https://developer.android.com/reference/kotlin/androidx/core/os/MemorySnapshot.md.txt), added in `androidx.core:core`
+1.20.0. Prefer `MemorySnapshot` over manually reading `/proc/PID/status` with
+`FileReader`, where `PID` is the process ID.
+
+`MemorySnapshot.capture` returns a nullable `MemorySnapshot` reporting resident
+memory and swap, with `-1L` for unavailable properties. For the current process,
+`capture` returns `null` if kernel memory stats can't be read or either `VmRSS`
+or `VmSize` is unavailable. A `null` result for the current process indicates a
+persistent error, so avoid subsequent calls. For another PID in your app,
+`capture` returns `null` if the process exited or its memory stats can't be
+read.
+
+On Android 17 QPR2 (API level 37.2) and higher, `MemorySnapshot` also reports
+process and package [memory control group](https://developer.android.com/topic/performance/memory/guide/concepts.md.txt#memcg) usage when available, or `-1L`
+otherwise. You can also [query usage and budgets](https://developer.android.com/topic/performance/memory/app-memory-budgets.md.txt#query-usage) through
+`MemoryBudgetManager` on Android 17 QPR2 and higher.
+
+Sample sparingly---for example, when starting or stopping a foreground service or
+`WorkManager` job, or in response to lifecycle callbacks---rather than polling
+continuously.
 
 #### For debugging with `adb`
 
 When you are debugging memory behavior and process lifecycles, you can also use
-`adb` commands to help you investigate your app's [OOM scores](https://developer.android.com/topic/performance/memory-management.md.txt#low-memory_killer) and memory
+`adb` commands to help you investigate your app's [OOM scores](https://developer.android.com/topic/performance/memory-management.md.txt#low-memory-killer) and memory
 footprint in real-time. To monitor your app's processes and memory states, you
 can use the following commands:
 
-- **Find active process IDs (PIDs):** First, find all the processes your app is currently running by using the `ps` command filtered by your package name.  
-  `shell
-  adb shell ps -A | grep your.package.name`
-- **Check the current OOM Score:** Use a process's PID to read its OOM score from the process file system. A score of 0-199 typically indicates a foregrounded app, 200-249 represents a perceptible service, 250-899 is for a background service, and scores of 900+ mean the process is cached and likely to be killed.  
-  `shell
-  adb shell cat /proc/pid/oom_score_adj`
-- **Continuously monitor OOM Scores:** To continuously monitor changes to an app's OOM Score (which will be the lowest OOM Score among all its processes), you can use the `watch-uids` command.  
-  `shell
-  adb shell am watch-uids`
-- **Measure memory footprints:** To get a fast reading of a process's core memory footprint, such as [Anonymous RSS and Swap memory usage](https://developer.android.com/topic/performance/issues/memory-usage.md.txt), read its status directly from the linux process file system.  
-  `shell
-  adb shell cat /proc/pid/status | grep -E "VmRSS|RssAnon|VmSwap"`  
-  For a more detailed and comprehensive breakdown of the memory allocations, use the `dumpsys meminfo` command:  
-  `shell
-  adb shell dumpsys meminfo pid`
-- **Investigate active components:** If your process is maintaining an unexpectedly high priority (such as staying at an OOM score of `200` instead of dropping to cached), you can inspect exactly what the process is running. The `dumpsys activity processes` command reveals the specific Activities, Services, Providers, and Receivers keeping the process alive.  
-  `shell
-  adb shell dumpsys activity processes your.package.name`
+- **Find active process IDs (PIDs):** First, find all the processes your app
+  is currently running by using the `ps` command filtered by your package
+  name.
+
+  ```bash
+  adb shell ps -A | grep your.package.name
+  ```
+- **Check the current OOM score:** Use a process's PID to read its OOM score
+  from the process file system. In Android vitals, scores of 0 to 199 map to
+  foreground, 200 to 249 to user-perceived services, 250 to 699 and 800 to 899
+  to background (which includes background services alongside states like
+  backup and home), and 700 to 799 and 900+ to cached processes likely to be
+  killed.
+
+  ```bash
+  adb shell cat /proc/pid/oom_score_adj
+  ```
+- **Continuously monitor OOM scores:** To continuously monitor UID state
+  transitions and `oom_score_adj` changes for an app, pass its numeric UID
+  (from `adb shell pm list packages -U`) to `watch-uids` with `--oom`:
+
+  ```bash
+  adb shell cmd activity watch-uids --oom uid
+  ```
+- **Measure memory footprints:** To get a fast reading of a process's core
+  memory footprint, such as [anonymous RSS and swap memory usage](https://developer.android.com/topic/performance/issues/memory-usage.md.txt), read
+  its status directly from the Linux process file system.
+
+  ```bash
+  adb shell cat /proc/pid/status | grep -E "VmRSS|RssAnon|VmSwap"
+  ```
+
+  For a more detailed and comprehensive breakdown of the memory allocations,
+  use the `dumpsys meminfo` command:
+
+  ```bash
+  adb shell dumpsys meminfo pid
+  ```
+- **Investigate active components:** If your process is maintaining an
+  unexpectedly high priority (such as staying at an OOM score of `200`
+  instead of dropping to cached), you can inspect exactly what the process is
+  running. The `dumpsys activity processes` command reveals the specific
+  Activities, Services, Providers, and Receivers keeping the process alive.
+
+  ```bash
+  adb shell dumpsys activity processes your.package.name
+  ```
 
 ## Use more memory-efficient code constructs
 
@@ -465,8 +516,9 @@ leaked object's memory. To avoid memory leaks, implement lifecycle-aware design.
 
 ### Avoid memory churn
 
-Garbage collection events don't affect your app's performance. However, many
-garbage collection events that occur over a short period of time can quickly
+Occasional garbage collection events typically don't affect your app's
+performance. However, many garbage collection events that occur over a short
+period of time can quickly
 drain the battery as well as marginally increase the time to set up frames due
 to necessary interactions between the garbage collector and app threads. The
 more time the system spends on garbage collection, the faster the battery

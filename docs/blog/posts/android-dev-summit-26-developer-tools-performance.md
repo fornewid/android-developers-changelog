@@ -54,7 +54,7 @@ A progress timeline in the agent window shows which step is running, and where t
 
 ## Build and deploy from anywhere with Android CLI
 
-Earlier this year, we launched [Android CLI](https://developer.android.com/cli.md.txt) as a tool-first interface that gives your agents the Android expertise they need, enhanced with official Android skills. Android CLI works in any terminal, with any agent harness, and in your CI pipelines, so your agents can build, run, and debug Android apps autonomously without burning through tokens guessing how Android works. Here's what's new:
+Earlier this year, we launched [Android CLI](https://developer.android.com/cli) as a tool-first interface that gives your agents the Android expertise they need, enhanced with official Android skills. Android CLI works in any terminal, with any agent harness, and in your CI pipelines, so your agents can build, run, and debug Android apps autonomously without burning through tokens guessing how Android works. Here's what's new:
 
 ### Test on real physical devices, from anywhere
 
@@ -174,8 +174,8 @@ Getting rejected from review is a frustrating way to slow down a launch. The `pl
 
 Ready to dive in? Here's how to get started:
 
-- Download [the latest stable version of Android Studio](https://developer.android.com/studio.md.txt) to try Bring Your Own Agent, Change Review, and the XR Emulators.
-- Download the latest [Android Studio Canary](https://developer.android.com/studio/preview.md.txt) to try Lightbuild.
+- Download [the latest stable version of Android Studio](https://developer.android.com/studio) to try Bring Your Own Agent, Change Review, and the XR Emulators.
+- Download the latest [Android Studio Canary](https://developer.android.com/studio/preview) to try Lightbuild.
 - [Install Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) and run `android init` to set up your agent.
 - Install the Android plugin in Google Antigravity App.
 - Browse and install [Android skills](https://developer.android.com/tools/agents/android-skills/browse.md.txt).
@@ -194,31 +194,45 @@ Written by:
   [read_more
   View profile](https://developer.android.com/blog/authors/adarsh-fernando) ![View Adarsh Fernando's profile](https://developer.android.com/static/blog/assets/Adarsh_profile_picture_8e88f2831a_Z1Axs64.webp) ![View Adarsh Fernando's profile](https://developer.android.com/static/blog/assets/Adarsh_profile_picture_8e88f2831a_Z1Axs64.webp)
 Continue reading
-- [![View Rebecca Gutteridge's profile](https://developer.android.com/static/blog/assets/unnamed_28_42b5e825ea_1MlfGM.webp)](https://developer.android.com/blog/authors/rebecca-gutteridge.md.txt) 04 Nov 2026 04 Nov 2026 ![](https://developer.android.com/static/blog/assets/ADS_Compose_blog_1_9a0f711253_Z2jewd5.webp) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
+- ![](https://developer.android.com/static/blog/assets/ADS_Compose_blog_1_9a0f711253_Z2jewd5.webp) [![View Rebecca Gutteridge's profile](https://developer.android.com/static/blog/assets/unnamed_28_42b5e825ea_1MlfGM.webp)](https://developer.android.com/blog/authors/rebecca-gutteridge.md.txt) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
 
   ## [Build for every screen with the latest Jetpack Compose updates from Android Developer Summit](https://developer.android.com/blog/posts/build-for-every-screen-jetpack-compose-updates.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/build-for-every-screen-jetpack-compose-updates.md.txt) The Android ecosystem is a multi-device reality that spans phones, foldables, tablets, wearables, in-car displays, XR, and Googlebook. In this landscape, adaptive development is foundational to reaching users wherever they are.
-  [Rebecca Gutteridge](https://developer.android.com/blog/authors/rebecca-gutteridge.md.txt) • 3 min read
+  [Rebecca Gutteridge](https://developer.android.com/blog/authors/rebecca-gutteridge.md.txt)
+
+
+  The Android ecosystem is a multi-device reality that spans phones, foldables, tablets, wearables, in-car displays, XR, and Googlebook. In this landscape, adaptive development is foundational to reaching users wherever they are.
+  November 4, 2026 3 min read
   - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
-- 19 May 2026 19 May 2026 ![](https://developer.android.com/static/blog/assets/Google_For_Developers_Android_Text_Strapi_2000x1000_2d4221d884_2cdxMf.webp) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Google_For_Developers_Android_Text_Strapi_2000x1000_2d4221d884_2cdxMf.webp) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
 
   ## [Build for the future with the Android XR Developer Catalyst Program --- Apply now!](https://developer.android.com/blog/posts/build-for-the-future-with-the-android-xr-developer-catalyst-program-apply-now.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/build-for-the-future-with-the-android-xr-developer-catalyst-program-apply-now.md.txt) We're opening applications for the Android XR Developer Catalyst Program, a dedicated initiative to accelerate the development of Android XR apps ready to launch within the next year.
-  1 min read
+
+  We're opening applications for the Android XR Developer Catalyst Program, a dedicated initiative to accelerate the development of Android XR apps ready to launch within the next year.
+  May 19, 2026 1 min read
   - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
   - [#intelligent eyewear](https://developer.android.com/blog/topics/intelligent-eyewear.md.txt)
   - [#Wired XR glasses](https://developer.android.com/blog/topics/wired-xr-glasses.md.txt)
   - +1 ↩
-- 14 Apr 2026 14 Apr 2026 ![](https://developer.android.com/static/blog/assets/Blog_banner_Dark_2000x1000_B_c6418d3a5c_Z20LEeM.webp) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Blog_banner_Dark_2000x1000_B_c6418d3a5c_Z20LEeM.webp) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
 
   ## [Get ready for Google I/O: Livestream schedule revealed](https://developer.android.com/blog/posts/get-ready-for-google-io-livestream-schedule-revealed.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/get-ready-for-google-io-livestream-schedule-revealed.md.txt) The Google I/O schedule is here!
-  1 min read
+
+  The Google I/O schedule is here!
+  April 14, 2026 1 min read
   - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)
   - [#Generative AI](https://developer.android.com/blog/topics/generative-ai.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Google_Play_Level_Up_metadata_banner_2048x1323_33658d545a_27oFVg.webp) [![View Maru Ahues Bouza's profile](https://developer.android.com/static/blog/assets/maru_ahues_7598dede84_Z1ibqSI.webp)](https://developer.android.com/blog/authors/maru-ahues-bouza.md.txt) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
+
+  ## [Level Up: Test Sidekick and prepare for upcoming program milestones](https://developer.android.com/blog/posts/level-up-test-sidekick-and-prepare-for-upcoming-program-milestones.md.txt)
+
+  [Maru Ahues Bouza](https://developer.android.com/blog/authors/maru-ahues-bouza.md.txt)
+
+
+  Last September, we shared our vision for the future of Google Play Games grounded in a core belief: the best way to drive your game's success is to deliver a world-class player experience.
+  March 11, 2026 3 min read
 Stay in the loop
 
 

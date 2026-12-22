@@ -8,12 +8,15 @@ source: md.txt
 
 # #Now In Android
 
-- [![View Daniel Galpin's profile](https://developer.android.com/static/blog/assets/dgalpin_30033d2d42_16cSIX.webp)](https://developer.android.com/blog/authors/daniel-galpin.md.txt) 20 Oct 2025 20 Oct 2025 ![](https://developer.android.com/static/blog/assets/Now_In_Android121_f4ff784252_ZG9AcL.webp) [Community](https://developer.android.com/blog/categories/community.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Now_In_Android121_f4ff784252_ZG9AcL.webp) [![View Daniel Galpin's profile](https://developer.android.com/static/blog/assets/dgalpin_30033d2d42_16cSIX.webp)](https://developer.android.com/blog/authors/daniel-galpin.md.txt) [Community](https://developer.android.com/blog/categories/community.md.txt)
 
   ## [Now in Android #121](https://developer.android.com/blog/posts/now-in-android-121.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/now-in-android-121.md.txt) Compose 1.9, Media 3 1.8, QPR2 Beta 1, Narwhal Feature Drop, and more!
-  [Daniel Galpin](https://developer.android.com/blog/authors/daniel-galpin.md.txt) • 9 min read
+  [Daniel Galpin](https://developer.android.com/blog/authors/daniel-galpin.md.txt)
+
+
+  Compose 1.9, Media 3 1.8, QPR2 Beta 1, Narwhal Feature Drop, and more!
+  October 20, 2025 9 min read
   - [#Android](https://developer.android.com/blog/topics/android.md.txt)
   - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
   - [#Now In Android](https://developer.android.com/blog/topics/now-in-android.md.txt)

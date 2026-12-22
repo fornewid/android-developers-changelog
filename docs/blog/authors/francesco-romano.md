@@ -11,20 +11,22 @@ source: md.txt
 # Francesco Romano
 
 Developer Relations Engineer, Android
-- 03 Mar 2026 03 Mar 2026 ![](https://developer.android.com/static/blog/assets/android_Connected_34a0ae66a4_Z1IGssd.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/android_Connected_34a0ae66a4_Z1IGssd.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Android devices extend seamlessly to connected displays](https://developer.android.com/blog/posts/android-devices-extend-seamlessly-to-connected-displays.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/android-devices-extend-seamlessly-to-connected-displays.md.txt) We are excited to announce a major milestone in bringing mobile and desktop computing closer together on Android: connected display support has reached general availability with the Android 16 QPR3 release!
-  7 min read
-- 10 Oct 2025 10 Oct 2025 ![](https://developer.android.com/static/blog/assets/jetpack_Window_Manager_931d67ec18_Ok8qq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+
+  We are excited to announce a major milestone in bringing mobile and desktop computing closer together on Android: connected display support has reached general availability with the Android 16 QPR3 release!
+  March 3, 2026 7 min read
+- ![](https://developer.android.com/static/blog/assets/jetpack_Window_Manager_931d67ec18_Ok8qq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Jetpack WindowManager 1.5 is stable](https://developer.android.com/blog/posts/jetpack-window-manager-1-5-is-stable.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/jetpack-window-manager-1-5-is-stable.md.txt) We're excited to announce that Jetpack WindowManager 1.5.0 is now stable!
+
+  We're excited to announce that Jetpack WindowManager 1.5.0 is now stable!
 
   This release builds on the strong foundation of adaptability in WindowManager, making it even easier to create polished, adaptive UIs that look great on all screen sizes.
-  2 min read
+  October 10, 2025 2 min read
 Stay in the loop
 
 

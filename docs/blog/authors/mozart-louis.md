@@ -13,12 +13,13 @@ source: md.txt
 Developer Relations Engineer
 
 Android Camera
-- 13 Oct 2025 13 Oct 2025 ![](https://developer.android.com/static/blog/assets/Android_Blog_banners_dd5c7be5f2_2daQMX.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Android_Blog_banners_dd5c7be5f2_2daQMX.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Boost user engagement with AI Image Generation](https://developer.android.com/blog/posts/boost-user-engagement-with-ai-image-generation.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/boost-user-engagement-with-ai-image-generation.md.txt) Adding custom images to your app can significantly improve and personalize user experience and boost user engagement.
-  5 min read
+
+  Adding custom images to your app can significantly improve and personalize user experience and boost user engagement.
+  October 13, 2025 5 min read
 Stay in the loop
 
 

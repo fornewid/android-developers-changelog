@@ -296,7 +296,7 @@ literals UI indicator:
 Literals](https://developer.android.com/static/develop/ui/compose/images/live-editing-of-literals.gif)
 
 > [!NOTE]
-> **Note:** The Live Edit of literals UI indicator is be displayed next to **Code/Split/Design** as long as there is an active connection to the running app on an emulator or physical device.
+> **Note:** The Live Edit of literals UI indicator is displayed next to **Code/Split/Design** as long as there is an active connection to the running app on an emulator or physical device.
 
 ## Apply Changes
 

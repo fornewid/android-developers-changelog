@@ -15,16 +15,16 @@ to add both of them because the Material3 one depends on the core one.
 
 ```kotlin
 // Include only one of the following dependencies
-implementation("androidx.media3:media3-ui-compose:1.11.1")
-implementation("androidx.media3:media3-ui-compose-material3:1.11.1")
+implementation("androidx.media3:media3-ui-compose:1.11.2")
+implementation("androidx.media3:media3-ui-compose-material3:1.11.2")
 ```
 
 ### Groovy
 
 ```groovy
 // Include only one of the following dependencies
-implementation "androidx.media3:media3-ui-compose:1.11.1"
-implementation "androidx.media3:media3-ui-compose-material3:1.11.1"
+implementation "androidx.media3:media3-ui-compose:1.11.2"
+implementation "androidx.media3:media3-ui-compose-material3:1.11.2"
 ```
 
 We highly encourage you to develop your app in a Compose-first fashion or

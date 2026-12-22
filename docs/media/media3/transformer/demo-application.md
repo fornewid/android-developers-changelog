@@ -60,13 +60,3 @@ adb shell am start -a androidx.media3.demo.transformer.action.VIEW \
 
 > [!TIP]
 > **Tip:** If you see errors when selecting local media using this feature, check the [troubleshooting page](https://developer.android.com/media/media3/transformer/troubleshooting.md.txt#local-files).
-
-## MediaPipe integration
-
-The demo app includes an example integration with
-[MediaPipe](https://developers.google.com/mediapipe). You will need to build the
-dependency manually, then select the `withMediaPipe` build variant to enable
-building the app with the media pipe frame processor. See the
-[README](https://github.com/androidx/media/tree/release/demos/transformer#mediapipe-frame-processing-demo)
-for full instructions. The effects selector in the configuration activity
-includes an example MediaPipe-based effect to try this out.

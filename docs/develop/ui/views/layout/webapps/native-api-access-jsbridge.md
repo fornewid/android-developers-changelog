@@ -96,7 +96,7 @@ page (such as calling [`WebViewCompat.navigate`](https://developer.android.com/d
   communication channel with the app, the native app can unilaterally prompt
   the web page to begin this process. The native app can communicate to the
   web page with [`addDocumentStartJavaScript()`](https://developer.android.com/reference/androidx/webkit/WebViewCompat.md.txt#addDocumentStartJavaScript(android.webkit.WebView,java.lang.String,java.util.Set%3Cjava.lang.String%3E)) (to evaluate JavaScript
-  before the page loads) or [`evaluateJavaScript()`](https://developer.android.com/reference/android/webkit/WebView.md.txt#evaluateJavascript(java.lang.String,android.webkit.ValueCallback%3Cjava.lang.String%3E)) (to evaluate
+  before the page loads) or [`evaluateJavaScript()`](https://developer.android.com/reference/android/webkit/WebView.md.txt#evaluateJavascript(java.lang.String,%20android.webkit.ValueCallback%3Cjava.lang.String%3E)) (to evaluate
   JavaScript after the page has loaded).
 
 **Limitation** : This API sends data as either strings or `byte[]` arrays. For
@@ -196,7 +196,7 @@ WebView.
 
 **How it works** : You define a Kotlin or Java class, annotate the allowed
 methods with [`@JavascriptInterface`](https://developer.android.com/reference/android/webkit/JavascriptInterface.md.txt), and add an instance of the class to
-the WebView using [`addJavascriptInterface(Object, String)`](https://developer.android.com/reference/android/webkit/WebView.md.txt#addJavascriptInterface(java.lang.Object,java.lang.String)).
+the WebView using [`addJavascriptInterface(Object, String)`](https://developer.android.com/reference/android/webkit/WebView.md.txt#addJavascriptInterface(java.lang.Object,%20java.lang.String)).
 
 **Characteristics**:
 
@@ -481,7 +481,7 @@ if (window.myBridge) {
 
 ### Efficient large-scale data loading
 
-For very large files (\>10 MB), use the [`shouldInterceptRequest`](https://developer.android.com/reference/android/webkit/WebViewClient.md.txt#shouldInterceptRequest(android.webkit.WebView,android.webkit.WebResourceRequest)) method to
+For very large files (\>10 MB), use the [`shouldInterceptRequest`](https://developer.android.com/reference/android/webkit/WebViewClient.md.txt#shouldInterceptRequest(android.webkit.WebView,%20android.webkit.WebResourceRequest)) method to
 stream data:
 
 1. The web page initiates a `fetch()` call to a custom, placeholder URL. For example, `https://app.local/large-file`.

@@ -11,12 +11,13 @@ source: md.txt
 # Paris Hsu
 
 Product Manager, Android Studio
-- 09 Oct 2025 09 Oct 2025 ![](https://developer.android.com/static/blog/assets/as_Narwhal_7bf25b6657_Z1mV2I8.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/as_Narwhal_7bf25b6657_Z1mV2I8.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Android Studio Narwhal 4 Feature Drop: watch face support and improved stability](https://developer.android.com/blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md.txt) Android Studio Narwhal 4 Feature Drop is now stable and ready for you to use!
-  5 min read
+
+  Android Studio Narwhal 4 Feature Drop is now stable and ready for you to use!
+  October 9, 2025 5 min read
   - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
 Stay in the loop
 

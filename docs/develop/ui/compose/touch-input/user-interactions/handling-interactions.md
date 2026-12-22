@@ -19,7 +19,7 @@ releasing--otherwise, the button will activate.
 The Compose
 [Gestures](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures.md.txt)
 documentation covers how
-Compose components handle low-level pointer event, such as pointer moves and
+Compose components handle low-level pointer events, such as pointer moves and
 clicks. Out of the box, Compose abstracts those low-level events into
 higher-level interactions--for example, a series of pointer events might add up
 to a button press-and-release. Understanding those higher-level abstractions can
@@ -31,16 +31,17 @@ or design your own.
 
 > [!NOTE]
 > **Note:** Some code snippets in this doc require at least the following library versions:
-> - `androidx.compose.foundation:foundation:1.7.0-alpha01`
-> - `androidx.wear.compose:compose-material:1.4.0-alpha01`
-> - `androidx.compose.material:material:1.7.0-alpha01`
-> - `androidx.wear.compose:compose-material3:1.0.0-alpha16`
 >
+> - `androidx.compose.foundation:foundation:1.7.0`
+> - `androidx.wear.compose:compose-material:1.4.0`
+> - `androidx.compose.material:material:1.7.0`
+> - `androidx.wear.compose:compose-material3:1.5.0`
+
 ## Interactions
 
 In many cases, you don't need to know just how your Compose component is
 interpreting user interactions. For example, `Button` relies on
-[`Modifier.clickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary.md.txt#(androidx.compose.ui.Modifier).clickable(kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,kotlin.Function0))
+[`Modifier.clickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/clickable.modifier.md.txt#(androidx.compose.ui.Modifier).clickable(kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function0))
 to figure out whether the user clicked the button. If you're adding a typical
 button to your app, you can define the button's `onClick` code, and
 `Modifier.clickable` runs that code when appropriate. That means you don't need
@@ -93,7 +94,7 @@ change color when it's pressed. The simplest way to track the interactions is to
 observe the appropriate interaction *state* . `InteractionSource` offers a number
 of methods that reveal various interaction statuses as state. For example, if
 you want to see whether a particular button is pressed, you can call its
-[`InteractionSource.collectIsPressedAsState()`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/interaction/InteractionSource.md.txt#(androidx.compose.foundation.interaction.InteractionSource).collectIsPressedAsState())
+[`InteractionSource.collectIsPressedAsState`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/interaction/InteractionSource.md.txt#(androidx.compose.foundation.interaction.InteractionSource).collectIsPressedAsState())
 method:
 
 
@@ -114,15 +115,15 @@ Button(
 > [!NOTE]
 > **Note:** `InteractionSource` provides a read-only flow of the interactions, while `MutableInteractionSource` lets you add new interactions into the flow. When you build your own components, it's a best practice to use and expose a `MutableInteractionSource`, even if you don't currently plan on adding interactions yourself.
 
-Besides `collectIsPressedAsState()`, Compose also provides
-`collectIsFocusedAsState()`, `collectIsDraggedAsState()`, and
-`collectIsHoveredAsState()`. These methods are actually convenience methods
+Besides `collectIsPressedAsState`, Compose also provides
+`collectIsFocusedAsState`, `collectIsDraggedAsState`, and
+`collectIsHoveredAsState`. These methods are actually convenience methods
 built on top of lower-level `InteractionSource` APIs. In some cases, you may
 want to use those lower-level functions directly.
 
 For example, suppose you need to know whether a button is being pressed, and
-*also* whether it's being dragged. If you use both `collectIsPressedAsState()`
-and `collectIsDraggedAsState()`, Compose does a lot of duplicate work, and
+*also* whether it's being dragged. If you use both `collectIsPressedAsState`
+and `collectIsDraggedAsState`, Compose does a lot of duplicate work, and
 there's no guarantee you'll get all the interactions in the right order. For
 situations like this, you might want to work directly with the
 `InteractionSource`. For more information about tracking the interactions
@@ -216,8 +217,8 @@ This allows [hoisting](https://developer.android.com/develop/ui/compose/state.md
 `Interaction`s produced by the component. You can use this to control the
 appearance of that component, or any other component in your UI.
 
-**If you are building your own interactive high level components, we recommend
-that you expose `MutableInteractionSource` as a parameter in this way**. Besides
+**When building custom interactive high-level components, expose
+`MutableInteractionSource` as a parameter in this way**. Besides
 following state hoisting best practices, this also makes it easy to read and
 control the visual state of a component in the same way that any other sort of
 state (such as enabled state) can be read and controlled.
@@ -275,7 +276,7 @@ Box(
 
 <br />
 
-[`Modifier.clickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/package-summary.md.txt#(androidx.compose.ui.Modifier).clickable(kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,kotlin.Function0)) is an even higher
+[`Modifier.clickable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/clickable.modifier.md.txt#(androidx.compose.ui.Modifier).clickable(kotlin.Boolean,kotlin.String,androidx.compose.ui.semantics.Role,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function0)) is an even higher
 level abstraction than `hoverable` and `focusable` --- for a component to be
 clickable, it is implicitly hoverable, and components that can be clicked should
 also be focusable. You can use `Modifier.clickable` to create a component that
@@ -406,7 +407,7 @@ Note that the previous examples in this section represent the `Flow` of
 interactions using [`State`](https://developer.android.com/reference/kotlin/androidx/compose/runtime/State.md.txt)
 --- this makes it easy to observe updated values,
 as reading the state value will automatically cause recompositions. However,
-composition is *batched* pre-frame. This means that if the state changes, and
+composition is *batched* per frame. This means that if the state changes, and
 then changes back within the same frame, components observing the state won't
 see the change.
 
@@ -444,7 +445,7 @@ responds to presses by changing its appearance:
 
 To do this, build a custom composable based on `Button`, and have it take an
 additional `icon` parameter to draw the icon (in this case, a shopping cart). You
-call `collectIsPressedAsState()` to track whether the user is hovering over the
+call `collectIsPressedAsState` to track whether the user is pressing the
 button; when they are, you add the icon. Here's what the code looks like:
 
 
@@ -566,23 +567,24 @@ Button(
 To convert the scale effect in the snippet above to an `Indication`, follow
 these steps:
 
-1. **Create the [`Modifier.Node`](https://developer.android.com/develop/ui/compose/custom-modifiers.md.txt#modifiernode) responsible for applying the scale effect**.
+1. **Create the [`Modifier.Node`](https://developer.android.com/develop/ui/compose/custom-modifiers.md.txt#implement-modifier-node) responsible for applying the
+   scale effect**.
    When attached, the node observes the interaction source, similar to previous
    examples. The only difference here is that it directly launches animations
    instead of converting the incoming Interactions to state.
 
    The node needs to implement [`DrawModifierNode`](https://developer.android.com/reference/kotlin/androidx/compose/ui/node/DrawModifierNode.md.txt) so it can override
-   `ContentDrawScope#draw()`, and render a scale effect using the same drawing
+   `ContentDrawScope#draw`, and render a scale effect using the same drawing
    commands as with any other graphics API in Compose.
 
-   Calling `drawContent()` available from the `ContentDrawScope` receiver will draw
+   Calling `drawContent` available from the `ContentDrawScope` receiver draws
    the actual component that the `Indication` should be applied to, so you just
    need to call this function within a scale transformation. Make sure your
-   `Indication` implementations always call `drawContent()` at some point;
+   `Indication` implementations always call `drawContent` at some point;
    otherwise, the component you are applying the `Indication` to will not be drawn.
 
    > [!NOTE]
-   > **Note:** The `IndicationInstance` may be lazily created in cases when there is an incoming interaction.
+   > **Note:** The `Modifier.Node` created by `IndicationNodeFactory` can be lazily created when there is an incoming interaction.
 
 
    ```kotlin
@@ -954,7 +956,7 @@ private class NeonNode(
 <br />
 
 The main difference here is that there is now a minimum duration for the
-animation with the `animateToResting()` function, so even if the press is
+animation with the `animateToResting` function, so even if the press is
 immediately released, the press animation will continue. There is also handling
 for multiple quick presses at the start of `animateToPressed` --- if a press
 happens during an existing press or resting animation, the previous animation is

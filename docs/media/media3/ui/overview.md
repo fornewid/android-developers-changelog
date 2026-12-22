@@ -15,13 +15,13 @@ To use the [Views-based UI module](https://developer.android.com/media/media3/ui
 ### Kotlin
 
 ```kotlin
-implementation("androidx.media3:media3-ui:1.11.1")
+implementation("androidx.media3:media3-ui:1.11.2")
 ```
 
 ### Groovy
 
 ```groovy
-implementation "androidx.media3:media3-ui:1.11.1"
+implementation "androidx.media3:media3-ui:1.11.2"
 ```
 
 For Jetpack Compose, choose between the two Compose UI modules (you don't need
@@ -35,13 +35,13 @@ dependency:
 ### Kotlin
 
 ```kotlin
-implementation("androidx.media3:media3-ui-compose:1.11.1")
+implementation("androidx.media3:media3-ui-compose:1.11.2")
 ```
 
 ### Groovy
 
 ```groovy
-implementation "androidx.media3:media3-ui-compose:1.11.1"
+implementation "androidx.media3:media3-ui-compose:1.11.2"
 ```
 
 To depend on the [Jetpack Compose UI module with Material3](https://developer.android.com/media/media3/ui/compose-material3.md.txt), add the
@@ -50,13 +50,13 @@ following dependency:
 ### Kotlin
 
 ```kotlin
-implementation("androidx.media3:media3-ui-compose-material3:1.11.1")
+implementation("androidx.media3:media3-ui-compose-material3:1.11.2")
 ```
 
 ### Groovy
 
 ```groovy
-implementation "androidx.media3:media3-ui-compose-material3:1.11.1"
+implementation "androidx.media3:media3-ui-compose-material3:1.11.2"
 ```
 
 We highly encourage you to develop your app in a Compose-first fashion or

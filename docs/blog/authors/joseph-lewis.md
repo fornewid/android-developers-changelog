@@ -11,12 +11,13 @@ source: md.txt
 # Joseph Lewis
 
 Staff Technical Writing Manager
-- 07 May 2025 07 May 2025 ![](https://developer.android.com/static/blog/assets/ANDDM_Zoho_Header_6260da2eab_1A8Wxb.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
+- ![](https://developer.android.com/static/blog/assets/ANDDM_Zoho_Header_6260da2eab_1A8Wxb.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
 
   ## [Zoho Achieves 6x Faster Logins with Passkey and Credential Manager Integration](https://developer.android.com/blog/posts/zoho-achieves-6x-faster-logins-with-passkey-and-credential-manager-integration.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/zoho-achieves-6x-faster-logins-with-passkey-and-credential-manager-integration.md.txt) Zoho, a comprehensive cloud-based software suite focused on security and seamless experiences, achieved significant improvements by adopting passkeys in their OneAuth Android app.
-  10 min read
+
+  Zoho, a comprehensive cloud-based software suite focused on security and seamless experiences, achieved significant improvements by adopting passkeys in their OneAuth Android app.
+  May 7, 2025 10 min read
 Stay in the loop
 
 

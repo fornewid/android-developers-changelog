@@ -30,7 +30,7 @@ To complete this step, you **MUST** ensure the following:
   1.9.0 or higher.
 
   ```kotlin
-  implementation("androidx.media3:media3-cast:1.11.1")
+  implementation("androidx.media3:media3-cast:1.11.2")
   ```
 - Ensure required Media3 dependencies are present:
 

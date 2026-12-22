@@ -40,14 +40,19 @@ local process or a remote process:
 ## Defining an AIDL interface
 
 Define your AIDL interface in an `.aidl` file using the Java
-programming language syntax, then save it in the source code, in the `src/` directory, of both
-the application hosting the service and any other application that binds to the service.
+programming language syntax, and then save it under the module's
+`src/main/aidl/` directory in both the application hosting the
+service and any other application that binds to the service.
 
-When you build each application that contains the `.aidl` file, the Android SDK tools
-generate an `IBinder` interface based on the `.aidl` file and save it in
-the project's `gen/` directory. The service must implement the `IBinder`
-interface as appropriate. The client applications can then bind to the service and call methods from
-the `IBinder` to perform IPC.
+When you build each application that contains the `.aidl` file
+and has AIDL compilation enabled, the Android SDK tools generate a Java
+interface under the module's `build/generated/` directory. The
+service implements the generated `Stub` class, which is a
+`Binder`, and
+returns an instance of that implementation from
+`onBind()`.
+Client applications can then bind to the service and call methods on the
+interface to perform IPC.
 
 To create a bounded service using AIDL, follow these steps, which are described
 in the sections that follow:
@@ -119,7 +124,7 @@ When defining your service interface, be aware that:
 
   **Caution:** Limit the direction to what is truly
   needed, because marshalling parameters is expensive.
-- All code comments included in the `.aidl` file are included in the generated `IBinder` interface except comments before the import and package statements.
+- All code comments included in the `.aidl` file are included in the generated Java interface except comments before the import and package statements.
 - String and int constants can be defined in the AIDL interface, such as `const int VERSION = 1;`.
 - Method calls are dispatched by a [`transact()`
   code](https://developer.android.com/reference/android/os/IBinder#transact(int,%20android.os.Parcel,%20android.os.Parcel,%20int)), which normally is based on a method index in the interface. Because this makes versioning difficult, you can manually assign the transaction code to a method: `void method() = 10;`.
@@ -146,31 +151,38 @@ interface IRemoteService {
 }
 ```
 
-Save your `.aidl` file in your project's `src/` directory. When you
-build your application, the SDK tools generate the `IBinder` interface file in your
-project's `gen/` directory. The generated file's name matches the `.aidl` file's name, but
-with a `.java` extension. For example, `IRemoteService.aidl` results in `IRemoteService.java`.
+Save your `.aidl` file under your module's
+`src/main/aidl/` directory in a subdirectory matching its package name,
+such as `src/main/aidl/com/example/android/`. In Android Gradle
+plugin 8.0 and higher, set `aidl = true` in the module's
+`buildFeatures`
+block to enable AIDL compilation. When you build your application, the SDK tools
+generate the interface file under your module's `build/generated/`
+directory. The generated file's name matches the `.aidl` file's name,
+but with a `.java` extension. For example,
+`IRemoteService.aidl` results in `IRemoteService.java`.
 
 If you use Android Studio, the incremental build generates the binder class almost immediately.
 If you do not use Android Studio, the Gradle tool generates the binder class next time you
-build your application. Build your project with `gradle assembleDebug`
-or `gradle assembleRelease` as soon as you finish writing the `.aidl` file,
+build your application. Build your project with `./gradlew assembleDebug`
+or `./gradlew assembleRelease` as soon as you finish writing the `.aidl` file,
 so that your code can link against the generated class.
 
 ### Implement the interface
 
 When you build your application, the Android SDK tools generate a `.java` interface file
 named after your `.aidl` file. The generated interface includes a subclass named `Stub`
-that is an abstract implementation of its parent interface, such as `YourInterface.Stub`, and declares all the methods from the `.aidl` file.
+that is an abstract implementation of its parent interface, such as `YourInterfaceName.Stub`, and declares all the methods from the `.aidl` file.
 
 **Note:** `Stub` also
 defines a few helper methods, most notably `asInterface()`, which takes an `IBinder`, usually the one passed to a client's `onServiceConnected()` callback method, and
-returns an instance of the stub interface. For more details about how to make this cast, see the section [Calling an IPC
+returns an instance of the generated interface. For more details about how to make this cast, see the section [Calling an IPC
 method](https://developer.android.com/develop/background-work/services/aidl#Calling).
 
-To implement the interface generated from the `.aidl`, extend the generated `Binder`
-interface, such as `YourInterface.Stub`, and implement the methods
-inherited from the `.aidl` file.
+To implement the interface generated from the `.aidl` file, extend
+the generated `YourInterfaceName.Stub` class and implement the
+methods inherited from the `.aidl` file. The `Stub` class
+extends `Binder`.
 
 Here is an example implementation of an interface called `IRemoteService`, defined by the preceding
 `IRemoteService.aidl` example, using an anonymous instance:
@@ -249,13 +261,13 @@ method.
 
 The client must also have access to the interface class. So if the client and service are in
 separate applications, then the client's application must have a copy of the `.aidl` file
-in its `src/` directory, which generates the `android.os.Binder`
-interface, providing the client access to the AIDL methods.
+under its `src/main/aidl/` directory. Building the client generates the
+corresponding interface class, providing the client access to the AIDL methods.
 
 When the client receives the `IBinder`
 in the `onServiceConnected()` callback, it must call
-`YourServiceInterface.Stub.asInterface(service)` to cast the returned
-parameter to `YourServiceInterface` type:
+`YourInterfaceName.Stub.asInterface(service)` to cast the returned
+parameter to `YourInterfaceName` type:
 
 ```kotlin
 var iRemoteService: IRemoteService? = null
@@ -279,7 +291,8 @@ val mConnection = object : ServiceConnection {
 
 For more sample code, see the
 [`RemoteService.java`](https://android.googlesource.com/platform/development/+/master/samples/ApiDemos/src/com/example/android/apis/app/RemoteService.java) class in
-[ApiDemos](https://android.googlesource.com/platform/development/+/master/samples/ApiDemos).
+[ApiDemos](https://android.googlesource.com/platform/development/+/master/samples/ApiDemos), which defines different AIDL interfaces from the
+`IRemoteService.aidl` example on this page.
 
 ## Passing objects over IPC
 
@@ -428,13 +441,13 @@ private val binder = object : IRectInsideBundle.Stub() {
 To call a remote interface defined with AIDL, take the following steps in
 your calling class:
 
-1. Include the `.aidl` file in the project `src/` directory.
-2. Declare an instance of the `IBinder` interface, which is generated based on the AIDL.
+1. Include the `.aidl` file under the module's `src/main/aidl/` directory.
+2. Declare an instance of your generated AIDL interface, such as `IRemoteService`.
 3. Implement `ServiceConnection`.
 4. Call `Context.bindService()`, passing in your `ServiceConnection` implementation.
-5. In your implementation of `onServiceConnected()`, you receive an `IBinder` instance, called `service`. Call `YourInterfaceName.Stub.asInterface((IBinder)service)` to cast the returned parameter to the `YourInterface` type.
+5. In your implementation of `onServiceConnected()`, you receive an `IBinder` instance, called `service`. Call `YourInterfaceName.Stub.asInterface(service)` to cast the returned parameter to the `YourInterfaceName` type.
 6. Call the methods that you defined on your interface. Always trap `DeadObjectException` exceptions, which are thrown when the connection breaks. Also, trap `SecurityException` exceptions, which are thrown when the two processes involved in the IPC method call have conflicting AIDL definitions.
-7. To disconnect, call `Context.unbindService()` with the instance of your interface.
+7. To disconnect, call `Context.unbindService()` with your `ServiceConnection` implementation.
 
 Bear these points in mind when calling an IPC service:
 
@@ -443,8 +456,13 @@ Bear these points in mind when calling an IPC service:
 
 For more information about binding to a service, read the [Bound services overview](https://developer.android.com/guide/components/bound-services#Binding).
 
-Here is some sample code that demonstrates calling an AIDL-created service, taken
-from the Remote Service sample in the ApiDemos project.
+The ApiDemos Remote Service sample uses its own `IRemoteService`
+interface with `registerCallback()` and
+`unregisterCallback()`, along with `ISecondary` and
+`IRemoteServiceCallback`. These interfaces differ from the
+`IRemoteService.aidl` interface defined earlier on this page. Here is
+a Kotlin version of the client activity from that sample demonstrating how to
+call an AIDL-created service:
 
 ```kotlin
 private const val BUMP_MSG = 1

@@ -13,12 +13,13 @@ source: md.txt
 Developer Relations Engineer
 
 Android Adaptive Apps
-- 26 Jan 2026 26 Jan 2026 ![](https://developer.android.com/static/blog/assets/beyond_Smartphone_e17b5979d9_TVvtm.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
+- ![](https://developer.android.com/static/blog/assets/beyond_Smartphone_e17b5979d9_TVvtm.webp) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
 
   ## [Beyond the smartphone: How JioHotstar optimized its UX for foldables and tablets](https://developer.android.com/blog/posts/beyond-the-smartphone-how-jio-hotstar-optimized-its-ux-for-foldables-and-tablets.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/beyond-the-smartphone-how-jio-hotstar-optimized-its-ux-for-foldables-and-tablets.md.txt) JioHotstar is a leading streaming platform in India, serving a user base exceeding 400 million.
-  3 min read
+
+  JioHotstar is a leading streaming platform in India, serving a user base exceeding 400 million.
+  January 26, 2026 3 min read
 Stay in the loop
 
 

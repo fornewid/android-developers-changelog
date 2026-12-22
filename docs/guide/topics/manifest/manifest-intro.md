@@ -15,7 +15,7 @@ Among many other things, the manifest file is required to declare the following:
 - The permissions that the app needs in order to access protected parts of the system or other apps. It also declares any permissions that other apps must have if they want to access content from this app. [Read more about permissions](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt#perms) in a following section.
 - The hardware and software features the app requires, which affects which devices can install the app from Google Play. [Read more about device compatibility](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt#compatibility) in a following section.
 
-If you're using [Android Studio](https://developer.android.com/studio.md.txt) to build your app, the manifest file
+If you're using [Android Studio](https://developer.android.com/studio) to build your app, the manifest file
 is created for you and most of the essential manifest elements are added as
 you build your app, especially when using [code templates](https://developer.android.com/studio/projects/templates.md.txt).
 

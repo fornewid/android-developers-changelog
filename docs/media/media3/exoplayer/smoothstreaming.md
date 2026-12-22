@@ -32,13 +32,13 @@ module.
 ### Kotlin
 
 ```kotlin
-implementation("androidx.media3:media3-exoplayer-smoothstreaming:1.11.1")
+implementation("androidx.media3:media3-exoplayer-smoothstreaming:1.11.2")
 ```
 
 ### Groovy
 
 ```groovy
-implementation "androidx.media3:media3-exoplayer-smoothstreaming:1.11.1"
+implementation "androidx.media3:media3-exoplayer-smoothstreaming:1.11.2"
 ```
 
 You can then create a `MediaItem` for a SmoothStreaming manifest URI and pass it

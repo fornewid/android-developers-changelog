@@ -47,13 +47,13 @@ To play a DASH stream, you need to depend on the DASH module.
 ### Kotlin
 
 ```kotlin
-implementation("androidx.media3:media3-exoplayer-dash:1.11.1")
+implementation("androidx.media3:media3-exoplayer-dash:1.11.2")
 ```
 
 ### Groovy
 
 ```groovy
-implementation "androidx.media3:media3-exoplayer-dash:1.11.1"
+implementation "androidx.media3:media3-exoplayer-dash:1.11.2"
 ```
 
 You can then create a `MediaItem` for a DASH MPD URI and pass it to the player.

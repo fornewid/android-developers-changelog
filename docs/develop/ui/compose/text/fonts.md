@@ -261,8 +261,8 @@ and then the font located in your local `R.font` resource folder.
 ### Debug your implementation
 
 To help you verify if the font is being downloaded correctly, you can define a
-debug coroutine handler. Your handle provides the behavior of what to do in case
-the font fails to load asynchronously.
+debug coroutine handler. Your handler provides the behavior of what to do in
+case the font fails to load asynchronously.
 
 Start by creating a
 [`CoroutineExceptionHandler`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-exception-handler/index.html):

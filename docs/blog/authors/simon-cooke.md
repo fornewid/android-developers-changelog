@@ -11,13 +11,15 @@ source: md.txt
 # Simon Cooke
 
 Developer Relations Engineer
-- 19 May 2026 19 May 2026 ![](https://developer.android.com/static/blog/assets/Google_For_Developers_Android_Combo_Strapi_2000x1000_5793c01e36_2bzRoq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/Google_For_Developers_Android_Combo_Strapi_2000x1000_5793c01e36_2bzRoq.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Introducing Android Performance Analyzer - The Next Evolution in Profiling for Android](https://developer.android.com/blog/posts/introducing-android-performance-analyzer-the-next-evolution-in-profiling-for-android.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/introducing-android-performance-analyzer-the-next-evolution-in-profiling-for-android.md.txt) Android Performance Analyzer (APA) is Android's new profiler and performance analysis tool for the Android mobile ecosystem.
+
+  Android Performance Analyzer (APA) is Android's new profiler and performance analysis tool for the Android mobile ecosystem.
   APA is intended as a profiling tool for any developer building for Android who needs to make their app or game run better and faster.
-  5 min read
+
+  May 19, 2026 5 min read
 Stay in the loop
 
 

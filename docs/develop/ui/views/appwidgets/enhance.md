@@ -134,6 +134,9 @@ Here is an example using the Material 3 theme:
 
 ## Enable voice support
 
+> [!WARNING]
+> **App Actions are deprecated.** No new integrations are accepted. To connect your app with AI agents and assistants, build cross-platform cloud integrations using the [Connected Apps Platform](https://developers.google.com/connected-apps), or build on-device Android integrations using [Jetpack AppFunctions](https://developer.android.com/ai/appfunctions.md.txt) (Android MCP).
+
 [App Actions](https://developers.google.com/assistant/app) let Google Assistant
 display widgets in response to relevant user voice commands. By configuring your
 widget to respond to [built-in intents (BIIs)](https://developer.android.com/guide/app-actions/intents), your

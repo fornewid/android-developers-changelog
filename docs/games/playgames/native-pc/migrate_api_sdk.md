@@ -30,6 +30,23 @@ multiple processes, you have to verify that all the arguments are passed to the
 process that ultimately uses the SDK. Checkout the [Supporting multi
 game-processes](https://developer.android.com/games/playgames/native-pc/setup#step-5) step of the setup.
 
+### Authenticode signing and certificate registration
+
+If your game uses [Installer Publishing](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt), you must
+digitally sign the executable and register its signing certificate with Google
+Play. Even if you previously published a PC game or successfully uploaded a
+Windows App Bundle (WAB), it doesn't confirm that runtime certificate
+verification is configured.
+
+Before you release your SDK-enabled build, complete these checks:
+
+- Sign the executable that initializes the SDK with your production Authenticode certificate.
+- Register the full public X.509 certificate (not a bare public key) for the Play application that matches the `<PackageName>` in your `manifest.xml` file.
+- Verify that the registered certificate matches the certificate used to sign the executable that calls `GooglePlayInitialize` (C++) or `GooglePlayInitialization.InitializeAsync` (C#).
+
+For signing and certificate configuration details, see
+[Digitally sign your game](https://developer.android.com/games/playgames/native-pc/setup.md.txt#step-3).
+
 ## API mapping
 
 To complete the migration, you will need to remove all the direct API calls to
@@ -114,3 +131,14 @@ Windows App Bundle for:
 
 - Self managed publishing: [Installer publishing](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt#convert-wab)
 - Play managed publishing: [Play managed publishing](https://developer.android.com/games/playgames/native-pc/publish/play-managed-installation.md.txt#package-wab)
+
+### Verify your release candidate
+
+Before you roll out your migrated build to production, remove the
+`<IsDeveloperMode>` tag from your `manifest.xml` file and verify your
+production-signed build on a PC without early-access partner (EAP)
+configuration. Follow
+[Verify a release build without early-access partner
+configuration](https://developer.android.com/games/playgames/native-pc/checklist#verify-non-eap-release) in the launch checklist to
+install the build from the Windows **Internal testing** track and confirm SDK
+initialization and player sign-in.

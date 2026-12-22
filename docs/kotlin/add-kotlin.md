@@ -68,7 +68,7 @@ following examples:
 ```toml
 # gradle/libs.versions.toml
 [versions]
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 
 [plugins]
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

@@ -50,13 +50,13 @@ To play an HLS stream, you need to depend on the HLS module.
 ### Kotlin
 
 ```kotlin
-implementation("androidx.media3:media3-exoplayer-hls:1.11.1")
+implementation("androidx.media3:media3-exoplayer-hls:1.11.2")
 ```
 
 ### Groovy
 
 ```groovy
-implementation "androidx.media3:media3-exoplayer-hls:1.11.1"
+implementation "androidx.media3:media3-exoplayer-hls:1.11.2"
 ```
 
 You can then create a `MediaItem` for an HLS playlist URI and pass it to the

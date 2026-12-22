@@ -31,7 +31,7 @@ most effective web application for Android and other mobile devices.
    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
    ```
 
-   For more information about how to use viewport metadata for Android-powered devices, read [Support different screens in web apps](https://developer.android.com/guide/webapps/targeting).
+   For more information about how to use viewport metadata for Android-powered devices, read [Support different screens in web apps](https://developer.android.com/develop/ui/views/layout/webapps/targeting.md.txt).
 4. **Use a vertical linear layout.** Avoid the need for the user to scroll left and right while navigating your page. Scrolling up and down is easier for the user and makes your page simpler.
 5. **Set the layout height and width to `match_parent`.** Setting your [`WebView`](https://developer.android.com/reference/android/webkit/WebView.md.txt) object's height and width to `match_parent` makes sure your app's views are sized correctly. We discourage setting the height to `wrap_content` because it results in incorrect sizing. Similarly, setting the layout width to `wrap_content` isn't supported and causes your `WebView` to use the width of its parent instead. Because of this behavior, it's also important to make sure none of your `WebView` object's parent layout objects have their height and width set to `wrap_content`.
 6. **Avoid multiple file requests.** Because mobile devices typically have a connection speed slower than desktop computers, make your page load as fast as possible. One way to speed it up is to avoid loading extra files such as stylesheets and script files in the `<head>`. Also, consider [performing mobile analysis with
@@ -55,7 +55,7 @@ most effective web application for Android and other mobile devices.
        WebSettingsCompat.setDownloadFaviconsEnabled(myWebView.getSettings(), false);
    }
    ```
-8. **Manage saved state and avoid transaction limits.** If you save your `WebView` state during lifecycle events using `saveState(Bundle)`, enforce payload size limits using [`WebViewCompat.saveState()`](https://developer.android.com/reference/androidx/webkit/WebViewCompat.md.txt#saveState(android.webkit.WebView,android.os.Bundle,int)) to avoid exceeding Android's 1MB `savedInstanceState` limit. For more information, see [Manage
+8. **Manage saved state and avoid transaction limits.** If you save your `WebView` state during lifecycle events using `saveState(Bundle)`, enforce payload size limits using [`WebViewCompat.saveState()`](https://developer.android.com/reference/androidx/webkit/WebViewCompat.md.txt#saveState(android.webkit.WebView,android.os.Bundle,int,boolean)) to avoid exceeding Android's 1MB `savedInstanceState` limit. For more information, see [Manage
    WebView state efficiently](https://developer.android.com/develop/ui/views/layout/webapps/manage-state).
 9. **Optimize network connections and page loading with speculative loading APIs.** To reduce navigation latency, use Jetpack Webkit APIs to prepare network connections and content in advance. Call [`Profile.preferQuicFor`](https://developer.android.com/develop/ui/views/layout/webapps/speculative-loading.md.txt#quic-hints) to pre-populate HTTP/3 over QUIC support so WebView can use QUIC immediately on the first connection, and use [`Profile.preconnect`](https://developer.android.com/develop/ui/views/layout/webapps/speculative-loading.md.txt#preconnect-origins) to pre-warm network sockets. When destination URLs are known or likely, use [`Profile.prefetchUrlAsync`](https://developer.android.com/develop/ui/views/layout/webapps/speculative-loading.md.txt#prefetching-content) or [`WebViewCompat.prerenderUrlAsync`](https://developer.android.com/develop/ui/views/layout/webapps/speculative-loading.md.txt#prerendering-pages) to fetch or render pages in the background. For more information, read [Speculative loading in WebView](https://developer.android.com/develop/ui/views/layout/webapps/speculative-loading.md.txt).
 10. **Restrict your JavaScript bridge to trusted origins.** If your web content needs to call your app's code, [`WebViewCompat.addWebMessageListener`](https://developer.android.com/reference/androidx/webkit/WebViewCompat.md.txt#addWebMessageListener(android.webkit.WebView,java.lang.String,java.util.Set%3Cjava.lang.String%3E,androidx.webkit.WebViewCompat.WebMessageListener)) is the recommended approach, because it requires you to explicitly register a set of allowed origins, unlike `addJavascriptInterface`. For more information, see [Access native APIs with
@@ -65,8 +65,8 @@ most effective web application for Android and other mobile devices.
 
 - [Speculative loading in WebView](https://developer.android.com/develop/ui/views/layout/webapps/speculative-loading.md.txt)
 - [Manage WebView state efficiently](https://developer.android.com/develop/ui/views/layout/webapps/manage-state.md.txt)
-- [Pixel-Perfect UI in the WebView](https://developers.google.com/chrome/mobile/docs/webview/pixelperfect)
-- [Learn Responsive Design](http://www.html5rocks.com/en/mobile/responsivedesign/)
-- [High DPI images for variable pixel densities](http://www.html5rocks.com/en/mobile/high-dpi/)
+- [Pixel-Perfect UI in the WebView](https://developer.chrome.com/docs/webview/pixel-perfect)
+- [Learn Responsive Design](https://web.dev/learn/design)
+- [High DPI images for variable pixel densities](https://web.dev/articles/high-dpi)
 - [Mobile Web Best Practices](http://www.w3.org/TR/mobile-bp/)
 - [Make the Web Faster](https://developers.google.com/speed/overview)

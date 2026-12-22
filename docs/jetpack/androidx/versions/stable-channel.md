@@ -21,6 +21,12 @@ see the [versions page](https://developer.android.com/jetpack/androidx/versions.
 The first stable release of AndroidX 1.0.0 suitable for use in
 production was released on September 21, 2018.
 
+## December 21, 2026
+
+- [Media3 Version 1.9.5](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.9.5)
+- [Media3 Version 1.10.2](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.10.2)
+- [Media3 Version 1.11.2](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.11.2)
+
 ## December 18, 2026
 
 - [Activity Version 1.13.1](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.13.1)

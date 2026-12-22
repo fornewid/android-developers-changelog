@@ -374,6 +374,23 @@ This document answers common questions about SDKs and publishing for Google Play
      GUID** : If initialization fails with `InitializationError::kError` (C++) or `InitializationError.Error` (C#) and the message `Internal error`, restart the **Google Play Games Services (VERSION)** service in Windows **Services** , or restart Windows. Restarting only the Google Play Games app window doesn't restart the service. For the internal service name and earlier installations, see [Enable early access](https://developer.android.com/games/playgames/native-pc/setup/developer_mode.md.txt#step-2). Also confirm that `EarlyAccessPartnerGuid` matches the GUID provided for your team.
    - **Verify the `manifest.xml` file location and contents** : Confirm that the `manifest.xml` file is in the same directory as the executable initializing the SDK. In Play mode inside the Unity Editor, that directory is the [Unity Editor folder](https://developer.android.com/games/playgames/native-pc/unity/developer_mode.md.txt#step-1). Also confirm that the file contains `<IsDeveloperMode>true</IsDeveloperMode>` directly under `<Application>` using lowercase `true`. A missing or invalid `manifest.xml` fails with `InitializationError::kError` (C++) or `InitializationError.Error` (C#) and an invalid or missing package name message. A missing or non-lowercase `<IsDeveloperMode>true</IsDeveloperMode>` tag fails with `InitializationError::kActionRequiredShutdownClientProcess` (C++) or `InitializationError.ActionRequiredShutdownClientProcess` (C#) once `EarlyAccessPartnerGuid` is synced.
    - **Verify your signed-in account** : Confirm that you're signed in to Google Play Games on PC. If no account is signed in, initialization fails with `InitializationError::kError` (C++) or `InitializationError.Error` (C#) and the message `No account available`. For full setup instructions, see the developer mode guide for [C++](https://developer.android.com/games/playgames/native-pc/setup/developer_mode.md.txt) or [Unity](https://developer.android.com/games/playgames/native-pc/unity/developer_mode.md.txt).
+6. Why does SDK initialization succeed in developer mode but fail for players
+   or on a non-EAP PC?
+
+   Developer mode bypasses production signing and launch checks for local
+   testing. A build that initializes in developer mode can still fail with
+   `InitializationError::kError` (C++) or `InitializationError.Error` (C#) on a
+   player's PC or on a test PC without early-access partner (EAP) configuration
+   if the release build isn't set up for production verification.
+
+   Check the following areas when troubleshooting a release build failure:
+   - **Verify the release manifest and launch flow:** Confirm that the packaged `manifest.xml` file omits `<IsDeveloperMode>` and specifies the exact Play package name for your app. Launch the game through Google Play Games on PC. If you use a launcher or bootstrapper, verify that it forwards all command-line arguments to the executable that initializes the SDK.
+   - **Check Authenticode signing and certificate registration (Installer
+     Publishing):** Signing the executable and registering its certificate for your Play application are separate steps, and prior publication or a WAB upload alone doesn't prove runtime verification. Confirm that the executable initializing the SDK is signed with your production Authenticode certificate and that the full public X.509 certificate (not a bare public key) is registered for the matching Play application. For configuration details, see [Digitally sign your game](https://developer.android.com/games/playgames/native-pc/setup.md.txt#step-3).
+   - **Inspect diagnostics before assuming a signing mismatch:** If diagnostic logs explicitly indicate a missing or mismatched signature, compare the Authenticode certificate on the executable initializing the SDK with the certificate registered for your Play application. Don't attribute every `PERMISSION_DENIED` failure to signing---permission errors can also come from other caller, package, or account checks, so review the specific diagnostic details before changing certificates.
+   - **Reproduce and verify on a clean non-EAP PC:** Before releasing a build or fix to production, follow [Verify a release build without early-access partner
+     configuration](https://developer.android.com/games/playgames/native-pc/checklist#verify-non-eap-release) in the launch checklist to test the signed release candidate through the Windows **Internal
+     testing** track on a PC without EAP configuration.
 
 ## Testing
 

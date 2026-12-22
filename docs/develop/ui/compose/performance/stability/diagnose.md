@@ -32,8 +32,8 @@ recomposed or skipped a component.
 
 The Compose compiler can output the results of its stability inference for
 inspection. Using this output, you can determine which of your composables are
-skippable, and which are not. The follow subsections summarize how to use these
-reports, but for more detailed information see the [technical
+skippable, and which are not. The following subsections summarize how to use
+these reports, but for more detailed information see the [technical
 documentation](https://github.com/JetBrains/kotlin/blob/master/plugins/compose/design/compiler-metrics.md).
 
 > [!WARNING]
@@ -67,7 +67,7 @@ from [JetSnack](https://github.com/android/compose-samples/tree/master/Jetsnack)
 
 - **`<modulename>-classes.txt`:** A report on the stability of classes in this module. [Sample](https://gist.github.com/bentrengrove/9b823045a160d8a5d986bb4b31106245).
 - **`<modulename>-composables.txt`:** A report on how restartable and skippable the composables are in the module. [Sample](https://gist.github.com/bentrengrove/a8ee3716a7df136144041134575f5fcb).
-- **`<modulename>-composables.csv`:** A `CSV` version of the composables report that you can import into a spreadsheet or processing using a script. [Sample](https://gist.github.com/bentrengrove/2beb1b2993f68f61a7ba3ed91a1c75c9)
+- **`<modulename>-composables.csv`:** A `CSV` version of the composables report that you can import into a spreadsheet or process using a script. [Sample](https://gist.github.com/bentrengrove/2beb1b2993f68f61a7ba3ed91a1c75c9)
 
 > [!NOTE]
 > **Note:** The `metricsDestination` configuration produces overall statistics on the number of composables in your project and other similar info.
@@ -78,7 +78,7 @@ from [JetSnack](https://github.com/android/compose-samples/tree/master/Jetsnack)
 
 #### Composables report
 
-The `composables.txt` file details each composable functions for the given
+The `composables.txt` file details each composable function for the given
 module, including the stability of their parameters, and whether they are
 restartable or skippable. The following is a hypothetical example from
 [JetSnack](https://github.com/android/compose-samples/tree/master/Jetsnack):
@@ -98,7 +98,7 @@ Compose compares each parameter using structural equality (`Object.equals()`).
 While `stable` parameters are ideal for primitive values and small, flat data
 classes with cheap `.equals()` checks, forcing collection-holding models (such
 as a `SnackCollection` that wraps a `List<Snack>`) to be `stable` causes Compose
-to call `.equals()`on each item on every recomposition. With [Strong skipping
+to call `.equals()` on each item on every recomposition. With [Strong skipping
 mode](https://developer.android.com/develop/ui/compose/performance/stability/strongskipping) enabled, keeping models that hold collections `unstable` is preferable
 so Compose compares them using instance equality (`===`) instead.
 

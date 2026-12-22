@@ -153,7 +153,7 @@ audio playback on the device, tap and set the following options:
   - **LDAC:** Provides high-quality music listening over wireless connections.
 - **Enable Optional Codecs** and **Disable Optional Codecs**: If you have additional codec implementations installed, use these options to enable and disable them.
 - **Bluetooth Audio Sample Range:** Adjusts the number of audio samples per second by selecting an audio codec sample rate. Higher sample rates use more resources.
-- **Bluetooth Audio Bits Per sample:** Sets the number of bits of information in each audio sample. With a higher the bit rate, the sound is better but the sample file is larger.
+- **Bluetooth Audio Bits Per sample:** Sets the number of bits of information in each audio sample. With a higher bit rate, the sound is better but the sample file is larger.
 - **Bluetooth Audio Channel Mode:** Selects mono or stereo.
 - **Bluetooth Audio LDAC Codec:** Optimizes the sound to increase audio quality, balance audio and connection quality, increase connection quality, or use an adaptive bit rate to balance audio and connection quality.
 

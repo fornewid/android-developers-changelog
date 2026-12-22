@@ -60,7 +60,7 @@ fun AdaptiveCardContent(
 
 ## 2. Unmasked full-bleed background images
 
-1. Decode the drawable in `provideWidgetData` and downscale large bitmaps first (for example, with `BitmapFactory.Options.inSampleSize` or `Bitmap.createScaledBitmap`). Glance warns over 300 KB and throws `WearWidgetContentTooLargeException` over 400 KB.
+1. Decode the drawable in `provideWidgetData` and downscale large bitmaps first while preserving the aspect ratio (for example, with `BitmapFactory.Options.inSampleSize` or proportional `Bitmap.createScaledBitmap` using `maxOf(width, height)` rather than forcing equal width and height). Glance warns over 300 KB and throws `WearWidgetContentTooLargeException` over 400 KB.
 2. Pass the background to `WearWidgetDocument`'s `background` slot instead of inside the padded `content` lambda. Convert the bitmap with `RemoteImageBitmap` (`bitmap.asImageBitmap`) and draw it with `RemoteImage`, `RemoteModifier.fillMaxSize`, and `contentScale = RemoteContentScale.Crop`.
 3. Leave background artwork unclipped. Do not add `CircleShape`, `RoundedCornerShape`, or manual corner radii; `WearWidgetDocument` clips the edges to match the watch shape.
 

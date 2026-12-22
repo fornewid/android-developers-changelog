@@ -24,15 +24,15 @@ Add the dependencies for the required modules:
 ### Kotlin
 
 ```kotlin
-implementation("androidx.media3:media3-inspector:1.11.1")
-implementation("androidx.media3:media3-inspector-frame:1.11.1")
+implementation("androidx.media3:media3-inspector:1.11.2")
+implementation("androidx.media3:media3-inspector-frame:1.11.2")
 ```
 
 ### Groovy
 
 ```groovy
-implementation "androidx.media3:media3-inspector:1.11.1"
-implementation "androidx.media3:media3-inspector-frame:1.11.1"
+implementation "androidx.media3:media3-inspector:1.11.2"
+implementation "androidx.media3:media3-inspector-frame:1.11.2"
 ```
 
 If you are migrating your app from platform APIs, these features provide

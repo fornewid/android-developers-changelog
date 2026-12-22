@@ -33,6 +33,13 @@ To get the latest product updates delivered to you in an RSS feed, add the URL o
 
 These Jetpack libraries have been recently updated.
 
+## December 21, 2026
+
+- [Media3 Version 1.12.0-rc02](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.12.0-rc02)
+- [Media3 Version 1.9.5](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.9.5)
+- [Media3 Version 1.10.2](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.10.2)
+- [Media3 Version 1.11.2](https://developer.android.com/jetpack/androidx/releases/media3.md.txt#1.11.2)
+
 ## December 18, 2026
 
 - [Activity Version 1.13.1](https://developer.android.com/jetpack/androidx/releases/activity.md.txt#1.13.1)

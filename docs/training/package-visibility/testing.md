@@ -19,7 +19,7 @@ level how your app might be affected.
 To test whether this behavior change affects your app, complete the
 following steps:
 
-1. Install [Android Studio 3.6.1](https://developer.android.com/studio.md.txt) or higher.
+1. Install [Android Studio 3.6.1](https://developer.android.com/studio) or higher.
 2. Install the latest version of Gradle that Android Studio supports.
 3. Set your app's `targetSdkVersion` to `30` or higher.
 4. Don't include the `<queries>` element in your app's manifest file.

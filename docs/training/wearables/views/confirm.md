@@ -14,7 +14,7 @@ They cover the entire screen to ensure that users can see these confirmations at
 
 
 In most cases, you won't need to use a separate confirmation animation. Review
-[Design principles](https://developer.android.com/training/wearables/design/design-principles) for more information.
+[Design principles](https://developer.android.com/design/ui/wear/guides/get-started/design-for-wearables/principles.md.txt) for more information.
 
 
 The Jetpack Wearable UI Library provides

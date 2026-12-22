@@ -30,13 +30,13 @@ To play an RTSP stream, you need to depend on the RTSP module.
 ### Kotlin
 
 ```kotlin
-implementation("androidx.media3:media3-exoplayer-rtsp:1.11.1")
+implementation("androidx.media3:media3-exoplayer-rtsp:1.11.2")
 ```
 
 ### Groovy
 
 ```groovy
-implementation "androidx.media3:media3-exoplayer-rtsp:1.11.1"
+implementation "androidx.media3:media3-exoplayer-rtsp:1.11.2"
 ```
 
 You can then create a `MediaItem` for an RTSP URI and pass it to the player.

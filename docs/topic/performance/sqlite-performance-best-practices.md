@@ -322,10 +322,12 @@ mapped to `rowid`:
 | Sevier County, TN | 3 |
 
 Note that the storage cost of the `city` column is now double, because it's
-now present in both the original table and the index. Since you are using the
-index, the cost of added storage is worth the benefit of faster queries.
-However, don't maintain an index that you're not using to avoid paying the
-storage cost for no query performance gain.
+now present in both the original table and the index. Every index also slows
+down writes (`INSERT`, `DELETE`, and any `UPDATE` that modifies an indexed
+column) because SQLite must update the index table too. Since you are using the
+index, these storage and write costs are worth the benefit of faster queries.
+However, don't maintain an index that you're not using to avoid paying them for
+no query performance gain.
 
 ### Create multi-column indexes
 
@@ -434,6 +436,72 @@ Even though the loop stops after 10 rows, `SQLiteCursor` evaluates lazily and
 fills a `CursorWindow` on first movement, and in Android 17 (API level 37) and
 lower also counts all matching rows in SQLite. Add `LIMIT` in SQL so SQLite
 stops scanning after it produces those rows.
+
+### Analyze your database to inform the query planner
+
+Without index statistics, SQLite's query planner relies on generic heuristics to
+choose indexes and join orders. Gathering statistics gives the planner data
+about value distribution so it picks faster query plans when multiple indexes
+match a query.
+
+Run [`PRAGMA optimize`](https://www.sqlite.org/pragma.html#pragma_optimize) when closing a database connection, after initial
+bulk inserts or schema changes, and periodically for long-lived connections.
+`PRAGMA optimize` is a near no-op on mature databases and re-analyzes only
+unanalyzed indexes or tables whose row count changed by roughly 10x. For large
+in-place updates that change value distribution without a 10x size change, run
+`ANALYZE` directly. On Android 12 (API level 31) and higher, set
+`PRAGMA analysis_limit` before `PRAGMA optimize` or `ANALYZE` to bound work on
+SQLite 3.45 and lower, and run maintenance off latency-sensitive paths. SQLite
+3.46 and higher bounds `PRAGMA optimize` by default.
+
+For example, `LIMIT` lets SQLite stop early only when the chosen index already
+returns rows in `ORDER BY` order. With `idx_customer_time` on
+`(customer_id, created_at)` and `idx_customer_status` on
+`(customer_id, status, created_at)`, the following query matches both indexes:
+
+```sql
+SELECT id, total_cents
+FROM Orders
+WHERE customer_id = ? AND status < ?
+ORDER BY created_at DESC
+LIMIT 20;
+```
+
+Without statistics, SQLite can pick `idx_customer_status` because that index
+matches an extra filter column, sorting every matching order in a temporary
+B-tree before applying `LIMIT`:
+
+    QUERY PLAN
+    |--SEARCH Orders USING INDEX idx_customer_status (customer_id=? AND status<?)
+    `--USE TEMP B-TREE FOR ORDER BY
+
+After `PRAGMA optimize` records statistics, SQLite knows how selective each
+index prefix is, switches to `idx_customer_time`, and stops after `LIMIT` rows:
+
+    QUERY PLAN
+    `--SEARCH Orders USING INDEX idx_customer_time (customer_id=?)
+
+Check the query plan of hot queries, and assert in tests that
+`ORDER BY ... LIMIT` plans don't contain `USE TEMP B-TREE FOR ORDER BY`, even
+when the first line reports `SEARCH ... USING INDEX`. If a query still chooses a
+poor plan after collecting statistics, apply one of the following schema
+changes:
+
+- Make the index that matches `ORDER BY` [cover](https://www.sqlite.org/queryplanner.html#covidx) every column the query
+  filters on and returns, for example
+  `(customer_id, created_at, status, total_cents)`. Every secondary index
+  already includes an `INTEGER PRIMARY KEY` column such as `id`, so you don't
+  need to add it. With a covering index, SQLite prefers `idx_customer_time`
+  even without statistics, skips table lookups, and stops after `LIMIT` rows:
+
+      QUERY PLAN
+      `--SEARCH Orders USING COVERING INDEX idx_customer_time (customer_id=?)
+
+  Keep in mind the [storage and write costs of extra indexes](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#accelerate-queries): wider
+  covering indexes duplicate more column data and slow down writes that touch
+  any of those columns, so reserve them for hot reads.
+- Drop indexes the query doesn't need, or replace an index on a
+  low-selectivity column with a [partial index](https://www.sqlite.org/partialindex.html).
 
 ### Read only the columns you need
 
@@ -940,6 +1008,28 @@ in-flight writer.
 
 SQLite provides the following troubleshooting tools to help measure performance.
 
+### StrictMode
+
+Don't run SQLite operations on the main thread. Even a fast query can block on
+disk I/O or wait for a connection that another thread holds, which causes jank
+and ANRs. Enable [`StrictMode`](https://developer.android.com/reference/android/os/StrictMode.md.txt) in debug builds to catch these operations:
+
+```kotlin
+if (BuildConfig.DEBUG) {
+    StrictMode.setThreadPolicy(
+        StrictMode.ThreadPolicy.Builder()
+            .detectDiskReads()
+            .detectDiskWrites()
+            .penaltyLog()
+            .build()
+    )
+}
+```
+
+Android reports every statement on a file-backed database as a disk read or
+disk write, so `StrictMode` flags SQLite operations on the main thread even when
+they finish quickly.
+
 ### Use SQLite's interactive prompt
 
 Run SQLite on your machine to run queries and learn.
@@ -982,10 +1072,31 @@ QUERY PLAN
 `--SEARCH Customers USING INDEX Idx1 (city=?)
 ```
 
+A `SEARCH ... USING INDEX` line alone doesn't mean a query is bounded when you
+combine `ORDER BY` with `LIMIT`. Check the remaining plan lines for
+`USE TEMP B-TREE FOR ORDER BY`, which indicates that SQLite sorts every matching
+row before applying `LIMIT`. For more information, see
+[Analyze your database to inform the query planner](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#analyze-query-planner).
+
 If you're using the interactive shell, you can ask SQLite to always explain
 query plans:
 
     sqlite> .eqp on
+
+To inspect stored planner statistics and preview which tables `PRAGMA optimize`
+would analyze without modifying the database, run:
+
+```sql
+SELECT tbl, idx, stat FROM sqlite_stat1;
+PRAGMA optimize(0x10013);
+```
+
+If `sqlite_stat1` doesn't exist yet, neither `ANALYZE` nor `PRAGMA optimize` has
+run on that database. Mask `0x10013` combines debug bit `0x00001`, which prints
+each `ANALYZE` statement instead of running it, with `0x00002` (run `ANALYZE` on
+tables that need it), `0x00010` (bound each `ANALYZE` with an analysis limit),
+and `0x10000` (also check tables not queried on the current connection, in
+SQLite 3.46 and higher).
 
 For more information, see [Query Planning](https://www.sqlite.org/queryplanner.html).
 
@@ -998,28 +1109,48 @@ visit the [SQLite Download Page](https://sqlite.org/download.html).
 You can use `adb pull` to download a database file from a target device to your
 workstation for analysis:
 
-    adb pull /data/data/<app_package_name>/databases/<db_name>.db
+```bash
+adb pull /data/data/<app_package_name>/databases/<db_name>.db
+```
 
 ### SQLite Browser
 
 You can also install the GUI tool [SQLite Browser](https://sqlitebrowser.org/) on the SQLite
 [Downloads page](https://sqlitebrowser.org/dl/).
 
+### Database Inspector
+
+On devices running Android 8.0 (API level 26) and higher, Android Studio's
+Database Inspector lets you browse tables and run custom SQL queries against a
+running debuggable app without root access or `adb pull`. Open a custom query
+tab to run `EXPLAIN QUERY PLAN` or inspect `sqlite_stat1` directly on both plain
+SQLite and Room databases that use the platform SQLite library. For more
+information, see [Debug your database with the Database Inspector](https://developer.android.com/studio/inspect/database.md.txt).
+
 ### Android logging
 
-Android times SQLite queries and logs them for you:
+Android times SQLite queries and logs them for you. To enable query time
+logging, set `log.tag.SQLiteTime` to `VERBOSE`:
 
-    # Enable query time logging
-    $ adb shell setprop log.tag.SQLiteTime VERBOSE
-    # Disable query time logging
-    $ adb shell setprop log.tag.SQLiteTime ERROR
+```bash
+adb shell setprop log.tag.SQLiteTime VERBOSE
+```
 
-In Android 13 and higher, you can also log only the slow operations. Set a
-threshold in milliseconds, then restart your app so that it reads the log tag:
+When you finish, reset `log.tag.SQLiteTime` to `ERROR` to disable logging:
 
-    $ adb shell setprop log.tag.SQLiteSlowQueries VERBOSE
-    $ adb shell setprop db.log.slow_query_threshold 100
-    $ adb shell am force-stop <package-name>
+```bash
+adb shell setprop log.tag.SQLiteTime ERROR
+```
+
+In Android 13 (API level 33) and higher, you can also log only the slow
+operations. Set a threshold in milliseconds, then restart your app so that it
+reads the log tag:
+
+```bash
+adb shell setprop log.tag.SQLiteSlowQueries VERBOSE
+adb shell setprop db.log.slow_query_threshold 100
+adb shell am force-stop <package-name>
+```
 
 Slow operations appear in logcat under the `SQLiteConnection` tag with their
 duration, SQL, and database path. To set the threshold for a single app, use
@@ -1091,35 +1222,74 @@ ORDER BY count DESC
 LIMIT 10;
 ```
 
-The following query lists SQLite operations that took longer than 1 ms on a
-main thread in Android 17 and higher:
+The following query ranks SQLite operations by total and maximum wall time
+across all threads in Android 17 and higher, catching slow queries that
+frequency counts miss:
 
 ```sql
 INCLUDE PERFETTO MODULE slices.with_context;
 
 WITH marks AS (
-  SELECT process_name, utid, is_main_thread, ts, name,
+  SELECT process_name, thread_name, utid, ts, name,
     LEAD(ts) OVER (PARTITION BY utid ORDER BY ts) AS end_ts,
     LEAD(name) OVER (PARTITION BY utid ORDER BY ts) AS end_name
   FROM thread_slice
   WHERE name GLOB 'START-*' OR name GLOB 'END-*'
+),
+ops AS (
+  SELECT process_name, thread_name,
+    end_ts - ts AS dur,
+    substr(name, 7, instr(name, '-SQLiteConnection-') - 7) AS operation
+  FROM marks
+  WHERE name GLOB 'START-*'
+    AND end_name = 'END-' || substr(name, 7)
+    AND instr(name, '-SQLiteConnection-') > 0
 )
-SELECT process_name, ts, ROUND((end_ts - ts) / 1e6, 1) AS dur_ms,
-  substr(name, 7) AS operation
-FROM marks
-WHERE name GLOB 'START-*'
-  AND end_name = 'END-' || substr(name, 7)
-  AND is_main_thread
-  AND end_ts - ts > 1e6
-ORDER BY dur_ms DESC
+SELECT process_name, thread_name,
+  COUNT(*) AS count,
+  ROUND(SUM(dur) / 1e6, 1) AS total_ms,
+  ROUND(MAX(dur) / 1e6, 1) AS max_ms,
+  operation
+FROM ops
+GROUP BY process_name, thread_name, operation
+ORDER BY total_ms DESC
 LIMIT 10;
 ```
 
-![A Perfetto query result that lists SQLite operations longer than 1
-millisecond on the main thread of a test
-app](https://developer.android.com/static/topic/performance/images/sqlite-perfetto-query-result.png)
+The following query breaks down what each thread in your app was doing while
+running SQLite operations, such as running on CPU versus waiting for I/O, in
+Android 17 and higher. Before running the query, replace `com.example.app` with
+your package name:
 
-**Figure 2.** SQLite operations longer than 1 ms on a main thread.
+```sql
+INCLUDE PERFETTO MODULE slices.with_context;
+INCLUDE PERFETTO MODULE sched.states;
+
+WITH marks AS (
+  SELECT thread_name, utid, ts, name,
+    LEAD(ts) OVER (PARTITION BY utid ORDER BY ts) AS end_ts,
+    LEAD(name) OVER (PARTITION BY utid ORDER BY ts) AS end_name
+  FROM thread_slice
+  WHERE (name GLOB 'START-*' OR name GLOB 'END-*')
+    AND process_name = 'com.example.app'
+),
+ops AS (
+  SELECT thread_name, utid, ts, end_ts FROM marks
+  WHERE name GLOB 'START-*' AND end_name = 'END-' || substr(name, 7)
+)
+SELECT
+  ops.thread_name,
+  sched_state_io_to_human_readable_string(s.state, s.io_wait) AS sched_state,
+  ROUND(SUM(MIN(s.ts + s.dur, ops.end_ts) - MAX(s.ts, ops.ts)) / 1e6, 1)
+    AS ms
+FROM ops
+JOIN thread_state s
+  ON s.utid = ops.utid AND s.dur > 0
+  AND s.ts < ops.end_ts AND s.ts + s.dur > ops.ts
+GROUP BY ops.thread_name, sched_state
+ORDER BY ms DESC
+LIMIT 20;
+```
 
 The following query finds threads that write outside an explicit transaction,
 where every write pays for its own commit, in Android 17 and higher:
@@ -1207,9 +1377,12 @@ Use these stats to decide what to fix:
 ### `dumpsys dbinfo`
 
 `adb shell dumpsys dbinfo <package-name>` prints the state of every connection
-pool in your app. Add `-v` to also list the statements in the prepared
-statement cache of each connection. The following example output is from
-Android 17, with paths and long lines shortened:
+pool in your app. Add `-v` after `<package-name>` to also list the statements in
+the prepared statement cache of each connection. The following example output is
+from Android 17 (API level 37), with paths and long lines shortened:
+
+> [!NOTE]
+> **Note:** Always place `<package-name>` before `-v`, such as `adb shell dumpsys dbinfo com.example.app -v`. Passing `-v` first skips package filtering and dumps every process on the device.
 
     ** Database info for pid 2705 [com.example.app] **
     Connection pool for /data/user/0/com.example.app/databases/settings.db:

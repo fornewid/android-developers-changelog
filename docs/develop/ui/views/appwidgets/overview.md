@@ -84,6 +84,9 @@ of other types as needed.
 
 ## Integrate widgets with Google Assistant
 
+> [!WARNING]
+> **App Actions are deprecated.** No new integrations are accepted. To connect your app with AI agents and assistants, build cross-platform cloud integrations using the [Connected Apps Platform](https://developers.google.com/connected-apps), or build on-device Android integrations using [Jetpack AppFunctions](https://developer.android.com/ai/appfunctions.md.txt) (Android MCP).
+
 Any type of widget can be displayed by Google Assistant in response to user
 voice commands. You can configure your widgets to fulfill [App Actions](https://developer.android.com/develop/devices/assistant/overview.md.txt),
 enabling users to receive quick answers and interactive app experiences on

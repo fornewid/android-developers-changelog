@@ -61,7 +61,7 @@ module in the following cases:
 
 If neither of these cases apply and you need to tell Dagger how to provide
 objects from that module, create and expose a Dagger module with `@Provides` or
-`@Binds` methods if construction injection is not possible for those classes.
+`@Binds` methods if constructor injection is not possible for those classes.
 
 ## Implementation with Dagger subcomponents
 

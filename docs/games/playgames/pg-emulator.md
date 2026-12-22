@@ -247,7 +247,7 @@ view a Perfetto trace using the following steps:
    3. Open the `example.trace` file you downloaded in the previous step to your `Downloads/` directory.
 4. Inspect the trace in the Perfetto UI. Some tips:
 
-   1. Each process has its own row, which can be expanded to show all the threads in that process. If you're profiling a game, it's process is likely the first row.
+   1. Each process has its own row, which can be expanded to show all the threads in that process. If you're profiling a game, its process is likely the first row.
    2. You can zoom in and out by holding <kbd>Control</kbd> and using the scroll wheel.
    3. When using the `sched` event, there is a row for each thread showing when that thread's state is running, runnable, sleeping, or blocked.
    4. When enabling an event like `gfx`, you are able to see the various graphics calls made by various threads. You can select individual "slices" to see how long they took, or you can drag along a row causing a "slices" section to open at the bottom and show you how long all the slices took in your selected time window.
@@ -387,7 +387,7 @@ you must add a query to the package "`com.android.vending`" in your
 
 You cannot install a game on the consumer client until it has been listed in the
 Play Games Services catalog. After your game has a single release, you
-can create an [internal test track](https://google.play/business/internal-testing/) validate future updates
+can create an [internal test track](https://google.play/business/internal-testing/) to validate future updates
 before release.
 
 The player client doesn't support the developer focused features of the

@@ -11,12 +11,13 @@ source: md.txt
 # Dereck Bridie
 
 Developer Relations Engineer
-- 22 Oct 2025 22 Oct 2025 ![](https://developer.android.com/static/blog/assets/xr_Week6_1e2e4ab4ae_ZeyaAC.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
+- ![](https://developer.android.com/static/blog/assets/xr_Week6_1e2e4ab4ae_ZeyaAC.webp) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
 
   ## [Bringing Androidify to XR with the Jetpack XR SDK](https://developer.android.com/blog/posts/bringing-androidify-to-xr-with-the-jetpack-xr-sdk.md.txt)
 
-  [arrow_forward](https://developer.android.com/blog/posts/bringing-androidify-to-xr-with-the-jetpack-xr-sdk.md.txt) Samsung Galaxy XR is here, powered by Android XR! This blog post is part of our Android XR Spotlight Week, where we provide resources---blog posts, videos, sample code, and more---all designed to help you learn, build, and prepare your apps for Android XR.
-  9 min read
+
+  Samsung Galaxy XR is here, powered by Android XR! This blog post is part of our Android XR Spotlight Week, where we provide resources---blog posts, videos, sample code, and more---all designed to help you learn, build, and prepare your apps for Android XR.
+  October 22, 2025 9 min read
 Stay in the loop
 
 

@@ -5,7 +5,7 @@ source: md.txt
 ---
 
 # Lifecycle in Jetpack Compose
-Part of [Android Jetpack](https://developer.android.com/jetpack).
+Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
 
 Lifecycle-aware components perform actions in response to a change in the
 lifecycle status of the host activity. The

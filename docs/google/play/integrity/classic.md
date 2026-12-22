@@ -69,7 +69,7 @@ are genuine when you want an additional guarantee to a standard request. You
 shouldn't make classic requests for high-frequency or low-value actions. Don't
 make classic requests every time the app goes to the foreground nor every few
 minutes in the background, and avoid calling from a large number of devices at
-the same time. An app making too many classic requests calls may be throttled to
+the same time. An app making too many classic requests may be throttled to
 protect users from incorrect implementations.
 
 ### Avoid caching verdicts

@@ -18,13 +18,13 @@ Try the Compose way Jetpack Compose is the recommended UI toolkit for Android. B
 ### Kotlin
 
 ```kotlin
-implementation("androidx.media3:media3-ui:1.11.1")
+implementation("androidx.media3:media3-ui:1.11.2")
 ```
 
 ### Groovy
 
 ```groovy
-implementation "androidx.media3:media3-ui:1.11.1"
+implementation "androidx.media3:media3-ui:1.11.2"
 ```
 
 ## PlayerView

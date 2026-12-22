@@ -1243,8 +1243,8 @@ To learn more, see[Install and configure the NDK, CMake, and LLDB](https://devel
 
 Android Studio now officially supports ChromeOS devices, such as the HP
 Chromebook x360 14, Acer Chromebook 13/Spin 13, and others that you can read
-about in the [system requirements](https://developer.android.com/studio.md.txt#Requirements). To get
-started, [download Android Studio](https://developer.android.com/studio.md.txt) on your compatible
+about in the [system requirements](https://developer.android.com/studio#Requirements). To get
+started, [download Android Studio](https://developer.android.com/studio) on your compatible
 ChromeOS device and follow the
 [installation instructions](https://developer.android.com/studio/install.md.txt#chrome-os).
 

@@ -58,7 +58,7 @@ After migrating parts of your app to Compose, testing is critical to make sure
 you haven't broken anything.
 
 When an activity or fragment uses Compose, you need to use
-[`createAndroidComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/package-summary.md.txt#createAndroidComposeRule())
+[`createAndroidComposeRule`](https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/v2/package-summary.md.txt#createAndroidComposeRule())
 instead of using `ActivityScenarioRule`. `createAndroidComposeRule` integrates
 `ActivityScenarioRule` with a `ComposeTestRule` that lets you test Compose and
 View code at the same time.

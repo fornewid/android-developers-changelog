@@ -21,7 +21,7 @@ Use the CameraX [Android skill](https://developer.android.com/tools/agents/andro
 If your app uses the original [`Camera`](https://developer.android.com/reference/android/hardware/Camera.md.txt) class ("Camera1"), which has been
 deprecated since [Android 5.0 (API level 21)](https://developer.android.com/about/versions/lollipop.md.txt), we highly recommend updating
 to a modern Android camera API. Android offers [CameraX](https://developer.android.com/training/camerax) (a standardized,
-robust [Jetpack](https://developer.android.com/jetpack) camera API) and [Camera2](https://developer.android.com/training/camera2) (a low-level, framework API).
+robust [Jetpack](https://developer.android.com/jetpack.md.txt) camera API) and [Camera2](https://developer.android.com/training/camera2) (a low-level, framework API).
 For most cases, we recommend migrating your app to CameraX. Here's why:
 
 - **Ease of use:** CameraX handles the low-level details, so that you can focus less on building a camera experience from scratch and more on differentiating your app.

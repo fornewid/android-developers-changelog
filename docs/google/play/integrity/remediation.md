@@ -634,7 +634,7 @@ verdict issues.
 
 `GET_STRONG_INTEGRITY` is designed to streamline the user's experience by
 handling multiple remediation steps within a single, continuous flow. The dialog
-automatically checks for an address applicable integrity problems, including:
+automatically checks for and addresses applicable integrity problems, including:
 
 - **Device integrity** : If a device integrity issue is detected, the dialog will guide the user to improve the device's security status to meet the requirements for a `MEETS_STRONG_INTEGRITY` verdict.
 - **Play protect status** : If the `playProtectVerdict` indicates an issue, the
