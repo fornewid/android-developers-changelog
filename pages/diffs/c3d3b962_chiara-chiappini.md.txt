@@ -1,0 +1,21 @@
+diff --git a/docs/blog/authors/chiara-chiappini.md b/docs/blog/authors/chiara-chiappini.md
+index 9e81347a..feb2430d 100644
+--- a/docs/blog/authors/chiara-chiappini.md
++++ b/docs/blog/authors/chiara-chiappini.md
+@@ -13,12 +13,13 @@ source: md.txt
+ Developer Relation Engineer
+ 
+ Android Developer Relations
+-- 11 Aug 2026 11 Aug 2026 ![](https://developer.android.com/static/blog/assets/Bring_one_handed_gestures_Strapi_defff06599_ZRTaFd.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++- ![](https://developer.android.com/static/blog/assets/Bring_one_handed_gestures_Strapi_defff06599_ZRTaFd.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Bring one-handed gestures to your Wear OS app](https://developer.android.com/blog/posts/bring-one-handed-gestures-to-your-wear-os-app.md.txt)
+ 
+-  [arrow_forward](https://developer.android.com/blog/posts/bring-one-handed-gestures-to-your-wear-os-app.md.txt) First introduced on Pixel Watch with Wear OS 6.1, one-handed gestures made quick interactions effortless, such as starting and stopping a timer, accepting calls, and controlling media.
+-  3 min read
++
++  First introduced on Pixel Watch with Wear OS 6.1, one-handed gestures made quick interactions effortless, such as starting and stopping a timer, accepting calls, and controlling media.
++  August 11, 2026 3 min read
+   - [#Wear OS](https://developer.android.com/blog/topics/wear-os.md.txt)
+   - [#made by google](https://developer.android.com/blog/topics/made-by-google.md.txt)
+   - [#pixel watch](https://developer.android.com/blog/topics/pixel-watch.md.txt)

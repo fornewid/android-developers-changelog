@@ -1,0 +1,43 @@
+diff --git a/docs/games/playgames/native-pc/checklist.md b/docs/games/playgames/native-pc/checklist.md
+index e4b176a5..2fd7685b 100644
+--- a/docs/games/playgames/native-pc/checklist.md
++++ b/docs/games/playgames/native-pc/checklist.md
+@@ -44,11 +44,26 @@ practices before you submit it for review on Google Play Games on PC.
+ 
+ - **Test in developer mode:** Add `<IsDeveloperMode>true</IsDeveloperMode>` to your manifest and configure your early-access partner GUID for local integrated development environment (IDE) testing. To start onboarding, email [google-play-games-pc@google.com](mailto:google-play-games-pc@google.com) for assistance with the next steps.
+ - **Manage developer mode purchases:** When you test purchases in developer mode, consume the purchase within three minutes to prevent automatic refunds. For more information, see the [Testing FAQ](https://developer.android.com/games/playgames/native-pc/faq.md.txt).
+-- **Remove developer mode:** You must remove the `<IsDeveloperMode>` tag before packaging your release build as soon as possible. For more information, see the [Developer mode guide](https://developer.android.com/games/playgames/native-pc/setup/developer_mode.md.txt).
++- **Remove developer mode:** You must remove the `<IsDeveloperMode>` tag before packaging your release build as soon as possible. Removing this tag alone isn't enough---you must also test without early-access partner (EAP) configuration as a separate check. See [Verify a release build without early-access partner
++  configuration](https://developer.android.com/games/playgames/native-pc/checklist#verify-non-eap-release) and the [Developer mode guide](https://developer.android.com/games/playgames/native-pc/setup/developer_mode.md.txt).
+ - **Forward arguments using third-party launchers:** Pass all unknown command-line arguments received by the launcher from the Google Play Games client directly to the spawned game process. For more information, see the [Multi-process guide](https://developer.android.com/games/playgames/native-pc/setup.md.txt).
+ - **Test with a VPN:** If you test from an unsupported region, use a VPN with TUN mode enabled to acquire a supported IP address. For more information, see the [VPN testing FAQ](https://developer.android.com/games/playgames/native-pc/faq.md.txt).
+ - **Support desktop shortcuts:** Any desktop or Start menu shortcut that your installer or launcher creates must launch the game through Google Play Games on PC using `googleplaygames://launch/?pid=2&id=PACKAGE_NAME` (where `PACKAGE_NAME` is your app's package name), rather than opening a standalone launcher executable directly. Directly launching the game or a third-party launcher might lead to initialization errors. For more information, see the [Shortcut FAQ](https://developer.android.com/games/playgames/native-pc/faq.md.txt#Initialization).
+ 
++## Verify a release build without early-access partner configuration
++
++Local success in developer mode doesn't validate production code signing or
++certificate registration. Removing `<IsDeveloperMode>` from the `manifest.xml`
++file and testing on a PC without early-access partner (EAP) configuration are
++separate checks. Before you publish a release to production, we recommend
++verifying your release candidate with these steps:
++
++1. **Package a production-signed release candidate:** Remove `<IsDeveloperMode>` from the `manifest.xml` file and sign the executable that initializes the SDK with your production Authenticode certificate.
++2. **Confirm certificate registration (Installer Publishing):** Verify that the full public X.509 certificate registered for your app, not a bare public key, matches the certificate signing the executable that initializes the SDK. Prior publication or uploading a WAB doesn't confirm runtime verification. For signing and certificate configuration details, see [Digitally sign your game](https://developer.android.com/games/playgames/native-pc/setup.md.txt#step-3).
++3. **Test on a clean PC without EAP configuration:** Use a Windows PC that doesn't have an `EarlyAccessPartnerGuid` registry value configured under `HKLM\Software\Google\Play Games Services`.
++4. **Install and launch through Google Play Games on PC:** Sign in to Google Play Games on PC with a Google Account opted in to your app's Windows **Internal testing** track, install the `.wab` release using `googleplaygames://deeplink/details?id=PACKAGE_NAME`, and launch the game from Google Play Games on PC.
++5. **Verify SDK initialization and sign-in:** Confirm that `GooglePlayInitialize` (C++) or `GooglePlayInitialization.InitializeAsync` (C#) succeeds (`InitializeResult::ok()` or `Result.IsOk` is `true`) and that your game's player sign-in flow completes. If initialization fails, see the [Initialization FAQ](https://developer.android.com/games/playgames/native-pc/faq.md.txt#Initialization).
++
+ ## Package, test, and publish your game
+ 
+ - **Package the WAB:** Use the Play Publishing Tool to package your game into a Windows App Bundle (WAB). The WAB file must be under the 10 GB file size limit for Installer Publishing and 200 GB for Play Managed Publishing. For more information, see [Play Managed Publishing](https://developer.android.com/games/playgames/native-pc/publish/play-managed-installation.md.txt) or [Installer Publishing](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt).
+@@ -80,6 +95,10 @@ follow these recommendations:
+ - **Remove legacy REST APIs:** Map legacy Play Developer API calls (for example, `purchases.products.get`) to the client-side Native SDK functions. For more information, see the [Migration guide](https://developer.android.com/games/playgames/native-pc/migrate_api_sdk.md.txt).
+ - **Verify command-line arguments:** Command-line arguments in the SDK environment might differ from those in the API environment. Verify that your package handles and passes all arguments correctly. For more information, see [Verify](https://developer.android.com/games/playgames/native-pc/migrate_api_sdk.md.txt#command-line-arguments).
+ - **Verify the registry path:** For a seamless migration to the Native SDK, the registry configuration must remain consistent with previous versions. For more information, see the [WAB file guide](https://developer.android.com/games/playgames/native-pc/publish/developer-installed.md.txt#convert-wab).
++- **Verify Authenticode certificate registration (Installer Publishing):** Signing the executable and registering its full public X.509 certificate for the matching app in Google Play are separate steps. Confirm that the registered certificate matches the executable that initializes the SDK. Prior publication or WAB upload alone doesn't prove runtime verification. For details, see [Authenticode signing and certificate
++  registration](https://developer.android.com/games/playgames/native-pc/migrate_api_sdk#authenticode-certificate) and [Digitally sign your game](https://developer.android.com/games/playgames/native-pc/setup.md.txt#step-3).
++- **Validate a non-EAP release candidate:** After removing `<IsDeveloperMode>` from the `manifest.xml` file, verify SDK initialization and player sign-in on a clean PC without EAP configuration by following [Verify a release build without early-access partner
++  configuration](https://developer.android.com/games/playgames/native-pc/checklist#verify-non-eap-release).
+ 
+ ## See also
+ 

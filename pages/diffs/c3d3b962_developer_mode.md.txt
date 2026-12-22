@@ -1,0 +1,27 @@
+diff --git a/docs/games/playgames/native-pc/unity/developer_mode.md b/docs/games/playgames/native-pc/unity/developer_mode.md
+index 3ab2e6c8..8e5e7e19 100644
+--- a/docs/games/playgames/native-pc/unity/developer_mode.md
++++ b/docs/games/playgames/native-pc/unity/developer_mode.md
+@@ -38,7 +38,8 @@ Games.
+ ## **Step 1**: Enable developer mode in the manifest
+ 
+ > [!WARNING]
+-> **Warning:** Make sure to remove the `<IsDeveloperMode>` tag before publishing your game.
++> **Warning:** Remove the `<IsDeveloperMode>` tag before you package or publish your game. Local success in developer mode doesn't validate production code signing or Authenticode certificate registration. Before publishing, validate your signed release candidate by following [Verify a release build without early-access partner
++> configuration](https://developer.android.com/games/playgames/native-pc/checklist#verify-non-eap-release) in the launch checklist.
+ 
+ Enable developer mode for your application by setting `IsDeveloperMode` to
+ `true` inside of your application's `manifest.xml`.
+@@ -107,4 +108,9 @@ Add Google Play PC features to your app:
+ 
+ - Sell digital goods with [Play Billing](https://developer.android.com/games/playgames/native-pc/unity/billing.md.txt)
+ - Measure your marketing with [Play Install Referrer](https://developer.android.com/games/playgames/native-pc/unity/install_referrer.md.txt)
+-- Protect your game with [Play Integrity for PC](https://developer.android.com/games/playgames/native-pc/unity/integrity.md.txt)
+\ No newline at end of file
++- Protect your game with [Play Integrity for PC](https://developer.android.com/games/playgames/native-pc/unity/integrity.md.txt)
++
++Before you publish your game, validate your production-signed release candidate
++on a PC without EAP configuration by following
++[Verify a release build without early-access partner
++configuration](https://developer.android.com/games/playgames/native-pc/checklist#verify-non-eap-release).
+\ No newline at end of file

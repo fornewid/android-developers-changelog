@@ -1,0 +1,22 @@
+diff --git a/docs/develop/ui/views/layout/webapps/navigate.md b/docs/develop/ui/views/layout/webapps/navigate.md
+index 323060dc..79349fb0 100644
+--- a/docs/develop/ui/views/layout/webapps/navigate.md
++++ b/docs/develop/ui/views/layout/webapps/navigate.md
+@@ -279,9 +279,14 @@ available in `androidx.webkit` 1.19.0-alpha03 and higher, to set the HTTP
+ referrer of a `WebViewCompat.navigate` navigation. `WebView` sends the referrer
+ to the server in the `Referer` request header and exposes it to the page as
+ `document.referrer`. This behavior matches `WebView.loadUrl` when you pass a
+-`Referer` entry in `additionalHttpHeaders`. For example, set the referrer so
+-that your site's analytics attribute the visit to the referring page instead
+-of to direct traffic.
++`Referer` entry in `additionalHttpHeaders`.
++
++For example, suppose your shopping app displays a promotional banner and opens
++a checkout page on your site in `WebView` when a user taps the banner. Without
++a referrer, the page receives an empty `document.referrer`, so your site's
++analytics record the visit as direct traffic. Passing a same-origin URL such as
++`https://www.example.com/promo` to `setReferrer` lets your analytics and server
++logs attribute the visit to that campaign.
+ 
+ By default, the referrer is `null`, so `WebView` doesn't send a `Referer`
+ header and `document.referrer` is empty. Setting a referrer doesn't change any

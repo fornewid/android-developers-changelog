@@ -1,0 +1,21 @@
+diff --git a/docs/blog/authors/daniel-santiago-rivera.md b/docs/blog/authors/daniel-santiago-rivera.md
+index 4436e475..5bca9b11 100644
+--- a/docs/blog/authors/daniel-santiago-rivera.md
++++ b/docs/blog/authors/daniel-santiago-rivera.md
+@@ -11,12 +11,13 @@ source: md.txt
+ # Daniel Santiago Rivera
+ 
+ Software Engineer
+-- 13 Mar 2026 13 Mar 2026 ![](https://developer.android.com/static/blog/assets/elevating_Media2_20563cb635_5IIEj.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++- ![](https://developer.android.com/static/blog/assets/elevating_Media2_20563cb635_5IIEj.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Room 3.0 - Modernizing the Room](https://developer.android.com/blog/posts/modernizing-the-room.md.txt)
+ 
+-  [arrow_forward](https://developer.android.com/blog/posts/modernizing-the-room.md.txt) The first alpha of Room 3.0 has been released! Room 3.0 is a major breaking version of the library that focuses on Kotlin Multiplatform (KMP) and adds support for JavaScript and WebAssembly (WASM) on top of the existing Android, iOS and JVM desktop support.
+-  4 min read
++
++  The first alpha of Room 3.0 has been released! Room 3.0 is a major breaking version of the library that focuses on Kotlin Multiplatform (KMP) and adds support for JavaScript and WebAssembly (WASM) on top of the existing Android, iOS and JVM desktop support.
++  March 13, 2026 4 min read
+ Stay in the loop
+ 
+ 

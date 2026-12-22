@@ -1,0 +1,21 @@
+diff --git a/docs/agents/skills/wear/wear-widgets/references/previews-and-testing.md b/docs/agents/skills/wear/wear-widgets/references/previews-and-testing.md
+index 15e29a62..602e46bc 100644
+--- a/docs/agents/skills/wear/wear-widgets/references/previews-and-testing.md
++++ b/docs/agents/skills/wear/wear-widgets/references/previews-and-testing.md
+@@ -73,9 +73,13 @@ so Android does not scale them by density:
+ 
+ In JUnit 4 + Robolectric tests, call `widget.provideWidgetData(context, params)`
+ followed by `data.captureRawContent(context, params)` to verify Remote Compose
+-serialization and check `rcDocument.size`. Add `@SuppressLint("RestrictedApi")`
+-to the test class while `WearWidgetParams` and `captureRawContent` remain
+-`@RestrictTo(LIBRARY_GROUP)` in alpha releases:
++serialization and assert `rcDocument.size` stays under 300 KB. When a widget
++depends on repositories, databases, or image loaders, test the
++`GlanceWearWidget` subclass directly with fake or seeded dependencies rather
++than an unseeded `GlanceWearWidgetService` so populated `SMALL`/`LARGE` layouts
++and bitmap scaling---not just empty fallback states---are exercised. Add
++`@SuppressLint("RestrictedApi")` to the test class while `WearWidgetParams` and
++`captureRawContent` remain `@RestrictTo(LIBRARY_GROUP)` in alpha releases:
+ 
+ ```kotlin
+ import android.annotation.SuppressLint

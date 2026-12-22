@@ -1,0 +1,13 @@
+diff --git a/docs/kotlin/parcelize.md b/docs/kotlin/parcelize.md
+index 4326d844..c310e5e0 100644
+--- a/docs/kotlin/parcelize.md
++++ b/docs/kotlin/parcelize.md
+@@ -15,7 +15,7 @@ To include support for `Parcelable`, declare the Parcelize Gradle plugin in your
+ 
+ ```toml
+ [versions]
+-kotlin = "2.4.10"
++kotlin = "2.5.0"
+ 
+ [plugins]
+ kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }

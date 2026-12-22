@@ -1,0 +1,21 @@
+diff --git a/docs/training/wearables/views/exit.md b/docs/training/wearables/views/exit.md
+index 45815019..bd953476 100644
+--- a/docs/training/wearables/views/exit.md
++++ b/docs/training/wearables/views/exit.md
+@@ -32,7 +32,7 @@ horizontal swiping gestures.
+ 
+ Activities automatically support swipe-to-dismiss. Swiping an activity
+ from left to right results in dismissal of the activity, and the app
+-navigates down the [back stack](https://developer.android.com/guide/components/tasks-and-back-stack).
++navigates down the [back stack](https://developer.android.com/guide/components/activities/tasks-and-back-stack.md.txt).
+ 
+ ### Dismiss a fragment
+ 
+@@ -238,4 +238,4 @@ isFinishing()` method of the `Activity` class does
+ not return `true`, and you can't intercept the key event.
+ 
+ For more information, see
+-[Navigation](https://developer.android.com/training/wearables/design/navigation).
+\ No newline at end of file
++[Navigation](https://developer.android.com/design/ui/wear/guides/m2-5/behaviors-and-patterns/navigation.md.txt).
+\ No newline at end of file

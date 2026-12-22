@@ -1,0 +1,14 @@
+diff --git a/docs/training/cars/apps/poi.md b/docs/training/cars/apps/poi.md
+index fdb4e4d3..75d943e9 100644
+--- a/docs/training/cars/apps/poi.md
++++ b/docs/training/cars/apps/poi.md
+@@ -124,6 +124,9 @@ Google built-in. For more information about using this template, see
+ 
+ ## Integrate with Gemini or Google Assistant using App Actions
+ 
++> [!WARNING]
++> **App Actions are deprecated.** No new integrations are accepted. To connect your app with AI agents and assistants, build cross-platform cloud integrations using the [Connected Apps Platform](https://developers.google.com/connected-apps), or build on-device Android integrations using [Jetpack AppFunctions](https://developer.android.com/ai/appfunctions.md.txt) (Android MCP).
++
+ Voice-enable your POI app using Gemini or Google Assistant to let users search
+ for points of interest by asking things like, *"Hey Google, find nearby charging
+ stations on ExampleApp"* . For detailed instructions, see

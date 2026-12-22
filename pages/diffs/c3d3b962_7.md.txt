@@ -1,0 +1,256 @@
+diff --git a/docs/blog/categories/product-news/7.md b/docs/blog/categories/product-news/7.md
+index cd04af25..664ca53f 100644
+--- a/docs/blog/categories/product-news/7.md
++++ b/docs/blog/categories/product-news/7.md
+@@ -11,64 +11,197 @@ source: md.txt
+ # Product News
+ 
+ Stay in the loop with the latest updates, feature releases, and behind-the-scenes looks at how we're evolving.
+-- 3 Authors 18 Aug 2026 18 Aug 2026 ![](https://developer.android.com/static/blog/assets/Android_XR_beta_release_Strapi_a23ed1d892_2wR9tl.webp)
+-
+-  ## [Jetpack XR SDK core libraries reach beta: The next milestone for Android XR](https://developer.android.com/blog/posts/jetpack-xr-sdk-core-libraries-reach-beta-the-next-milestone-for-android-xr.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/jetpack-xr-sdk-core-libraries-reach-beta-the-next-milestone-for-android-xr.md.txt) Since introducing the Android XR SDK, developers have transformed their ideas into innovative immersive experiences across headsets and wired XR glasses.
+-  [Amy Zeppenfeld](https://developer.android.com/blog/authors/amy-zeppenfeld.md.txt), [Greg Underwood](https://developer.android.com/blog/authors/greg-underwood.md.txt), [Yasmine Evjen](https://developer.android.com/blog/authors/yasmine-evjen.md.txt) • 2 min read
+-  - [#Jetpack XR SDK](https://developer.android.com/blog/topics/jetpack-xr-sdk.md.txt)
+-  - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+-  - [#Android XR SDK](https://developer.android.com/blog/topics/android-xr-sdk.md.txt)
+-  - +1 ↩
+-- [![View Nick Butcher's profile](https://developer.android.com/static/blog/assets/Nick_Butcher_5393f4552a_2d47S.webp)](https://developer.android.com/blog/authors/nick-butcher.md.txt) 11 Aug 2026 11 Aug 2026 ![](https://developer.android.com/static/blog/assets/Social_Android_Jetpack_Compose_January_24_ba31d9063b_ZrjgNw.webp)
+-
+-  ## [What's new in the Jetpack Compose August '26 release](https://developer.android.com/blog/posts/what-s-new-in-the-jetpack-compose-august-26-release.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/what-s-new-in-the-jetpack-compose-august-26-release.md.txt) Today, the Jetpack Compose August '26 release is stable!
+-  [Nick Butcher](https://developer.android.com/blog/authors/nick-butcher.md.txt) • 5 min read
+-  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
+-- 3 Authors 11 Aug 2026 11 Aug 2026 ![](https://developer.android.com/static/blog/assets/Strapi_2ca09e764b_1JLHid.webp)
+-
+-  ## [Enhance your app for the new Pixel lineup: Unveiled at Made by Google](https://developer.android.com/blog/posts/enhance-your-app-for-the-new-pixel-lineup-unveiled-at-made-by-google.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/enhance-your-app-for-the-new-pixel-lineup-unveiled-at-made-by-google.md.txt) With the introduction of the Pixel 11 Pro Fold, Pixel Watch 5, and the entire Pixel family, users are moving seamlessly across diverse screen sizes, unique postures, and intelligent experiences.
+-  [Fahd Imtiaz](https://developer.android.com/blog/authors/fahd-imtiaz.md.txt), [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) • 4 min read
+-  - [#Wear OS 7](https://developer.android.com/blog/topics/wear-os-7.md.txt)
+-  - [#made by google](https://developer.android.com/blog/topics/made-by-google.md.txt)
+-  - [#Adaptive development](https://developer.android.com/blog/topics/adaptive-development.md.txt)
+-  - [#Gemini Nano 4](https://developer.android.com/blog/topics/gemini-nano-4.md.txt)
+-  - [#ML Kit Prompt API](https://developer.android.com/blog/topics/ml-kit-prompt-api.md.txt)
+-  - [#Foldables](https://developer.android.com/blog/topics/foldables.md.txt)
+-  - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
+-  - +5 ↩
+-- [![View Chiara Chiappini's profile](https://developer.android.com/static/blog/assets/unnamed_14_383c39c2c2_ZnAT5Q.webp)](https://developer.android.com/blog/authors/chiara-chiappini.md.txt) 11 Aug 2026 11 Aug 2026 ![](https://developer.android.com/static/blog/assets/Bring_one_handed_gestures_Strapi_defff06599_ZRTaFd.webp)
+-
+-  ## [Bring one-handed gestures to your Wear OS app](https://developer.android.com/blog/posts/bring-one-handed-gestures-to-your-wear-os-app.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/bring-one-handed-gestures-to-your-wear-os-app.md.txt) First introduced on Pixel Watch with Wear OS 6.1, one-handed gestures made quick interactions effortless, such as starting and stopping a timer, accepting calls, and controlling media.
+-  [Chiara Chiappini](https://developer.android.com/blog/authors/chiara-chiappini.md.txt) • 3 min read
+-  - [#Wear OS](https://developer.android.com/blog/topics/wear-os.md.txt)
+-  - [#made by google](https://developer.android.com/blog/topics/made-by-google.md.txt)
+-  - [#pixel watch](https://developer.android.com/blog/topics/pixel-watch.md.txt)
+-  - +1 ↩
+-- [![View Paul Feng's profile](https://developer.android.com/static/blog/assets/paul_feng_759ac95845_ZnD5Di.webp)](https://developer.android.com/blog/authors/paul-feng.md.txt) 29 Jul 2026 29 Jul 2026 ![](https://developer.android.com/static/blog/assets/Google_Play_Age_Signals_API_Blog_Strapi_d532f6c0b8_ZrrS2v.webp)
+-
+-  ## [Delivering safer, age-appropriate experiences on Google Play](https://developer.android.com/blog/posts/delivering-safer-age-appropriate-experiences-on-google-play.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/delivering-safer-age-appropriate-experiences-on-google-play.md.txt) Providing a safe online experience and protecting users from harm is a top priority at Google Play.
+-  [Paul Feng](https://developer.android.com/blog/authors/paul-feng.md.txt) • 2 min read
+-- 3 Authors 28 Jul 2026 28 Jul 2026 ![](https://developer.android.com/static/blog/assets/Jetpack_compose_Strapi_123481f79e_Z6XDT1.webp)
+-
+-  ## [Celebrating 5 years of Jetpack Compose](https://developer.android.com/blog/posts/celebrating-5-years-of-jetpack-compose.md.txt)
+-
+-  [arrow_forward](https://developer.android.com/blog/posts/celebrating-5-years-of-jetpack-compose.md.txt) Today, we officially celebrate five years since the release of Jetpack Compose 1.0. From version 1.0, announced on July 28th, 2021, to our latest 1.11 release, we've seen the APIs evolve significantly over the years, and we're taking a moment to celebrate.
+-  [Rebecca Franks](https://developer.android.com/blog/authors/rebecca-franks.md.txt), [Nick Butcher](https://developer.android.com/blog/authors/nick-butcher.md.txt), [Loryn Hairston](https://developer.android.com/blog/authors/loryn-hairston.md.txt) • 4 min read
++- ![](https://developer.android.com/static/blog/assets/SS_Alt_Playbrand_Integrity_API_21cd2391d2_Z2k9Cew.webp) [![View Dom Elliott's profile](https://developer.android.com/static/blog/assets/dom_elliot_d78b0628db_ZAGWES.webp)](https://developer.android.com/blog/authors/dom-elliott.md.txt)[![View Eric Lynch's profile](https://developer.android.com/static/blog/assets/Eric_Lynch_bb0a252f52_ZRW5B5.webp)](https://developer.android.com/blog/authors/eric-lynch.md.txt)
++
++  ## [Stronger threat detection, simpler integration: Protect your growth with the Play Integrity API](https://developer.android.com/blog/posts/stronger-threat-detection-simpler-integration-protect-your-growth-with-the-play-integrity-api.md.txt)
++
++  [Dom Elliott](https://developer.android.com/blog/authors/dom-elliott.md.txt), [Eric Lynch](https://developer.android.com/blog/authors/eric-lynch.md.txt)
++
++
++  In the mobile ecosystem, abuse can threaten your revenue, growth, and user trust. To help developers thrive, Google Play offers a resilient threat detection service, Play Integrity API.
++  November 19, 2025 5 min read
++- ![](https://developer.android.com/static/blog/assets/jetpack_navigation_d1257f9ca2_Z16ze9q.webp) [![View Don Turner's profile](https://developer.android.com/static/blog/assets/don_bccb8c3f75_Z1p9Cc7.webp)](https://developer.android.com/blog/authors/don-turner.md.txt)
++
++  ## [Jetpack Navigation 3 is stable](https://developer.android.com/blog/posts/jetpack-navigation-3-is-stable.md.txt)
++
++  [Don Turner](https://developer.android.com/blog/authors/don-turner.md.txt)
++
++
++  Jetpack Navigation 3 version 1.0 is stable!
++  November 19, 2025 3 min read
++  - [#Nav3](https://developer.android.com/blog/topics/nav3.md.txt)
++  - [#Jetpack Navigation](https://developer.android.com/blog/topics/jetpack-navigation.md.txt)
++- ![](https://developer.android.com/static/blog/assets/gemini3as_Assitance_a5fd86cee5_ZfNyVb.webp) [![View Tor Norbye's profile](https://developer.android.com/static/blog/assets/Tor_Norbye_7b1b17eb31_Z1JVx8k.webp)](https://developer.android.com/blog/authors/tor-norbye.md.txt)
++
++  ## [Gemini 3 is now available for AI assistance in Android Studio](https://developer.android.com/blog/posts/gemini-3-is-now-available-for-ai-assistance-in-android-studio.md.txt)
++
++  [Tor Norbye](https://developer.android.com/blog/authors/tor-norbye.md.txt)
++
++
++  The Gemini 3 Pro model, released today and engineered for better coding and agentic experiences, is now available for AI assistance in the latest version of Android Studio Otter.
++  November 18, 2025 1 min read
++- ![](https://developer.android.com/static/blog/assets/performance_Week7_0b86aba329_Z1h1s1q.webp) [![View Ajesh Pai's profile](https://developer.android.com/static/blog/assets/Ajesh_R_Pai_fc75c62777_1XcV4X.webp)](https://developer.android.com/blog/authors/ajesh-pai.md.txt)[![View Ben Weiss's profile](https://developer.android.com/static/blog/assets/1_1_U4_K_Lr4r_A_Kx_Pq0_Crp_L3vr_Q_a4d1920594_2fRTbq.webp)](https://developer.android.com/blog/authors/ben-weiss.md.txt)
++
++  ## [Configure and troubleshoot R8 Keep Rules](https://developer.android.com/blog/posts/configure-and-troubleshoot-r8-keep-rules.md.txt)
++
++  [Ajesh Pai](https://developer.android.com/blog/authors/ajesh-pai.md.txt), [Ben Weiss](https://developer.android.com/blog/authors/ben-weiss.md.txt)
++
++
++  The Android build system's primary tool for achieving a small, fast, and secure application is the R8 optimizer, the compiler that handles dead code and resource removal for shrinking, code renaming or minification, and app optimization.
++  November 18, 2025 7 min read
++- ![](https://developer.android.com/static/blog/assets/camera_X1_5_9f8216fa59_Z1up4QS.webp) [![View Scott Nien's profile](https://developer.android.com/static/blog/assets/scottnien_c517be4920_ZaWsTm.webp)](https://developer.android.com/blog/authors/scott-nien.md.txt)
++
++  ## [Introducing CameraX 1.5: Powerful Video Recording and Pro-level Image Capture](https://developer.android.com/blog/posts/introducing-camera-x-powerful-video-recording-and-pro-level-image-capture.md.txt)
++
++  [Scott Nien](https://developer.android.com/blog/authors/scott-nien.md.txt)
++
++
++  The CameraX team is thrilled to announce the release of version 1.5! This latest update focuses on bringing professional-grade capabilities to your fingertips while making the camera session easier to configure than ever before.
++  November 13, 2025 7 min read
++- ![](https://developer.android.com/static/blog/assets/raising_The_Bar_1e7745ca31_1lkMos.webp) [![View Karan Jhavar's profile](https://developer.android.com/static/blog/assets/Karan_Jhavar_9fe15fcdd8_Z1xiMtl.webp)](https://developer.android.com/blog/authors/karan-jhavar.md.txt)[![View Dan Brown's profile](https://developer.android.com/static/blog/assets/Dan_Brown_94dcf29eb9_Z1YFjv0.webp)](https://developer.android.com/blog/authors/dan-brown.md.txt)[![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/eric-brenner.md.txt)
++
++  ## [Raising the bar on battery performance: excessive partial wake locks metric is now out of beta](https://developer.android.com/blog/posts/raising-the-bar-on-battery-performance-excessive-partial-wake-locks-metric-is-now-out-of-beta.md.txt)
++
++  [Karan Jhavar](https://developer.android.com/blog/authors/karan-jhavar.md.txt), [Dan Brown](https://developer.android.com/blog/authors/dan-brown.md.txt), [Eric Brenner](https://developer.android.com/blog/authors/eric-brenner.md.txt)
++
++
++  A great user experience is built on a foundation of strong technical performance. We are committed to helping you create stable, responsive, and efficient apps that users love.
++  November 10, 2025 3 min read
++- ![](https://developer.android.com/static/blog/assets/health_Connect1_49b5a00627_Z1LaQc.webp) [![View Brenda Shaw's profile](https://developer.android.com/static/blog/assets/Brenda_Shaw_eaa3b6d259_Z1RcuMg.webp)](https://developer.android.com/blog/authors/brenda-shaw.md.txt)
++
++  ## [Health Connect Jetpack v1.1.0 is now available!](https://developer.android.com/blog/posts/health-connect-jetpack-v1-1-0-is-now-available.md.txt)
++
++  [Brenda Shaw](https://developer.android.com/blog/authors/brenda-shaw.md.txt)
++
++
++  Health Connect is Android's on-device platform designed to simplify connectivity between health and fitness apps, allowing developers to build richer experiences with secure, centralized data.
++  November 3, 2025 2 min read
++- ![](https://developer.android.com/static/blog/assets/tas_Fall25_36a55155b3_Z1cbTru.webp) [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt)
++
++  ## [New agentic experiences for Android Studio, new AI APIs, the first Android XR device and more, in our Fall episode of The Android Show](https://developer.android.com/blog/posts/new-agentic-experiences-for-android-studio-new-ai-ap-is-the-first-android-xr-device-and-more-in-our-fall-episode-of-the-android-show.md.txt)
++
++  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt)
++
++
++  We're in an important moment where AI changes everything, from how we work to the expectations that users have for your apps, and our goal on Android is to transform this AI evolution into opportunities for you and your users.
++  October 30, 2025 5 min read
++- ![](https://developer.android.com/static/blog/assets/kakao_8769e675f9_Pq2bf.webp) [![View Caren Chang's profile](https://developer.android.com/static/blog/assets/Caren_Chang_e58d793559_Z7OUJq.webp)](https://developer.android.com/blog/authors/caren-chang.md.txt)[![View Chengji Yan's profile](https://developer.android.com/static/blog/assets/Chengji_Yan_575ccacca8_1LkRjE.webp)](https://developer.android.com/blog/authors/chengji-yan.md.txt)[![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/penny-li.md.txt)
++
++  ## [ML Kit's Prompt API: Unlock Custom On-Device Gemini Nano Experiences](https://developer.android.com/blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md.txt)
++
++  [Caren Chang](https://developer.android.com/blog/authors/caren-chang.md.txt), [Chengji Yan](https://developer.android.com/blog/authors/chengji-yan.md.txt), [Penny Li](https://developer.android.com/blog/authors/penny-li.md.txt)
++
++
++  AI is making it easier to create personalized app experiences that transform content into the right format for users. We previously enabled developers to integrate with Gemini Nano through ML Kit GenAI APIs tailored for specific use cases like summarization and image description.
++  October 30, 2025 2 min read
++- ![](https://developer.android.com/static/blog/assets/material3adaptive_72cc7e27f6_ZlWmpA.webp) [![View Rob Orgiu's profile](https://developer.android.com/static/blog/assets/Rob_Orgiu_f45ebe80ce_Z2l461S.webp)](https://developer.android.com/blog/authors/rob-orgiu.md.txt)
++
++  ## [Material 3 Adaptive 1.2.0 is stable](https://developer.android.com/blog/posts/material-3-adaptive-1-2-0-is-stable.md.txt)
++
++  [Rob Orgiu](https://developer.android.com/blog/authors/rob-orgiu.md.txt)
++
++
++  We're excited to announce that Material 3 Adaptive 1.2.0 is now stable!
++  This release continues to build on the foundations of previous versions, expanding support to more breakpoints for window size classes and new strategies to place display panes automatically.
++  October 27, 2025 1 min read
++- ![](https://developer.android.com/static/blog/assets/xr_Week5_985628de53_1yw3Kc.webp) [![View Luke Hopkins's profile](https://developer.android.com/static/blog/assets/Luke_Hopkins_9c1e15d778_1yXUBh.webp)](https://developer.android.com/blog/authors/luke-hopkins.md.txt)
++
++  ## [Optimizing Performance for Android XR with Unity](https://developer.android.com/blog/posts/optimizing-performance-for-android-xr-with-unity.md.txt)
++
++  [Luke Hopkins](https://developer.android.com/blog/authors/luke-hopkins.md.txt)
++
++
++  Samsung Galaxy XR is here, powered by Android XR! This blog post is part of our Android XR Spotlight Week, where we provide resources---blog posts, videos, sample code, and more---all designed to help you learn, build, and prepare your apps for Android XR.
++  October 23, 2025 6 min read
++- ![](https://developer.android.com/static/blog/assets/Galaxy_XR_BLOG_341f1e7643_ZX38cG.webp) [![View Matthew McCullough's profile](https://developer.android.com/static/blog/assets/matthew_mccullough_dc22050a18_51Njy.webp)](https://developer.android.com/blog/authors/matthew-mccullough.md.txt)
++
++  ## [Giving your apps a new home on Samsung Galaxy XR, the first device powered by Android XR](https://developer.android.com/blog/posts/giving-your-apps-a-new-home-on-samsung-galaxy-xr-the-first-device-powered-by-android-xr.md.txt)
++
++  [Matthew McCullough](https://developer.android.com/blog/authors/matthew-mccullough.md.txt)
++
++
++  The first device powered by Android XR is here: engineered by Samsung, Galaxy XR, is available now, putting the possibilities of immersive experiences directly into users' hands.
++  October 22, 2025 3 min read
++- ![](https://developer.android.com/static/blog/assets/Android_Dynamic_App_Links_Blog_42ba94ce09_FP0fF.webp) [![View Ran Mor's profile](https://developer.android.com/static/blog/assets/Ran_Profile_Picture_4af70ee745_7ya3A.webp)](https://developer.android.com/blog/authors/ran-mor.md.txt)
++
++  ## [Dynamic App Links: Elevating your Android deep linking](https://developer.android.com/blog/posts/dynamic-app-links-elevating-your-android-deep-linking.md.txt)
++
++  [Ran Mor](https://developer.android.com/blog/authors/ran-mor.md.txt)
++
++
++  We're excited to announce the availability of Dynamic App Links, a significant leap forward for Android App Links that brings them on par with, and in many ways surpasses, industry standards for deep linking.
++  October 20, 2025 2 min read
++- ![](https://developer.android.com/static/blog/assets/25_Android_Camera_X_Feature_blog_1_856fb165e3_1ivmP1.webp) [![View Tahsin Masrur's profile](https://developer.android.com/static/blog/assets/Tahsin_a6df1d8c3c_Z1XuFni.webp)](https://developer.android.com/blog/authors/tahsin-masrur.md.txt)
++
++  ## [Beyond Single Features: Guaranteeing Feature Combinations With CameraX 1.5](https://developer.android.com/blog/posts/beyond-single-features-guaranteeing-feature-combinations-with-camera-x-1-5.md.txt)
++
++  [Tahsin Masrur](https://developer.android.com/blog/authors/tahsin-masrur.md.txt)
++
++
++  Modern camera apps are defined by powerful, overlapping features. Users expect to record video with stunning HDR, capture fluid motion at 60 FPS, and get buttery-smooth footage with Preview Stabilization---often all at the same time.
++  October 15, 2025 6 min read
++- ![](https://developer.android.com/static/blog/assets/Android_Blog_banners_dd5c7be5f2_2daQMX.webp) [![View Thomas Ezan's profile](https://developer.android.com/static/blog/assets/thomas_ezan_d29c7508d0_Z14J7zk.webp)](https://developer.android.com/blog/authors/thomas-ezan.md.txt)[![View Mozart Louis's profile](https://developer.android.com/static/blog/assets/Mozart_Louis_622373dab1_K6xYF.webp)](https://developer.android.com/blog/authors/mozart-louis.md.txt)
++
++  ## [Boost user engagement with AI Image Generation](https://developer.android.com/blog/posts/boost-user-engagement-with-ai-image-generation.md.txt)
++
++  [Thomas Ezan](https://developer.android.com/blog/authors/thomas-ezan.md.txt), [Mozart Louis](https://developer.android.com/blog/authors/mozart-louis.md.txt)
++
++
++  Adding custom images to your app can significantly improve and personalize user experience and boost user engagement.
++  October 13, 2025 5 min read
++- ![](https://developer.android.com/static/blog/assets/jetpack_Window_Manager_931d67ec18_Ok8qq.webp) [![View Francesco Romano's profile](https://developer.android.com/static/blog/assets/unnamed_fd9e15f738_Zn1KD7.webp)](https://developer.android.com/blog/authors/francesco-romano.md.txt)
++
++  ## [Jetpack WindowManager 1.5 is stable](https://developer.android.com/blog/posts/jetpack-window-manager-1-5-is-stable.md.txt)
++
++  [Francesco Romano](https://developer.android.com/blog/authors/francesco-romano.md.txt)
++
++
++  We're excited to announce that Jetpack WindowManager 1.5.0 is now stable!
++
++  This release builds on the strong foundation of adaptability in WindowManager, making it even easier to create polished, adaptive UIs that look great on all screen sizes.
++  October 10, 2025 2 min read
++- ![](https://developer.android.com/static/blog/assets/as_Narwhal_7bf25b6657_Z1mV2I8.webp) [![View Paris Hsu's profile](https://developer.android.com/static/blog/assets/2_o2_H5_V1lr_Zrcfhto_Au9_B2_Q_fd3ec10461_acae303cd5_ZASx4V.webp)](https://developer.android.com/blog/authors/paris-hsu.md.txt)
++
++  ## [Android Studio Narwhal 4 Feature Drop: watch face support and improved stability](https://developer.android.com/blog/posts/android-studio-narwhal-4-feature-drop-watch-face-support-and-improved-stability.md.txt)
++
++  [Paris Hsu](https://developer.android.com/blog/authors/paris-hsu.md.txt)
++
++
++  Android Studio Narwhal 4 Feature Drop is now stable and ready for you to use!
++  October 9, 2025 5 min read
++  - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
++- ![](https://developer.android.com/static/blog/assets/6m_Evk_L_Olno_HD_56e1732bf5_lySLS.webp) [![View Alice Yuan's profile](https://developer.android.com/static/blog/assets/Alice_Yuan_552a4dd4ee_Z1cHgMW.webp)](https://developer.android.com/blog/authors/alice-yuan.md.txt)
++
++  ## [Optimize your app battery using Android vitals wake lock metric](https://developer.android.com/blog/posts/optimize-your-app-battery-using-android-vitals-wake-lock-metric.md.txt)
++
++  [Alice Yuan](https://developer.android.com/blog/authors/alice-yuan.md.txt)
++
++
++  Battery life is a crucial aspect of user experience and wake locks play a major role. In this blog post we'll explore what wake locks are, what are some best practices for using them and how you can better understand your own app's behavior with the Play Console metric.
++  October 2, 2025 7 min read
++- ![](https://developer.android.com/static/blog/assets/elevating_Media2_20563cb635_5IIEj.webp) [![View Mayuri Khinvasara Khabya's profile](https://developer.android.com/static/blog/assets/Mayuri_Khinvasara_Khabya_92848b1e1b_L1YXj.webp)](https://developer.android.com/blog/authors/mayuri-khabya.md.txt)
++
++  ## [Elevating media playback: A deep dive into Media3's PreloadManager - Part 2](https://developer.android.com/blog/posts/elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2.md.txt)
++
++  [Mayuri Khinvasara Khabya](https://developer.android.com/blog/authors/mayuri-khabya.md.txt)
++
++
++  Welcome to the second installment of our three-part series on media preloading with Media3. This series is designed to guide you through the process of building highly responsive, low-latency media experiences in your Android apps.
++  September 22, 2025 9 min read
++- ![](https://developer.android.com/static/blog/assets/elevating_Media_Playback_16bfc9b0d6_Z1RUWJn.webp) [![View Mayuri Khinvasara Khabya's profile](https://developer.android.com/static/blog/assets/Mayuri_Khinvasara_Khabya_92848b1e1b_L1YXj.webp)](https://developer.android.com/blog/authors/mayuri-khabya.md.txt)
++
++  ## [Elevating media playback: Introducing preloading with Media3 - Part 1](https://developer.android.com/blog/posts/elevating-media-playback-introducing-preloading-with-media3-part-1.md.txt)
++
++  [Mayuri Khinvasara Khabya](https://developer.android.com/blog/authors/mayuri-khabya.md.txt)
++
++
++  In today's media-centric apps, delivering a smooth, uninterrupted playback experience is key to a delightful user experience. Users expect their videos to start instantly and play seamlessly without pauses.
++  September 5, 2025 8 min read
+ [arrow_back](https://developer.android.com/blog/categories/product-news/6.md.txt)
+ 
+ #### Page 7
+ 
+-###### of 25
++###### of 8
+ 
+ [arrow_forward](https://developer.android.com/blog/categories/product-news/8.md.txt) Stay in the loop
+ 

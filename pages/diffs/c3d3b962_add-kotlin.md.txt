@@ -1,0 +1,13 @@
+diff --git a/docs/kotlin/add-kotlin.md b/docs/kotlin/add-kotlin.md
+index 5d26f6dd..ae060c6f 100644
+--- a/docs/kotlin/add-kotlin.md
++++ b/docs/kotlin/add-kotlin.md
+@@ -68,7 +68,7 @@ following examples:
+ ```toml
+ # gradle/libs.versions.toml
+ [versions]
+-kotlin = "2.4.10"
++kotlin = "2.5.0"
+ 
+ [plugins]
+ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

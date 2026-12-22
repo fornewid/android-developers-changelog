@@ -1,0 +1,21 @@
+diff --git a/docs/blog/authors/aurash-mahbod.md b/docs/blog/authors/aurash-mahbod.md
+index cf10a19f..7a5bb92c 100644
+--- a/docs/blog/authors/aurash-mahbod.md
++++ b/docs/blog/authors/aurash-mahbod.md
+@@ -11,12 +11,13 @@ source: md.txt
+ # Aurash Mahbod
+ 
+ VP and GM, Google Play Games
+-- 18 Nov 2026 18 Nov 2026 ![](https://developer.android.com/static/blog/assets/ABL_162_2000x1000_1_ce7dba8d2a_72W03.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++- ![](https://developer.android.com/static/blog/assets/ABL_162_2000x1000_1_ce7dba8d2a_72W03.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Elevating games: New large screens and foldables quality standards on Google Play](https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play.md.txt)
+ 
+-  [arrow_forward](https://developer.android.com/blog/posts/elevating-game-quality-foldables-large-screens-google-play.md.txt) To give these experiences to players and ensure your games shine across every screen size, Google Play is introducing new large screen quality requirements for games
+-  4 min read
++
++  To give these experiences to players and ensure your games shine across every screen size, Google Play is introducing new large screen quality requirements for games
++  November 18, 2026 4 min read
+   - [#Google Play](https://developer.android.com/blog/topics/google-play.md.txt)
+   - [#Android](https://developer.android.com/blog/topics/android.md.txt)
+   - [#Adaptive Games](https://developer.android.com/blog/topics/adaptive-games.md.txt)

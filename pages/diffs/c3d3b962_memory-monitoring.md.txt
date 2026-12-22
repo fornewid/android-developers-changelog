@@ -1,0 +1,29 @@
+diff --git a/docs/games/optimize/memory-monitoring.md b/docs/games/optimize/memory-monitoring.md
+index cfb52f4f..5c254db9 100644
+--- a/docs/games/optimize/memory-monitoring.md
++++ b/docs/games/optimize/memory-monitoring.md
+@@ -76,8 +76,10 @@ allocations that aren't immediately needed:
+ ### Kotlin
+ 
+ ```kotlin
+-class MainActivity : AppCompatActivity(), ComponentCallbacks2 {
++class MainActivity : AppCompatActivity() {
+     override fun onTrimMemory(level: Int) {
++        super.onTrimMemory(level)
++
+         if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
+             // Release memory related to UI elements, such as bitmap caches.
+         }
+@@ -92,9 +94,11 @@ class MainActivity : AppCompatActivity(), ComponentCallbacks2 {
+ ### Java
+ 
+ ```java
+-public class MainActivity extends AppCompatActivity implements ComponentCallbacks2 {
++public class MainActivity extends AppCompatActivity {
+     @Override
+     public void onTrimMemory(int level) {
++        super.onTrimMemory(level);
++
+         if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
+             // Release memory related to UI elements, such as bitmap caches.
+         }

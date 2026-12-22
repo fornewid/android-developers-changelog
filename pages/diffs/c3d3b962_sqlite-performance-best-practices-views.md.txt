@@ -1,0 +1,77 @@
+diff --git a/docs/topic/performance/views/sqlite-performance-best-practices-views.md b/docs/topic/performance/views/sqlite-performance-best-practices-views.md
+index 59b7ac33..2f6940c7 100644
+--- a/docs/topic/performance/views/sqlite-performance-best-practices-views.md
++++ b/docs/topic/performance/views/sqlite-performance-best-practices-views.md
+@@ -172,6 +172,72 @@ fills a `CursorWindow` on first movement, and in Android 17 (API level 37) and
+ lower also counts all matching rows in SQLite. Add `LIMIT` in SQL so SQLite
+ stops scanning after it produces those rows.
+ 
++### Analyze your database to inform the query planner
++
++Without index statistics, SQLite's query planner relies on generic heuristics to
++choose indexes and join orders. Gathering statistics gives the planner data
++about value distribution so it picks faster query plans when multiple indexes
++match a query.
++
++Run [`PRAGMA optimize`](https://www.sqlite.org/pragma.html#pragma_optimize) when closing a database connection, after initial
++bulk inserts or schema changes, and periodically for long-lived connections.
++`PRAGMA optimize` is a near no-op on mature databases and re-analyzes only
++unanalyzed indexes or tables whose row count changed by roughly 10x. For large
++in-place updates that change value distribution without a 10x size change, run
++`ANALYZE` directly. On Android 12 (API level 31) and higher, set
++`PRAGMA analysis_limit` before `PRAGMA optimize` or `ANALYZE` to bound work on
++SQLite 3.45 and lower, and run maintenance off latency-sensitive paths. SQLite
++3.46 and higher bounds `PRAGMA optimize` by default.
++
++For example, `LIMIT` lets SQLite stop early only when the chosen index already
++returns rows in `ORDER BY` order. With `idx_customer_time` on
++`(customer_id, created_at)` and `idx_customer_status` on
++`(customer_id, status, created_at)`, the following query matches both indexes:
++
++```sql
++SELECT id, total_cents
++FROM Orders
++WHERE customer_id = ? AND status < ?
++ORDER BY created_at DESC
++LIMIT 20;
++```
++
++Without statistics, SQLite can pick `idx_customer_status` because that index
++matches an extra filter column, sorting every matching order in a temporary
++B-tree before applying `LIMIT`:
++
++    QUERY PLAN
++    |--SEARCH Orders USING INDEX idx_customer_status (customer_id=? AND status<?)
++    `--USE TEMP B-TREE FOR ORDER BY
++
++After `PRAGMA optimize` records statistics, SQLite knows how selective each
++index prefix is, switches to `idx_customer_time`, and stops after `LIMIT` rows:
++
++    QUERY PLAN
++    `--SEARCH Orders USING INDEX idx_customer_time (customer_id=?)
++
++Check the query plan of hot queries, and assert in tests that
++`ORDER BY ... LIMIT` plans don't contain `USE TEMP B-TREE FOR ORDER BY`, even
++when the first line reports `SEARCH ... USING INDEX`. If a query still chooses a
++poor plan after collecting statistics, apply one of the following schema
++changes:
++
++- Make the index that matches `ORDER BY` [cover](https://www.sqlite.org/queryplanner.html#covidx) every column the query
++  filters on and returns, for example
++  `(customer_id, created_at, status, total_cents)`. Every secondary index
++  already includes an `INTEGER PRIMARY KEY` column such as `id`, so you don't
++  need to add it. With a covering index, SQLite prefers `idx_customer_time`
++  even without statistics, skips table lookups, and stops after `LIMIT` rows:
++
++      QUERY PLAN
++      `--SEARCH Orders USING COVERING INDEX idx_customer_time (customer_id=?)
++
++  Keep in mind the [storage and write costs of extra indexes](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#accelerate-queries): wider
++  covering indexes duplicate more column data and slow down writes that touch
++  any of those columns, so reserve them for hot reads.
++- Drop indexes the query doesn't need, or replace an index on a
++  low-selectivity column with a [partial index](https://www.sqlite.org/partialindex.html).
++
+ ### Read only the columns you need
+ 
+ Avoid selecting unneeded columns, which can

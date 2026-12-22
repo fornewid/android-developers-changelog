@@ -1,0 +1,21 @@
+diff --git a/docs/blog/authors/kristina-simakova.md b/docs/blog/authors/kristina-simakova.md
+index c7405b92..1cc50064 100644
+--- a/docs/blog/authors/kristina-simakova.md
++++ b/docs/blog/authors/kristina-simakova.md
+@@ -11,12 +11,13 @@ source: md.txt
+ # Kristina Simakova
+ 
+ Engineering Manager
+-- 19 Dec 2025 19 Dec 2025 ![](https://developer.android.com/static/blog/assets/Android_Evergreen_Hero_Banner_AI_Weband_App_Option_B_627622b909_Z20tTTu.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++- ![](https://developer.android.com/static/blog/assets/Android_Evergreen_Hero_Banner_AI_Weband_App_Option_B_627622b909_Z20tTTu.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Media3 1.9.0 - What's new](https://developer.android.com/blog/posts/media3-whats-new.md.txt)
+ 
+-  [arrow_forward](https://developer.android.com/blog/posts/media3-whats-new.md.txt) Media3 1.9.0 is out! Besides the usual bug fixes and performance improvements, the latest release also contains four new or largely rewritten modules.
+-  6 min read
++
++  Media3 1.9.0 is out! Besides the usual bug fixes and performance improvements, the latest release also contains four new or largely rewritten modules.
++  December 19, 2025 6 min read
+ Stay in the loop
+ 
+ 

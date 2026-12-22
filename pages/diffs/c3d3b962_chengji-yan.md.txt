@@ -1,0 +1,21 @@
+diff --git a/docs/blog/authors/chengji-yan.md b/docs/blog/authors/chengji-yan.md
+index 7b033c7c..c5eae8d2 100644
+--- a/docs/blog/authors/chengji-yan.md
++++ b/docs/blog/authors/chengji-yan.md
+@@ -11,12 +11,13 @@ source: md.txt
+ # Chengji Yan
+ 
+ Software Engineer
+-- 30 Oct 2025 30 Oct 2025 ![](https://developer.android.com/static/blog/assets/kakao_8769e675f9_Pq2bf.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++- ![](https://developer.android.com/static/blog/assets/kakao_8769e675f9_Pq2bf.webp) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [ML Kit's Prompt API: Unlock Custom On-Device Gemini Nano Experiences](https://developer.android.com/blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md.txt)
+ 
+-  [arrow_forward](https://developer.android.com/blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md.txt) AI is making it easier to create personalized app experiences that transform content into the right format for users. We previously enabled developers to integrate with Gemini Nano through ML Kit GenAI APIs tailored for specific use cases like summarization and image description.
+-  2 min read
++
++  AI is making it easier to create personalized app experiences that transform content into the right format for users. We previously enabled developers to integrate with Gemini Nano through ML Kit GenAI APIs tailored for specific use cases like summarization and image description.
++  October 30, 2025 2 min read
+ Stay in the loop
+ 
+ 
