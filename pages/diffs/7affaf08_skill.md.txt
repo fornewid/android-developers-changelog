@@ -1,0 +1,29 @@
+diff --git a/docs/agents/skills/device-ai/litert/litert-runtime/skill.md b/docs/agents/skills/device-ai/litert/litert-runtime/skill.md
+index 92aefdcc..e54b565f 100644
+--- a/docs/agents/skills/device-ai/litert/litert-runtime/skill.md
++++ b/docs/agents/skills/device-ai/litert/litert-runtime/skill.md
+@@ -52,6 +52,16 @@ dependencies {
+ }
+ ```
+ 
++For both runtimes, add a keep rule. Without it, an app built with R8 crashes
++where LiteRT should throw `LiteRtException`, and the CPU fallback of Step 3
++doesn't run. With Android Gradle plugin 9.3 or later, put the rule in
++`app/src/main/keepRules/rules.keep`. With an earlier version, put it in
++`app/proguard-rules.pro`, and make sure that `proguardFiles` in
++`app/build.gradle.kts` lists that file.
++
++    # LiteRT's native code finds these classes by name.
++    -keep class com.google.ai.edge.litert.* { *; }
++
+ Place bundled models at `app/src/main/assets/model.tflite` (AGP stores `.tflite`
+ files uncompressed by default). Deliver a model that exceeds the base APK size
+ limit through [Play for On-Device AI](https://developer.android.com/google/play/on-device-ai.md.txt) as an AI pack, or download it into
+@@ -439,6 +449,7 @@ Migration mandates that apply to every migrated app:
+ 
+ - \[ \] Is `minSdk` set to `24` or higher, and does `app/build.gradle.kts` add one runtime only: `com.google.android.gms:play-services-litert:17.0.0` with `kotlinx-coroutines-play-services` (Google Play services), or both `com.google.ai.edge.litert:litert:2.4.1` and `com.google.ai.edge.litert:litert-gpu:2.4.1` (bundled)?
+ - \[ \] On the Google Play services runtime, does every `CompiledModel.create` call get its `Environment` from `PlayServicesEnvironment`, with `setEnableGpu(true)`?
++- \[ \] Does the keep rules file of the release build have the rule from Step 1?
+ - \[ \] Are all legacy `org.tensorflow:tensorflow-lite*` dependencies and `org.tensorflow.lite.*` imports removed?
+ - \[ \] Do `CompiledModel.create`, `model.run`, and `close` all execute on the same single-thread background dispatcher?
+ - \[ \] Are `TensorBuffer` instances allocated once, reused across calls, and closed before `model.close`, including when `init` or warm-up throws?

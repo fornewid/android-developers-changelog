@@ -1,5 +1,196 @@
 [
   {
+    "date": "2026-12-23T15:09:36Z",
+    "commit_hash": "7affaf08",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/litert/litert-lm/skill\" target=\"_blank\">Build an Android app with the LiteRT-LM Kotlin API</a>",
+        "path": "agents/skills/device-ai/litert/litert-lm/skill.md",
+        "summary": "Added a crucial ProGuard/R8 keep rule for LiteRT-LM's native code reflection to prevent app crashes during response streaming in release builds, along with corresponding updates to the setup instructions and project checklist.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/litert/litert-runtime/skill\" target=\"_blank\">Build an Android app with the LiteRT CompiledModel API</a>",
+        "path": "agents/skills/device-ai/litert/litert-runtime/skill.md",
+        "summary": "Added a mandatory ProGuard/R8 keep rule (`-keep class com.google.ai.edge.litert.* { *; }`) to prevent app crashes caused by LiteRT's native code failing to find classes by name, along with instructions on where to place the rule depending on the Android Gradle Plugin version and a corresponding migration checklist item.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/jetpack-compose/migration/compose-m2-to-m3-migration/references/classify-m2-usage.py.rawcontent\" target=\"_blank\">Android Developers</a>",
+        "path": "agents/skills/jetpack-compose/migration/compose-m2-to-m3-migration/references/classify-m2-usage.py.rawcontent.md",
+        "summary": "Adds a new Python script reference tool (classify-m2-usage.py.rawcontent.md) designed to scan and triage Jetpack Compose Material 2 usage for migration to Material 3.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/jetpack-compose/migration/compose-m2-to-m3-migration/references/tier1-hybrid-and-theme-mismatch\" target=\"_blank\">Tier 1 migration guide: hybrid files, theme mismatches, and leaf swaps</a>",
+        "path": "agents/skills/jetpack-compose/migration/compose-m2-to-m3-migration/references/tier1-hybrid-and-theme-mismatch.md",
+        "summary": "This new documentation details Tier 1 Jetpack Compose migrations, covering silent theme mismatches, safe M2/M3 theme bridging, ContentAlpha replacements, 1:1 leaf component swaps, and ripple API updates.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/jetpack-compose/migration/compose-m2-to-m3-migration/references/tier2-pure-m2-tokens-and-components\" target=\"_blank\">Tier 2 migration guide: typography, colors, and component signatures</a>",
+        "path": "agents/skills/jetpack-compose/migration/compose-m2-to-m3-migration/references/tier2-pure-m2-tokens-and-components.md",
+        "summary": "This reference guide details Tier 2 Jetpack Compose Material 2 to Material 3 migration steps, covering typography token mappings, color role adjustments, and component signature shifts.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/jetpack-compose/migration/compose-m2-to-m3-migration/references/tier3-structural-and-custom-themes\" target=\"_blank\">Tier 3 migration guide: structural components and custom themes</a>",
+        "path": "agents/skills/jetpack-compose/migration/compose-m2-to-m3-migration/references/tier3-structural-and-custom-themes.md",
+        "summary": "This new documentation page provides detailed migration instructions for Tier 3 structural components, complex layouts, and custom theme definitions when moving from Jetpack Compose Material 2 to Material 3.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/jetpack-compose/migration/compose-m2-to-m3-migration/references/verification-and-summary\" target=\"_blank\">Verification, Gradle update, and reporting guide</a>",
+        "path": "agents/skills/jetpack-compose/migration/compose-m2-to-m3-migration/references/verification-and-summary.md",
+        "summary": "This new documentation page provides a step-by-step verification and summary checklist for completing Jetpack Compose Material 2 to Material 3 migrations, covering import policies, Gradle updates, build verification, and final reporting.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/jetpack-compose/migration/compose-m2-to-m3-migration/skill\" target=\"_blank\">Migrate Jetpack Compose from Material 2 to Material 3</a>",
+        "path": "agents/skills/jetpack-compose/migration/compose-m2-to-m3-migration/skill.md",
+        "summary": "Added a new documentation file detailing a structured, deterministic three-phase workflow for migrating Android Jetpack Compose modules from Material 2 to Material 3. This ensures correct adoption of Material 3 defaults while preserving explicit developer overrides and managing theme boundaries safely.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/background-work/services/alarms\" target=\"_blank\">Schedule alarms</a>",
+        "path": "develop/background-work/services/alarms.md",
+        "summary": "Updated the Google Play policy link and reference for the `SCHEDULE_EXACT_ALARM` permission to reflect the latest policy URL and documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_alarms.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/agdk/overview\" target=\"_blank\">Android Game Development Kit</a>",
+        "path": "games/agdk/overview.md",
+        "summary": "The AGDK documentation was updated to remove the Memory Advice API (Beta) section from the libraries list. This change is important for developers as it deprecates or removes the reference to this specific memory management tool from the main overview page, helping maintain accurate documentation for current SDK features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_overview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/games/optimize/overview\" target=\"_blank\">Android game optimization</a>",
+        "path": "games/optimize/overview.md",
+        "summary": "The documentation index link was added, and internal links were updated to reference the corresponding `.md.txt` files, improving navigation and structure for LLMs and documentation tooling.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_overview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/google/play/billing/billingchoice/ux-guidelines\" target=\"_blank\">UX Guidelines for developer-rendered choice screen</a>",
+        "path": "google/play/billing/billingchoice/ux-guidelines.md",
+        "summary": "The UX guidelines for alternative billing choices have been updated to include a new section on showing pricing and offers. It details requirements for displaying transparent pricing, specific payment method discounts, and clear subscription billing timelines. Additionally, minor text refinements and documentation index links were added.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_ux-guidelines.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/manifest/data-element\" target=\"_blank\"><data></a>",
+        "path": "guide/topics/manifest/data-element.md",
+        "summary": "Updated the documentation for the `<data>` manifest element by replacing absolute URLs with clean, relative local tag and attribute references (such as `<intent-filter>`, `scheme`, and `mimeType`) and removing unnecessary line breaks and HTML break tags.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_data-element.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/guide/topics/manifest/grant-uri-permission-element\" target=\"_blank\"><grant-uri-permission></a>",
+        "path": "guide/topics/manifest/grant-uri-permission-element.md",
+        "summary": "The changes in the \"grant-uri-permission-element.md\" documentation consist entirely of reformatting, whitespace adjustments, and HTML-to-Markdown artifact cleanups. Because no technical content, instructions, or API behaviors were added or modified, this update is categorized as trivial.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_grant-uri-permission-element.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/age-signals\" target=\"_blank\">Android Age Signals overview</a>",
+        "path": "identity/age-signals.md",
+        "summary": "The age-signals.md documentation has been updated to consolidate multi-account and regional availability details directly into the API responses section, and added a new 'Understand regional coverage' link under next steps to guide developers on supported countries and regions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_age-signals.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/age-signals/coverage\" target=\"_blank\">Understand regional coverage</a>",
+        "path": "identity/age-signals/coverage.md",
+        "summary": "Added documentation detailing regional availability and API behavior for the Android Age Signals API, outlining supported countries and exception handling for unsupported regions.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/age-signals/use-with-play\" target=\"_blank\">Use Android Age Signals with Play Age Signals</a>",
+        "path": "identity/age-signals/use-with-play.md",
+        "summary": "The documentation was updated to remove specific mentions of unsupported form factors (Wear OS, Android TV, and Android Auto) from the error propagation guidelines for Play Age Signals, replacing them with a generalized reference to unsupported form factors.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_use-with-play.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/sign-in/credential-manager-webview\" target=\"_blank\">Authenticate users with WebView</a>",
+        "path": "identity/sign-in/credential-manager-webview.md",
+        "summary": "Updated the Jetpack Credential Manager dependency versions from beta (1.6.0-beta02) to the stable 1.6.0 release in the WebView integration documentation. This ensures developers use the stable API version in their implementations.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_credential-manager-webview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/implement/assistant\" target=\"_blank\">Google Assistant and media apps</a>",
+        "path": "media/implement/assistant.md",
+        "summary": "Updated documentation links in the assistant implementation guide. This includes correcting the URL for working with media sessions and replacing a deprecated Google Search documentation link with the current watch-actions specification link to ensure developers have accurate reference materials.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_assistant.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/ui/compose-material3\" target=\"_blank\">Material3 Compose</a>",
+        "path": "media/media3/ui/compose-material3.md",
+        "summary": "Updated the reference links and description for the `ErrorText` composable in the Compose Material3 documentation. The change corrects the documentation link for `DefaultErrorMessageProvider` and introduces a direct link to the `rememberDefaultErrorMessageProvider` composable, helping developers easily find the relevant API references.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_compose-material3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview/compose-screenshot-testing-release-notes\" target=\"_blank\">Compose Preview Screenshot Testing Release Notes</a>",
+        "path": "studio/preview/compose-screenshot-testing-release-notes.md",
+        "summary": "Added release notes for versions 0.0.1-alpha18 and 0.0.1-alpha17 of Compose Preview Screenshot Testing. These updates introduce preview rendering alignment with Android Studio, stricter `@Preview` validation, expanded TV and RTL support, discontinuation of the standalone Gradle plugin in favor of AGP test suites, layoutlib callback execution prior to captures, and various performance and stability improvements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_compose-screenshot-testing-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases/fixed-bugs/emulator/37\" target=\"_blank\">Android Emulator 37 Closed Issues</a>",
+        "path": "studio/releases/fixed-bugs/emulator/37.md",
+        "summary": "Added documentation for Android Emulator 37.4.5 Canary, noting minor fixes and improvements. This matters for tracking incremental canary releases and updates for the emulator.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_37.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/sqlite-performance-best-practices\" target=\"_blank\">Best practices for SQLite performance</a>",
+        "path": "topic/performance/sqlite-performance-best-practices.md",
+        "summary": "Updated the SQLite performance best practices guide with new architectural diagrams illustrating WAL concurrency and temporary B-tree scans, clarified recommendations on SQLiteRawStatement usage and transaction handling, refined explanations of indexes and unique constraints, and improved code snippets for batch insertions and conflict resolution.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_sqlite-performance-best-practices.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/views/sqlite-performance-best-practices-views\" target=\"_blank\">Best practices for SQLite performance (Views)</a>",
+        "path": "topic/performance/views/sqlite-performance-best-practices-views.md",
+        "summary": "Updated the SQLite performance best practices documentation to include new architectural diagrams, important warnings about database synchronous modes and rollback journals, improved code examples using explicit column names and types in SQL insertions, guidance on `CREATE UNIQUE INDEX` versus inline constraints, and revised threading recommendations for serializing writes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/7affaf08_sqlite-performance-best-practices-views.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-22T15:09:09Z",
     "commit_hash": "c3d3b962",
     "entries": [

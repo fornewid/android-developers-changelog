@@ -1,0 +1,13 @@
+diff --git a/docs/media/media3/ui/compose-material3.md b/docs/media/media3/ui/compose-material3.md
+index 398dd5c6..63ef57b7 100644
+--- a/docs/media/media3/ui/compose-material3.md
++++ b/docs/media/media3/ui/compose-material3.md
+@@ -130,7 +130,7 @@ in your app:
+ | [`ProgressSlider`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/indicator/ProgressSlider.composable.md.txt) | A slider that shows playback progress and allows the user to seek, with built-in scrubbing mode (`ExoPlayer` and `CompositionPlayer`) and smoothed livestream support. |
+ | [`LinearProgressIndicator`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/indicator/LinearProgressIndicator.composable.md.txt) | A non-interactive linear progress bar that shows playback progress. |
+ | [`BufferingIndicator`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/indicator/BufferingIndicator.composable.md.txt) | A progress indicator that's shown while the player is buffering. |
+-| [`ErrorText`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/text/ErrorText.composable.md.txt) | A text composable that displays playback errors, using [`DefaultErrorMessageProvider`](https://developer.android.com/media/media3/ui/via%20%5B%60rememberDefaultErrorMessageProvider%60%5D) by default. |
++| [`ErrorText`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/text/ErrorText.composable.md.txt) | A text composable that displays playback errors, using [`DefaultErrorMessageProvider`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/text/DefaultErrorMessageProvider.md.txt) (via [`rememberDefaultErrorMessageProvider`](https://developer.android.com/reference/kotlin/androidx/media3/ui/compose/material3/text/rememberDefaultErrorMessageProvider.composable.md.txt)) by default. |
+ 
+ *This is not an exhaustive list. Refer to the library's API reference for all
+ available components.*

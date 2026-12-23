@@ -1,0 +1,181 @@
+diff --git a/docs/guide/topics/manifest/data-element.md b/docs/guide/topics/manifest/data-element.md
+index 965c8c6f..9747b3ad 100644
+--- a/docs/guide/topics/manifest/data-element.md
++++ b/docs/guide/topics/manifest/data-element.md
+@@ -6,7 +6,7 @@ source: md.txt
+ 
+ syntax:
+ :   If the data tag is the immediate child of an
+-    `https://developer.android.com/guide/topics/manifest/intent-filter-element`:
++    `<intent-filter>`:
+ 
+ 
+     ```xml
+@@ -25,7 +25,7 @@ syntax:
+ 
+ 
+     If the data tag is the immediate child of a
+-    `https://developer.android.com/guide/topics/manifest/uri-relative-filter-group-element`:
++    `<uri-relative-filter-group>`:
+ 
+ 
+     ```xml
+@@ -49,13 +49,13 @@ syntax:
+ 
+ contained in:
+ :
+-    `https://developer.android.com/guide/topics/manifest/intent-filter-element`
++    `<intent-filter>`
+ 
+-    `https://developer.android.com/guide/topics/manifest/uri-relative-filter-group-element`
++    `<uri-relative-filter-group>`
+ 
+ description:
+ :   Adds a data specification to an intent filter. The specification is
+-    a data type, using the `https://developer.android.com/guide/topics/manifest/data-element#mime`
++    a data type, using the `mimeType`
+     attribute, a URI, or both a data type and a URI. A URI is specified by separate
+     attributes for each of its parts:
+ 
+@@ -65,12 +65,12 @@ description:
+ 
+     These attributes that specify the URI format are optional, but also mutually dependent:
+ 
+-    - If a `https://developer.android.com/guide/topics/manifest/data-element#scheme` isn't specified for the intent filter, all the other URI attributes are ignored.
+-    - If a `https://developer.android.com/guide/topics/manifest/data-element#host` isn't specified for the filter, the `port` attribute and all the path attributes are ignored.
++    - If a `scheme` isn't specified for the intent filter, all the other URI attributes are ignored.
++    - If a `host` isn't specified for the filter, the `port` attribute and all the path attributes are ignored.
+ 
+ 
+     All the `<data>` elements contained within the same
+-    `https://developer.android.com/guide/topics/manifest/intent-filter-element` element contribute to
++    `<intent-filter>` element contribute to
+     the same filter. So, for example, the following filter specification:
+ 
+ 
+@@ -99,7 +99,7 @@ description:
+ 
+ 
+     You can place any number of `<data>` elements inside an
+-    `https://developer.android.com/guide/topics/manifest/intent-filter-element` to give it multiple data
++    `<intent-filter>` to give it multiple data
+     options. None of its attributes have default values.
+ 
+ 
+@@ -107,7 +107,7 @@ description:
+     are matched against filters, see
+     [Intents and
+     Intent Filters](https://developer.android.com/guide/components/intents-filters) and the
+-    [Intent filters](https://developer.android.com/guide/topics/manifest/manifest-intro#ifs)
++    [Intent filters](https://developer.android.com/guide/topics/manifest/manifest-intro.md.txt#ifs)
+     section in the manifest file overview.
+ 
+ attributes:
+@@ -123,7 +123,7 @@ attributes:
+         `http` rather than `http:`.
+ 
+ 
+-        If the filter has a data type set (using the `https://developer.android.com/guide/topics/manifest/data-element#mime`
++        If the filter has a data type set (using the `mimeType`
+         attribute) but no scheme, the `content:` and `file:` schemes are
+         assumed.
+ 
+@@ -137,7 +137,7 @@ attributes:
+ 
+ 
+         The host part of a URI authority. This attribute is meaningless
+-        unless a `https://developer.android.com/guide/topics/manifest/data-element#scheme` attribute
++        unless a `scheme` attribute
+         is also specified for the filter. To match multiple subdomains, use an asterisk (`*`) to
+         match zero or more characters in the host. For example, the host `*.google.com` matches
+         `www.google.com`, `.google.com`, and `developer.google.com`.
+@@ -152,8 +152,8 @@ attributes:
+ 
+     `android:port`
+     :   The port part of a URI authority. This attribute is meaningful only
+-        if the `https://developer.android.com/guide/topics/manifest/data-element#scheme` and
+-        `https://developer.android.com/guide/topics/manifest/data-element#host` attributes are also specified for
++        if the `scheme` and
++        `host` attributes are also specified for
+         the filter.
+ 
+     `android:path`
+@@ -165,15 +165,13 @@ attributes:
+     `android:pathPattern`
+ 
+     `android:pathAdvancedPattern`
++
+     :   The path part of a URI, which must begin with a `/`.
+         The `path` attribute specifies a complete
+         path that is matched against the complete path in an `Intent` object. The
+         `pathPrefix` attribute specifies a partial path that is matched against
+         only the initial part of the path in the `Intent` object.
+ 
+-        <br />
+-
+-
+         The
+         `pathSuffix` attribute is matched exactly against the ending part of the path in the
+         `Intent` object, and this attribute doesn't have to begin with the `/` character.
+@@ -186,7 +184,6 @@ attributes:
+         - An asterisk (`*`) matches a sequence of zero to many occurrences of the immediately preceding character. For example, `a*` matches "a" and "aa", but doesn't match an empty string.
+         - A period followed by an asterisk (`.*`) matches any sequence of zero or more characters. For example, `.*` matches an empty string, and `b.*` matches "b", "bc", and "bcd".
+ 
+-
+         **Important Considerations for `pathPattern`:**
+ 
+         - **No Backtracking:** Android's pattern matcher evaluates strings in a single forward pass without backtracking. If a wildcard consumes characters that are needed later in the pattern, the match will fail.
+@@ -201,9 +198,6 @@ attributes:
+           - If you intend to match a prefix, it is safer and more efficient to use `android:pathPrefix` instead of ending a `pathPattern` with `.*`.
+ 
+ 
+-        <br />
+-
+-
+         The `pathAdvancedPattern` attribute specifies a complete path, which is matched against the
+         complete path of the `Intent` object and supports the following regex-like patterns:
+ 
+@@ -217,8 +211,6 @@ attributes:
+         The `pathAdvancedPattern` matcher is an evaluation implementation in which matching
+         is done against the pattern in real time with no backtracking support.
+ 
+-        <br />
+-
+ 
+         Because `\` is used as an escape character when the string is read
+         from XML, before it is parsed as a pattern, you need to double-escape.
+@@ -228,16 +220,15 @@ attributes:
+ 
+ 
+         For more information about these five types of patterns, see the descriptions of
+-        `https://developer.android.com/reference/android/os/PatternMatcher#PATTERN_LITERAL`,
+-        `https://developer.android.com/reference/android/os/PatternMatcher#PATTERN_PREFIX`,
+-        `https://developer.android.com/reference/android/os/PatternMatcher#PATTERN_SIMPLE_GLOB`,
+-        `https://developer.android.com/reference/android/os/PatternMatcher#PATTERN_SUFFIX`, and
+-        `https://developer.android.com/reference/android/os/PatternMatcher#PATTERN_ADVANCED_GLOB` in the
+-        `https://developer.android.com/reference/android/os/PatternMatcher` class.
+-
++        `PATTERN_LITERAL`,
++        `PATTERN_PREFIX`,
++        `PATTERN_SIMPLE_GLOB`,
++        `PATTERN_SUFFIX`, and
++        `PATTERN_ADVANCED_GLOB` in the
++        `PatternMatcher` class.
+ 
+         These attributes are meaningful only if the
+-        `https://developer.android.com/guide/topics/manifest/data-element#scheme` and `https://developer.android.com/guide/topics/manifest/data-element#host`
++        `scheme` and `host`
+         attributes are also specified for the filter.
+ 
+         `pathSuffix` and `pathAdvancedPattern` were introduced in API level 31.
+@@ -305,6 +296,6 @@ introduced in:
+ :   API level 1
+ 
+ see also:
+-:   `https://developer.android.com/guide/topics/manifest/action-element`
++:   `<action>`
+ 
+-    `https://developer.android.com/guide/topics/manifest/category-element`
+\ No newline at end of file
++    `<category>`
+\ No newline at end of file

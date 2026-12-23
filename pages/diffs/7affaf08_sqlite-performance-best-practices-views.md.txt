@@ -1,0 +1,292 @@
+diff --git a/docs/topic/performance/views/sqlite-performance-best-practices-views.md b/docs/topic/performance/views/sqlite-performance-best-practices-views.md
+index 2f6940c7..c7567077 100644
+--- a/docs/topic/performance/views/sqlite-performance-best-practices-views.md
++++ b/docs/topic/performance/views/sqlite-performance-best-practices-views.md
+@@ -41,6 +41,11 @@ higher, enabling WAL through the framework or Room opens a connection pool and
+ applies the WAL synchronous mode (`NORMAL` in AOSP) without manual
+ configuration. For more information, see [Enable Write-Ahead Logging](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#enable-write-ahead).
+ 
++> [!CAUTION]
++> **Caution:** Don't set `synchronous` to `NORMAL` on a database that doesn't use WAL. Rollback journal databases require `FULL` to avoid corruption after a power loss or system crash.
++
++![Rollback journal serializes readers and writers, whereas WAL runs them concurrently.](https://developer.android.com/static/topic/performance/images/sqlite-wal-vs-rollback.svg) **Figure 1.** Rollback journal and WAL concurrency.
++
+ For example, enable WAL in the constructor of your `SQLiteOpenHelper` subclass
+ so that it applies before the database opens:
+ 
+@@ -203,8 +208,9 @@ LIMIT 20;
+ ```
+ 
+ Without statistics, SQLite can pick `idx_customer_status` because that index
+-matches an extra filter column, sorting every matching order in a temporary
+-B-tree before applying `LIMIT`:
++matches an extra filter column. Timestamps aren't ordered across status values,
++so SQLite can't stop early and scans every matching index entry to maintain a
++`LIMIT`-sized temporary B-tree:
+ 
+     QUERY PLAN
+     |--SEARCH Orders USING INDEX idx_customer_status (customer_id=? AND status<?)
+@@ -216,6 +222,8 @@ index prefix is, switches to `idx_customer_time`, and stops after `LIMIT` rows:
+     QUERY PLAN
+     `--SEARCH Orders USING INDEX idx_customer_time (customer_id=?)
+ 
++![Scanning every matching entry to maintain a bounded 20-row temporary B-tree versus stopping at LIMIT 20 on a time-ordered index.](https://developer.android.com/static/topic/performance/images/sqlite-temp-btree-vs-index.svg) **Figure 2.** Bounded top-N temporary B-tree scan versus ordered index scan.
++
+ Check the query plan of hot queries, and assert in tests that
+ `ORDER BY ... LIMIT` plans don't contain `USE TEMP B-TREE FOR ORDER BY`, even
+ when the first line reports `SEARCH ... USING INDEX`. If a query still chooses a
+@@ -485,7 +493,8 @@ On Android 15 (API level 35) and higher, use [`createRawStatement`](https://deve
+ an active transaction such as [`beginTransactionReadOnly`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransactionReadOnly()) to get a
+ [`SQLiteRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement.md.txt). Prefer `SQLiteRawStatement` for both single-value
+ lookups and multi-row or multi-column hot reads. A `SQLiteRawStatement` steps
+-rows and reads columns directly from SQLite without `CursorWindow` buffering.
++rows and reads columns directly from SQLite without `CursorWindow` buffering,
++and lets you stop stepping after the rows you need without scanning the rest.
+ Parameter indices in bind calls start at 1, whereas column indices in column
+ getter calls start at 0.
+ 
+@@ -495,7 +504,7 @@ getter calls start at 0.
+ db.beginTransactionReadOnly()
+ try {
+     db.createRawStatement(
+-        "SELECT name FROM Customers WHERE city = ? LIMIT 100"
++        "SELECT name FROM Customers WHERE city = ?"
+     ).use { stmt ->
+         stmt.bindText(1, city)
+         while (stmt.step()) {
+@@ -503,7 +512,6 @@ try {
+             // Process name
+         }
+     }
+-    db.setTransactionSuccessful()
+ } finally {
+     db.endTransaction()
+ }
+@@ -514,13 +522,12 @@ try {
+ ```java
+ db.beginTransactionReadOnly();
+ try (SQLiteRawStatement stmt = db.createRawStatement(
+-    "SELECT name FROM Customers WHERE city = ? LIMIT 100")) {
++    "SELECT name FROM Customers WHERE city = ?")) {
+   stmt.bindText(1, city);
+   while (stmt.step()) {
+     String name = stmt.getColumnText(0);
+     // Process name
+   }
+-  db.setTransactionSuccessful();
+ } finally {
+   db.endTransaction();
+ }
+@@ -668,7 +675,7 @@ code:
+ 
+ - `COUNT`: counts how many rows are in a column.
+ - `SUM`: adds all numerical values in a column.
+-- `MIN` or `MAX`: determines the lowest or highest value. Works for numeric columns, `DATE` types, and text types.
++- `MIN` or `MAX`: determines the lowest or highest value for numeric and text columns. SQLite has no built-in `DATE` storage class, so dates sort chronologically only when stored as ISO-8601 text or numeric timestamps.
+ - `AVG`: finds the average numerical value.
+ - `GROUP_CONCAT`: concatenates strings with an optional separator.
+ 
+@@ -760,9 +767,7 @@ that city:
+ ### Kotlin
+ 
+ ```kotlin
+-// This is not the most efficient way of doing this.
+-// See the following example for a better approach.
+-
++// Avoid: runs two queries and copies intermediate results through app code.
+ db.rawQuery("""
+     SELECT city
+     FROM Customers
+@@ -791,9 +796,7 @@ db.rawQuery("""
+ ### Java
+ 
+ ```java
+-// This is not the most efficient way of doing this.
+-// See the following example for a better approach.
+-
++// Avoid: runs two queries and copies intermediate results through app code.
+ try (Cursor cursor = db.rawQuery("""
+     SELECT city
+     FROM Customers
+@@ -816,8 +819,8 @@ try (Cursor cursor = db.rawQuery("""
+ }
+ ```
+ 
+-To get the result in half the time of the previous example, use a single SQL
+-query with nested statements:
++To avoid the extra round trip and let SQLite optimize the whole lookup, use a
++single SQL query with nested statements:
+ 
+ ### Kotlin
+ 
+@@ -863,9 +866,8 @@ try (Cursor cursor = db.rawQuery("""
+ 
+ ### Check uniqueness in SQL
+ 
+-If a row must not be inserted unless a particular column value is unique in the
+-table, then it might be more efficient to enforce that uniqueness as a column
+-constraint.
++If a column value must be unique in the table, enforce that uniqueness in SQL
++instead of running a separate lookup in app code.
+ 
+ In the following example, one query is run to validate the row to be
+ inserted and another to insert:
+@@ -889,9 +891,9 @@ db.rawQuery(
+     }
+ }
+ db.execSQL(
+-    "INSERT INTO Customers VALUES (?, ?, ?)",
++    "INSERT INTO Customers (id, name, username) VALUES (?, ?, ?)",
+     arrayOf(
+-        customer.id.toString(),
++        customer.id,
+         customer.name,
+         customer.username
+     )
+@@ -914,32 +916,30 @@ try (Cursor cursor = db.rawQuery("""
+   }
+ }
+ db.execSQL(
+-    "INSERT INTO Customers VALUES (?, ?, ?)",
+-    new String[] {
+-      String.valueOf(customer.id),
++    "INSERT INTO Customers (id, name, username) VALUES (?, ?, ?)",
++    new Object[] {
++      customer.id,
+       customer.name,
+       customer.username,
+     });
+ ```
+ 
+-Instead of checking the unique constraint in Kotlin or Java, you can check it in
+-SQL when you define the table:
++Instead of checking uniqueness in Kotlin or Java, enforce it in SQL with a
++unique index:
+ 
+ ```sql
+ CREATE TABLE Customers(
+   id INTEGER PRIMARY KEY,
+   name TEXT,
+-  username TEXT UNIQUE
++  username TEXT
+ );
+-```
+-
+-SQLite does the same as the following:
+-
+-```sql
+-CREATE TABLE Customers(...);
+ CREATE UNIQUE INDEX CustomersUsername ON Customers(username);
+ ```
+ 
++Prefer `CREATE UNIQUE INDEX` over an inline table `UNIQUE` constraint when a
++schema might evolve, because you can drop and recreate an index without
++rebuilding the table.
++
+ > [!NOTE]
+ > **Note:** An index table is created for `username`, which uses extra storage. For more information about querying an index table, see [Accelerate queries with indexes](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#accelerate-queries).
+ 
+@@ -950,10 +950,11 @@ Now you can insert a row and let SQLite check the constraint:
+ ```kotlin
+ try {
+     db.execSQL(
+-        "INSERT INTO Customers VALUES (?, ?, ?)",
+-        arrayOf(customer.id.toString(), customer.name, customer.username)
++        "INSERT INTO Customers (id, name, username) VALUES (?, ?, ?)",
++        arrayOf(customer.id, customer.name, customer.username)
+     )
+-} catch(e: SQLiteConstraintException) {
++} catch (e: SQLiteConstraintException) {
++    // Fires for any constraint violation on Customers, not only username.
+     throw AddCustomerException(customer, e)
+ }
+ ```
+@@ -963,29 +964,38 @@ try {
+ ```java
+ try {
+   db.execSQL(
+-      "INSERT INTO Customers VALUES (?, ?, ?)",
+-      new String[] {
+-        String.valueOf(customer.id),
++      "INSERT INTO Customers (id, name, username) VALUES (?, ?, ?)",
++      new Object[] {
++        customer.id,
+         customer.name,
+         customer.username,
+       });
+ } catch (SQLiteConstraintException e) {
++  // Fires for any constraint violation on Customers, not only username.
+   throw new AddCustomerException(customer, e);
+ }
+ ```
+ 
++On Android 11 (API level 30) and higher, you can skip duplicate usernames
++without exception-driven control flow by appending
++`ON CONFLICT(username) DO NOTHING` to the `INSERT` statement.
++
+ > [!NOTE]
+ > **Note:** If you define [`INTEGER PRIMARY KEY`](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#consider-integer), then a unique constraint applies to that column and doesn't use an extra index table.
+ 
+ SQLite supports unique indexes with multiple columns:
+ 
+ ```sql
+-CREATE TABLE table(...);
+-CREATE UNIQUE INDEX unique_table ON table(column1, column2, ...);
++CREATE TABLE Accounts(
++  id INTEGER PRIMARY KEY,
++  org_id INTEGER,
++  email TEXT
++);
++CREATE UNIQUE INDEX unique_account_email ON Accounts(org_id, email);
+ ```
+ 
+ SQLite validates constraints faster and with less overhead than Kotlin or Java
+-code. It is a best practice to use SQLite rather than app code.
++code. Enforce uniqueness in SQLite rather than app code.
+ 
+ ### Batch multiple insertions in a single transaction
+ 
+@@ -1000,8 +1010,8 @@ db.beginTransaction()
+ try {
+     customers.forEach { customer ->
+         db.execSQL(
+-            "INSERT INTO Customers VALUES (?, ?, ?)",
+-            arrayOf(customer.id.toString(), customer.name, "customerValue")
++            "INSERT INTO Customers (id, name, city) VALUES (?, ?, ?)",
++            arrayOf(customer.id, customer.name, customer.city)
+         )
+     }
+     db.setTransactionSuccessful()
+@@ -1017,11 +1027,11 @@ db.beginTransaction();
+ try {
+   for (Customer customer : customers) {
+     db.execSQL(
+-        "INSERT INTO Customers VALUES (?, ?, ?)",
+-        new String[] {
+-          String.valueOf(customer.id),
++        "INSERT INTO Customers (id, name, city) VALUES (?, ?, ?)",
++        new Object[] {
++          customer.id,
+           customer.name,
+-          "customerValue"
++          customer.city
+         });
+   }
+   db.setTransactionSuccessful();
+@@ -1037,6 +1047,7 @@ unbatched writes still acquire and release write locks per statement, write
+ separate WAL frames, trigger periodic checkpoint `fsync` calls, and leave
+ partial updates if your app stops unexpectedly. Batching pays the commit cost
+ once, which can make a batch of writes an order of magnitude or more faster.
++![Ten writes sharing one lock and commit inside a transaction versus 10 separate autocommit lock-and-commit barriers.](https://developer.android.com/static/topic/performance/images/sqlite-batched-vs-autocommit.svg) **Figure 3.** Batched transaction versus autocommit writes.
+ 
+ Keep non-database work out of the transaction. Don't hold an open write
+ transaction across blocking file I/O such as `File.delete`, network requests,
+@@ -1063,7 +1074,7 @@ pass queries active rows and deletes unreferenced files without racing an
+ in-flight writer.
+ 
+ > [!NOTE]
+-> **Note:** Only one write transaction can occur at a time. Use `MoreExecutors.newSequentialExecutor(Executor)` to serialize writes, and prefer [`beginTransaction`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransaction()) over `beginTransactionNonExclusive` unless WAL mode is enabled. In rollback-journal mode on Android 17 (API level 37) and lower, a `SQLITE_BUSY` failure on commit after `beginTransactionNonExclusive` can leave the connection in an open transaction, whereas both methods behave identically in WAL mode. On Android 15 (API level 35) and higher, use [`beginTransactionReadOnly`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransactionReadOnly()) for read-only transactions that need snapshot consistency across multiple queries, because it runs concurrently with other read-only transactions and with WAL writes.
++> **Note:** Only one write transaction can occur at a time. Serialize writes on a single-threaded dispatcher such as `Dispatchers.IO.limitedParallelism(1)` or `Executors.newSingleThreadExecutor()`, and prefer [`beginTransaction`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransaction()) over `beginTransactionNonExclusive` unless WAL mode is enabled. In rollback-journal mode on Android 17 (API level 37) and lower, a `SQLITE_BUSY` failure on commit after `beginTransactionNonExclusive` can leave the connection in an open transaction, whereas both methods behave identically in WAL mode. On Android 15 (API level 35) and higher, use [`beginTransactionReadOnly`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransactionReadOnly()) for read-only transactions that need snapshot consistency across multiple queries, because it runs concurrently with other read-only transactions and with WAL writes.
+ 
+ ## Recommended for you
+ 

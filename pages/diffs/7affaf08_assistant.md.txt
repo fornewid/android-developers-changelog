@@ -1,0 +1,24 @@
+diff --git a/docs/media/implement/assistant.md b/docs/media/implement/assistant.md
+index da8b56a9..1adb4ae6 100644
+--- a/docs/media/implement/assistant.md
++++ b/docs/media/implement/assistant.md
+@@ -334,8 +334,8 @@ test your implementation:
+ 
+ The Assistant handles errors from a media session when they occur, and reports
+ them to users. Be sure that your media session updates the transport state and
+-error code in its `PlaybackState` correctly, as described in [Working with a
+-media session](https://developer.android.com/media/implement/assistant/working-with-a-media-session#errors). The Assistant
++error code in its `PlaybackState` correctly, as described in [Using a
++media session](https://developer.android.com/media/legacy/mediasession#errors). The Assistant
+ recognizes all the error codes returned by
+ [`getErrorCode()`](https://developer.android.com/reference/android/support/v4/media/session/PlaybackStateCompat.md.txt#getErrorCode()).
+ 
+@@ -366,7 +366,7 @@ intent with a [deep link](https://developer.android.com/training/app-links.md.tx
+ 
+ The intent and its deep link can come from different sources:
+ 
+-- When the Assistant is starting a mobile app, it can use Google search to retrieve marked up content that supplies a [watch action](https://developers.google.com/search/docs/data-types/tv-movies#watch-actions) with a link.
++- When the Assistant is starting a mobile app, it can use Google search to retrieve marked up content that supplies a [watch action](https://developers.google.com/actions/media/reference/data-specification/watch-actions-common-specification) with a link.
+ - When Assistant is starting a TV app, your app should include a [TV Search Provider](https://developer.android.com/training/tv/discovery/searchable.md.txt) to expose URIs for media content. The Assistant sends a query to the content provider which should return an intent containing a URI for the deep link and an optional action. If the query returns an action in the intent, the Assistant sends that action and the URI back to the your app. If the provider did not specify an action, Assistant will add `ACTION_VIEW` to the Intent.
+ 
+ The Assistant adds the extra `EXTRA_START_PLAYBACK` with value `true`

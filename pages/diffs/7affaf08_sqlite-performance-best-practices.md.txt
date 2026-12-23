@@ -1,0 +1,370 @@
+diff --git a/docs/topic/performance/sqlite-performance-best-practices.md b/docs/topic/performance/sqlite-performance-best-practices.md
+index e2f5f701..61a352e3 100644
+--- a/docs/topic/performance/sqlite-performance-best-practices.md
++++ b/docs/topic/performance/sqlite-performance-best-practices.md
+@@ -40,6 +40,7 @@ performance in SQLite.
+ 
+ SQLite implements mutations by appending them to a log, which it occasionally
+ compacts into the database. This is called [Write-Ahead Logging (WAL)](https://www.sqlite.org/wal.html).
++![Rollback journal serializes readers and writers, whereas WAL runs them concurrently.](https://developer.android.com/static/topic/performance/images/sqlite-wal-vs-rollback.svg) **Figure 1.** Rollback journal and WAL concurrency.
+ 
+ [Enable WAL](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#enableWriteAheadLogging()) unless you are using [`ATTACH DATABASE`](https://www.sqlite.org/lang_attach.html).
+ 
+@@ -80,11 +81,11 @@ When you enable WAL through the framework or Room, Android opens a pool of
+ connections so that reads can run concurrently with a write, and on Android 9
+ (API level 28) and higher it applies the WAL [synchronous mode](https://sqlite.org/pragma.html#pragma_synchronous) (`NORMAL` in
+ AOSP). In `FULL` mode, every commit issues an `fsync` to help ensure that data
+-reaches disk, which slows down commits. With WAL, `NORMAL` skips per-commit
+-`fsync` calls and still protects the database from corruption. If your app
+-crashes, committed data still reaches disk. If a device loses power or hits a
+-kernel panic, the most recent uncheckpointed commits might be lost, although the
+-database stays intact.
++reaches persistent storage, which slows down commits. With WAL, `NORMAL` skips
++per-commit `fsync` calls and still protects the database from corruption. If
++your app crashes, committed data still reaches persistent storage. If a device
++loses power or hits a kernel panic, the most recent uncheckpointed commits might
++be lost, although the database stays intact.
+ 
+ You don't need to configure synchronous mode manually when you enable WAL
+ through the framework or Room. If you run `PRAGMA journal_mode=WAL` yourself,
+@@ -210,7 +211,7 @@ when you're done.
+ 
+ To close idle databases safely, follow these guidelines:
+ 
+-- Room can close an idle database for you with [`setAutoCloseTimeout`](https://developer.android.com/reference/androidx/room/RoomDatabase.Builder.md.txt#setAutoCloseTimeout(kotlin.Long,java.util.concurrent.TimeUnit)), which is an experimental API. Room reopens the database on the next access and runs your `onOpen` callback again, so put any connection configuration there. Don't combine `setAutoCloseTimeout` with [`enableMultiInstanceInvalidation`](https://developer.android.com/reference/androidx/room/RoomDatabase.Builder.md.txt#enableMultiInstanceInvalidation()), because Room's auto-close callback runs a database operation that can fail with `SQLiteDatabaseLockedException` (`SQLITE_BUSY`) if another write is active.
++- Room can close an idle database for you with [`setAutoCloseTimeout`](https://developer.android.com/reference/androidx/room/RoomDatabase.Builder.md.txt#setAutoCloseTimeout(kotlin.Long,java.util.concurrent.TimeUnit)), which is an experimental API. Room reopens the database on the next access and runs your `onOpen` callback again, so put any connection configuration there. In Room 2.x, don't combine `setAutoCloseTimeout` with [`enableMultiInstanceInvalidation`](https://developer.android.com/reference/androidx/room/RoomDatabase.Builder.md.txt#enableMultiInstanceInvalidation()), because Room's auto-close callback runs a database operation that can fail with `SQLiteDatabaseLockedException` (`SQLITE_BUSY`) if another write is active.
+ - Avoid the `setIdleConnectionTimeout` methods of `SQLiteOpenHelper` and `SQLiteDatabase.OpenParams.Builder`. They're deprecated in Android 10 (API level 29) because they close connections without restoring settings that you applied with `PRAGMA` statements.
+ - Don't close a database that you query every few seconds. A timeout that's shorter than the gap between your queries makes the database close and reopen repeatedly, which discards its page cache and statement cache every time and makes the next query slower.
+ 
+@@ -352,25 +353,26 @@ specified in the query:
+ CREATE INDEX city_name_index ON Customers(city, name);
+ ```
+ 
+-However, if you only have an index on `city`, the outside ordering is still
+-accelerated, while the inside ordering requires a linear scan.
++However, if you only have an index on `city`, SQLite uses the index to filter
++`city`, whereas sorting by `name` still requires a temporary B-tree sort.
+ 
+-This also works with prefix inquiries. For example, an index
+-`ON Customers (city, name)` also accelerates filtering, ordering, and grouping
+-by `city`, since the index table for a multi-column index is ordered by the
+-given indexes in the given order.
++An index on `Customers (city, name)` also accelerates prefix queries that
++filter, order, or group by `city` alone, so you can drop a separate index on
++`(city)`. However, that index doesn't accelerate queries that filter only on
++`name`.
+ 
+ ### Consider `WITHOUT ROWID`
+ 
+ By default, SQLite creates a `rowid` column for your table, where `rowid` is an
+-implicit `INTEGER PRIMARY KEY AUTOINCREMENT`. If you already have a column that
+-is `INTEGER PRIMARY KEY`, then this column becomes an alias of `rowid`.
++implicit `INTEGER PRIMARY KEY` (not `AUTOINCREMENT`, which adds overhead and is
++rarely needed). If you already have a column that is `INTEGER PRIMARY KEY`, that
++column becomes an alias of `rowid`.
+ 
+ For tables that have a primary key other than `INTEGER` or a composite of
+ columns, consider [`WITHOUT ROWID`](https://www.sqlite.org/withoutrowid.html).
+ 
+ > [!WARNING]
+-> **Warning:** Tables using `WITHOUT ROWID` can incur performance penalties if their primary keys are large. For more information, see the [use cases](https://www.sqlite.org/withoutrowid.html#when_to_use_without_rowid).
++> **Warning:** Tables using `WITHOUT ROWID` can incur performance penalties if their primary keys are large, because every secondary index stores a copy of the full primary key. For more information, see the [use cases](https://www.sqlite.org/withoutrowid.html#when_to_use_without_rowid).
+ 
+ ### Store small data as a `BLOB` and large data as a file
+ 
+@@ -468,8 +470,9 @@ LIMIT 20;
+ ```
+ 
+ Without statistics, SQLite can pick `idx_customer_status` because that index
+-matches an extra filter column, sorting every matching order in a temporary
+-B-tree before applying `LIMIT`:
++matches an extra filter column. Timestamps aren't ordered across status values,
++so SQLite can't stop early and scans every matching index entry to maintain a
++`LIMIT`-sized temporary B-tree:
+ 
+     QUERY PLAN
+     |--SEARCH Orders USING INDEX idx_customer_status (customer_id=? AND status<?)
+@@ -481,6 +484,8 @@ index prefix is, switches to `idx_customer_time`, and stops after `LIMIT` rows:
+     QUERY PLAN
+     `--SEARCH Orders USING INDEX idx_customer_time (customer_id=?)
+ 
++![Scanning every matching entry to maintain a bounded 20-row temporary B-tree versus stopping at LIMIT 20 on a time-ordered index.](https://developer.android.com/static/topic/performance/images/sqlite-temp-btree-vs-index.svg) **Figure 2.** Bounded top-N temporary B-tree scan versus ordered index scan.
++
+ Check the query plan of hot queries, and assert in tests that
+ `ORDER BY ... LIMIT` plans don't contain `USE TEMP B-TREE FOR ORDER BY`, even
+ when the first line reports `SEARCH ... USING INDEX`. If a query still chooses a
+@@ -614,9 +619,9 @@ in SQL causes performance and diagnostics problems:
+ 
+ ### Iterate in SQL, not in code
+ 
+-Use a single query that returns all targeted results, instead of a programmatic
+-loop iterating on SQL queries to return individual results. The programmatic
+-loop is about 1000 times slower than a single SQL query.
++Use a single query that returns all targeted results instead of a programmatic
++loop iterating on SQL queries to return individual results. A programmatic loop
++can be orders of magnitude slower than a single SQL query.
+ 
+ ### Use `DISTINCT` for unique values
+ 
+@@ -649,7 +654,8 @@ On Android 15 (API level 35) and higher, use [`createRawStatement`](https://deve
+ an active transaction such as [`beginTransactionReadOnly`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransactionReadOnly()) to get a
+ [`SQLiteRawStatement`](https://developer.android.com/reference/android/database/sqlite/SQLiteRawStatement.md.txt). Prefer `SQLiteRawStatement` for both single-value
+ lookups and multi-row or multi-column hot reads. A `SQLiteRawStatement` steps
+-rows and reads columns directly from SQLite without `CursorWindow` buffering.
++rows and reads columns directly from SQLite without `CursorWindow` buffering,
++and lets you stop stepping after the rows you need without scanning the rest.
+ Parameter indices in bind calls start at 1, whereas column indices in column
+ getter calls start at 0.
+ 
+@@ -657,7 +663,7 @@ getter calls start at 0.
+ db.beginTransactionReadOnly()
+ try {
+     db.createRawStatement(
+-        "SELECT name FROM Customers WHERE city = ? LIMIT 100"
++        "SELECT name FROM Customers WHERE city = ?"
+     ).use { stmt ->
+         stmt.bindText(1, city)
+         while (stmt.step()) {
+@@ -665,7 +671,6 @@ try {
+             // Process name
+         }
+     }
+-    db.setTransactionSuccessful()
+ } finally {
+     db.endTransaction()
+ }
+@@ -755,7 +760,7 @@ code:
+ 
+ - `COUNT`: counts how many rows are in a column.
+ - `SUM`: adds all numerical values in a column.
+-- `MIN` or `MAX`: determines the lowest or highest value. Works for numeric columns, `DATE` types, and text types.
++- `MIN` or `MAX`: determines the lowest or highest value for numeric and text columns. SQLite has no built-in `DATE` storage class, so dates sort chronologically only when stored as ISO-8601 text or numeric timestamps.
+ - `AVG`: finds the average numerical value.
+ - `GROUP_CONCAT`: concatenates strings with an optional separator.
+ 
+@@ -815,9 +820,7 @@ customers, then use the result in another query to find all the customers from
+ that city:
+ 
+ ```kotlin
+-// This is not the most efficient way of doing this.
+-// See the following example for a better approach.
+-
++// Avoid: runs two queries and copies intermediate results through app code.
+ db.rawQuery("""
+     SELECT city
+     FROM Customers
+@@ -843,8 +846,8 @@ db.rawQuery("""
+ }
+ ```
+ 
+-To get the result in half the time of the previous example, use a single SQL
+-query with nested statements:
++To avoid the extra round trip and let SQLite optimize the whole lookup, use a
++single SQL query with nested statements:
+ 
+ ```kotlin
+ db.rawQuery("""
+@@ -868,9 +871,8 @@ db.rawQuery("""
+ 
+ ### Check uniqueness in SQL
+ 
+-If a row must not be inserted unless a particular column value is unique in the
+-table, then it might be more efficient to enforce that uniqueness as a column
+-constraint.
++If a column value must be unique in the table, enforce that uniqueness in SQL
++instead of running a separate lookup in app code.
+ 
+ In the following example, one query is run to validate the row to be
+ inserted and another to insert:
+@@ -892,33 +894,31 @@ db.rawQuery(
+     }
+ }
+ db.execSQL(
+-    "INSERT INTO Customers VALUES (?, ?, ?)",
++    "INSERT INTO Customers (id, name, username) VALUES (?, ?, ?)",
+     arrayOf(
+-        customer.id.toString(),
++        customer.id,
+         customer.name,
+         customer.username
+     )
+ )
+ ```
+ 
+-Instead of checking the unique constraint in Kotlin, you can check it in
+-SQL when you define the table:
++Instead of checking uniqueness in Kotlin, enforce it in SQL with a unique
++index:
+ 
+ ```sql
+ CREATE TABLE Customers(
+   id INTEGER PRIMARY KEY,
+   name TEXT,
+-  username TEXT UNIQUE
++  username TEXT
+ );
+-```
+-
+-SQLite does the same as the following:
+-
+-```sql
+-CREATE TABLE Customers(...);
+ CREATE UNIQUE INDEX CustomersUsername ON Customers(username);
+ ```
+ 
++Prefer `CREATE UNIQUE INDEX` over an inline table `UNIQUE` constraint when a
++schema might evolve, because you can drop and recreate an index without
++rebuilding the table.
++
+ > [!NOTE]
+ > **Note:** An index table is created for `username`, which uses extra storage. For more information about querying an index table, see [Accelerate queries with indexes](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#accelerate-queries).
+ 
+@@ -927,26 +927,35 @@ Now you can insert a row and let SQLite check the constraint:
+ ```kotlin
+ try {
+     db.execSQL(
+-        "INSERT INTO Customers VALUES (?, ?, ?)",
+-        arrayOf(customer.id.toString(), customer.name, customer.username)
++        "INSERT INTO Customers (id, name, username) VALUES (?, ?, ?)",
++        arrayOf(customer.id, customer.name, customer.username)
+     )
+-} catch(e: SQLiteConstraintException) {
++} catch (e: SQLiteConstraintException) {
++    // Fires for any constraint violation on Customers, not only username.
+     throw AddCustomerException(customer, e)
+ }
+ ```
+ 
++On Android 11 (API level 30) and higher, you can skip duplicate usernames
++without exception-driven control flow by appending
++`ON CONFLICT(username) DO NOTHING` to the `INSERT` statement.
++
+ > [!NOTE]
+ > **Note:** If you define [`INTEGER PRIMARY KEY`](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#consider-integer), then a unique constraint applies to that column and doesn't use an extra index table.
+ 
+ SQLite supports unique indexes with multiple columns:
+ 
+ ```sql
+-CREATE TABLE table(...);
+-CREATE UNIQUE INDEX unique_table ON table(column1, column2, ...);
++CREATE TABLE Accounts(
++  id INTEGER PRIMARY KEY,
++  org_id INTEGER,
++  email TEXT
++);
++CREATE UNIQUE INDEX unique_account_email ON Accounts(org_id, email);
+ ```
+ 
+ SQLite validates constraints faster and with less overhead than Kotlin
+-code. It is a best practice to use SQLite rather than app code.
++code. Enforce uniqueness in SQLite rather than app code.
+ 
+ ### Batch multiple insertions in a single transaction
+ 
+@@ -959,8 +968,8 @@ db.beginTransaction()
+ try {
+     customers.forEach { customer ->
+         db.execSQL(
+-            "INSERT INTO Customers VALUES (?, ?, ?)",
+-            arrayOf(customer.id.toString(), customer.name, "customerValue")
++            "INSERT INTO Customers (id, name, city) VALUES (?, ?, ?)",
++            arrayOf(customer.id, customer.name, customer.city)
+         )
+     }
+     db.setTransactionSuccessful()
+@@ -976,6 +985,7 @@ unbatched writes still acquire and release write locks per statement, write
+ separate WAL frames, trigger periodic checkpoint `fsync` calls, and leave
+ partial updates if your app stops unexpectedly. Batching pays the commit cost
+ once, which can make a batch of writes an order of magnitude or more faster.
++![Ten writes sharing one lock and commit inside a transaction versus 10 separate autocommit lock-and-commit barriers.](https://developer.android.com/static/topic/performance/images/sqlite-batched-vs-autocommit.svg) **Figure 3.** Batched transaction versus autocommit writes.
+ 
+ Keep non-database work out of the transaction. Don't hold an open write
+ transaction across blocking file I/O such as `File.delete`, network requests,
+@@ -1002,7 +1012,7 @@ pass queries active rows and deletes unreferenced files without racing an
+ in-flight writer.
+ 
+ > [!NOTE]
+-> **Note:** Only one write transaction can occur at a time. Use `MoreExecutors.newSequentialExecutor(Executor)` to serialize writes, and prefer [`beginTransaction`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransaction()) over `beginTransactionNonExclusive` unless WAL mode is enabled. In rollback-journal mode on Android 17 (API level 37) and lower, a `SQLITE_BUSY` failure on commit after `beginTransactionNonExclusive` can leave the connection in an open transaction, whereas both methods behave identically in WAL mode. On Android 15 (API level 35) and higher, use [`beginTransactionReadOnly`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransactionReadOnly()) for read-only transactions that need snapshot consistency across multiple queries, because it runs concurrently with other read-only transactions and with WAL writes.
++> **Note:** Only one write transaction can occur at a time. Serialize writes on a single-threaded dispatcher such as `Dispatchers.IO.limitedParallelism(1)` or a sequential executor, and prefer [`beginTransaction`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransaction()) over `beginTransactionNonExclusive` unless WAL mode is enabled. In rollback-journal mode on Android 17 (API level 37) and lower, a `SQLITE_BUSY` failure on commit after `beginTransactionNonExclusive` can leave the connection in an open transaction, whereas both methods behave identically in WAL mode. On Android 15 (API level 35) and higher, use [`beginTransactionReadOnly`](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.md.txt#beginTransactionReadOnly()) for read-only transactions that need snapshot consistency across multiple queries, because it runs concurrently with other read-only transactions and with WAL writes.
+ 
+ ## Use troubleshooting tools
+ 
+@@ -1011,8 +1021,9 @@ SQLite provides the following troubleshooting tools to help measure performance.
+ ### StrictMode
+ 
+ Don't run SQLite operations on the main thread. Even a fast query can block on
+-disk I/O or wait for a connection that another thread holds, which causes jank
+-and ANRs. Enable [`StrictMode`](https://developer.android.com/reference/android/os/StrictMode.md.txt) in debug builds to catch these operations:
++storage I/O or wait for a connection that another thread holds, which causes
++jank and ANRs. Enable [`StrictMode`](https://developer.android.com/reference/android/os/StrictMode.md.txt) in debug builds to catch these
++operations:
+ 
+ ```kotlin
+ if (BuildConfig.DEBUG) {
+@@ -1074,8 +1085,9 @@ QUERY PLAN
+ 
+ A `SEARCH ... USING INDEX` line alone doesn't mean a query is bounded when you
+ combine `ORDER BY` with `LIMIT`. Check the remaining plan lines for
+-`USE TEMP B-TREE FOR ORDER BY`, which indicates that SQLite sorts every matching
+-row before applying `LIMIT`. For more information, see
++`USE TEMP B-TREE FOR ORDER BY`, which indicates that SQLite scans every matching
++index entry to maintain a temporary B-tree instead of stopping after `LIMIT`
++rows. For more information, see
+ [Analyze your database to inform the query planner](https://developer.android.com/topic/performance/sqlite-performance-best-practices.md.txt#analyze-query-planner).
+ 
+ If you're using the interactive shell, you can ask SQLite to always explain
+@@ -1083,20 +1095,14 @@ query plans:
+ 
+     sqlite> .eqp on
+ 
+-To inspect stored planner statistics and preview which tables `PRAGMA optimize`
+-would analyze without modifying the database, run:
++To inspect stored planner statistics, run:
+ 
+ ```sql
+ SELECT tbl, idx, stat FROM sqlite_stat1;
+-PRAGMA optimize(0x10013);
+ ```
+ 
+ If `sqlite_stat1` doesn't exist yet, neither `ANALYZE` nor `PRAGMA optimize` has
+-run on that database. Mask `0x10013` combines debug bit `0x00001`, which prints
+-each `ANALYZE` statement instead of running it, with `0x00002` (run `ANALYZE` on
+-tables that need it), `0x00010` (bound each `ANALYZE` with an analysis limit),
+-and `0x10000` (also check tables not queried on the current connection, in
+-SQLite 3.46 and higher).
++run on that database.
+ 
+ For more information, see [Query Planning](https://www.sqlite.org/queryplanner.html).
+ 
+@@ -1199,12 +1205,6 @@ track, so concurrent operations across connections or databases can interleave
+ or truncate async slices. Measure durations with the `START-` and `END-` events
+ on the thread tracks.
+ 
+-![The main thread and SQLiteConnection-0 tracks in Perfetto, showing a
+-LIKE query that scans the whole table for 12 milliseconds on the main
+-thread](https://developer.android.com/static/topic/performance/images/sqlite-perfetto-connection-track.png)
+-
+-**Figure 1.** A full table scan on the main thread in Android 17.
+-
+ You can analyze these slices with [PerfettoSQL](https://perfetto.dev/docs/analysis/perfetto-sql-getting-started) in the Perfetto UI or with
+ `trace_processor`. The following query finds the most frequent SQLite
+ operations in each process. This query works on all Android versions:
+@@ -1275,7 +1275,9 @@ WITH marks AS (
+ ),
+ ops AS (
+   SELECT thread_name, utid, ts, end_ts FROM marks
+-  WHERE name GLOB 'START-*' AND end_name = 'END-' || substr(name, 7)
++  WHERE name GLOB 'START-*'
++    AND end_name = 'END-' || substr(name, 7)
++    AND instr(name, '-SQLiteConnection-') > 0
+ )
+ SELECT
+   ops.thread_name,
+@@ -1302,6 +1304,7 @@ WITH ops AS (
+     upper(ltrim(substr(name, instr(name, ' ') + 1))) AS sql
+   FROM thread_slice
+   WHERE name GLOB 'START-*'
++    AND instr(name, '-SQLiteConnection-') > 0
+ )
+ SELECT process_name, thread_name,
+   SUM(name GLOB 'START-TRANSACTION-*') AS transactions,
