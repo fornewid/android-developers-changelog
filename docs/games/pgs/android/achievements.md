@@ -19,8 +19,7 @@ If you haven't already done so, you might find it helpful to review the
 Before you start to code using the achievements API:
 
 - Follow the instructions for installing and setting up your app to use
-  Google Play Games Services in the
-  [Set Up Google Play Services SDK](https://developers.google.com/android/guides/setup) guide.
+  Google Play Games Services in the [Set Up Google Play services SDK](https://developers.google.com/android/guides/setup) guide.
 
 - Define the achievements that you want your game to unlock or display, by
   following the instructions to
@@ -69,8 +68,7 @@ steps.
 A good practice is to define the achievement IDs in the `strings.xml` file, so
 your game can reference the achievements by resource ID. When making calls to
 update and load achievements, make sure to also follow these
-[best practices](https://developer.android.com/games/pgs/quality.md.txt) to avoid exceeding your API
-quota.
+[best practices](https://developer.android.com/games/pgs/quality.md.txt) to avoid exceeding your API quota.
 
 ## Display achievements
 
@@ -103,4 +101,4 @@ The following image shows an example of the default achievements UI.
 The **Suggested** row shows the most common revealed achievement, which is the
 one
 the player hasn't unlocked yet but the highest percentage of other players have.
-![The default achievements UI showing a suggested achievement and unlocked achievements.](https://developer.android.com/static/images/games/pgs/achievements_android.png)
+![The default achievements UI showing a suggested achievement and unlocked achievements.](https://developer.android.com/static/images/games/pgs/achievements_android.png) An example of the default achievements UI.

@@ -4,8 +4,6 @@ url: https://developer.android.com/guide/topics/manifest/layout-element
 source: md.txt
 ---
 
-# &lt;layout>
-
 syntax:
 :
 
@@ -18,7 +16,7 @@ syntax:
     ```
 
 contained in:
-:   [<activity>](https://developer.android.com/guide/topics/manifest/activity-element)
+:   `<activity>`
 
 description:
 :   Contains attributes that affect how an activity behaves in multi-window mode.
@@ -33,16 +31,21 @@ attributes:
     :   Default width of the activity when launched in free-form mode.
 
     `android:gravity`
-    :   Initial placement of the activity when launched in free-form mode. See[Gravity](https://developer.android.com/reference/android/view/Gravity)for suitable values.
+    :   Initial placement of the activity when launched in free-form mode.
+        See `Gravity` for suitable values.
 
     `android:minHeight`
-    :   Minimum height for the activity in both split-screen and free-form modes. If the user moves the divider in split-screen mode to make an activity smaller than the specified minimum, the system crops the activity to the height the user requests.
+    :   Minimum height for the activity in both split-screen and free-form modes. If the user moves the divider in
+        split-screen mode to make an activity smaller than the specified minimum, the system crops the activity to the
+        height the user requests.
 
     `android:minWidth`
-    :   Minimum width for the activity in both split-screen and free-form modes. If the user moves the divider in split-screen mode to make an activity smaller than the specified minimum, the system crops the activity to the width the user requests.
+    :   Minimum width for the activity in both split-screen and free-form modes. If the user moves the divider in
+        split-screen mode to make an activity smaller than the specified minimum, the system crops the activity to the
+        width the user requests.
 
-    introduced in:
-    :   API Level 24
+introduced in:
+:   API Level 24
 
-    see also:
-    :   [<activity>](https://developer.android.com/guide/topics/manifest/activity-element)
+see also:
+:   `<activity>`

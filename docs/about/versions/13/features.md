@@ -318,7 +318,7 @@ criteria:
 - Your app is a calendar app that shows notifications for upcoming events.
 
 > [!NOTE]
-> **Note:** An upcoming [Google Play policy](https://support.google.com/googleplay/android-developer/answer/12253906#exact_alarm_preview) will prevent apps from using the `USE_EXACT_ALARM` permission unless they satisfy one of the cases shown in the previous list.
+> **Note:** A [Google Play policy](https://support.google.com/googleplay/android-developer/answer/16558241#exact_alarm) prevents apps from using the `USE_EXACT_ALARM` permission unless they satisfy one of the cases shown in the previous list.
 
 If your app sets exact alarms but doesn't satisfy either case shown in the
 previous list, continue to declare the

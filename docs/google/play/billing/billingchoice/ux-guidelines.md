@@ -4,15 +4,18 @@ url: https://developer.android.com/google/play/billing/billingchoice/ux-guidelin
 source: md.txt
 ---
 
-You may choose to provide alternative billing systems or external web links
-alongside Google Play Billing. While Google can render the choice screen, you
-also have the option to render your own choice screens provided you adhere to
-the following UX guidelines and declare your rendering preference in Play
-Console when enrolling (this can also be updated any time). Both implementation
-paths require integration with billing choice APIs to facilitate necessary
-information screens and parental controls. This section outlines the
-requirements for rendering your own choice screens to ensure a consistent and
-transparent experience for users to make informed billing choices.
+> Documentation index: https://developer.android.com/google/play/billing/billingchoice/llms.txt
+
+You may choose to provide an alternative billing system or an external web link
+alongside Google Play Billing in your apps on Google Play. While Google can
+render the choice screen, you also have the option to render your own choice
+screens provided you adhere to the following UX guidelines and declare your
+rendering preference in Play Console when enrolling in the billing choice
+program (this can also be updated any time). Both implementation paths require
+integration with billing choice APIs to facilitate necessary information screens
+and parental controls. This section outlines the requirements for rendering your
+own choice screen to ensure a consistent and transparent experience for users to
+make informed billing choices.
 ![A developer-rendered choice screen showing options for both an alternative billing system and Google Play Billing.](https://developer.android.com/static/images/google/play/billing/billingchoice/bc-ux-guide-1.png) **Figure 1.** Developer-rendered billing choice screen
 
 ## Billing Transparency
@@ -51,7 +54,7 @@ presented in a fair and equal manner to help facilitate the user's choice.
 The primary labels of the buttons leading users to each billing option must be
 equivalent and consistent. Developers are still able to present differentiated
 offers and benefits for each billing option. However, if this is provided, then
-Play's [loyalty benefits](https://developer.android.com/google/play/billing/billingchoice/ux-guidelines#optional-features) must also be shown in an equivalent manner.
+Play's [loyalty benefits](https://developer.android.com/google/play/billing/billingchoice/ux-guidelines.md.txt#optional-features) must also be shown in an equivalent manner.
 
 For example:
 ![A mockup of neutral and parallel checkout call to action buttons for developer billing and Google Play Billing.](https://developer.android.com/static/images/google/play/billing/billingchoice/bc-ux-guide-5.png) **Figure 5.** Call to action
@@ -75,3 +78,12 @@ also shown for the Google Play Billing option.
   example:
 
   ![An example of an external billing option that includes a notice informing the user they will be redirected to a web page.](https://developer.android.com/static/images/google/play/billing/billingchoice/bc-ux-guide-7.png) **Figure 7.** External web links
+- **Showing pricing and offers**: You can show each billing option's pricing,
+  offers, or discounts on the choice screen. If shown, you must include the
+  price for each billing option.
+
+  - **Payment method offers**: If you show a discounted price that applies only to a specific payment method, you must include clear text stating that the discount applies only when using that payment method.
+  - **Subscription pricing** : If you show subscription pricing on the choice screen, clearly state the billing period for each option. If the price changes over time (such as a free trial or introductory offer), you must show a clear timeline of all price changes, including subsequent billing periods, consistent with the disclosure requirements in Google Play's [Subscriptions policy](https://support.google.com/googleplay/android-developer/answer/9900533).
+
+  For example:
+  ![Examples of developer-rendered choice screens showing transparent pricing, payment method discounts, and subscription billing timelines for both billing options.](https://developer.android.com/static/images/google/play/billing/billingchoice/bc-ux-guide-8.png) **Figure 8.** Pricing and offers

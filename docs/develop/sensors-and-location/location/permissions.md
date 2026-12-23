@@ -71,7 +71,7 @@ permission, as shown in the following snippet:
 ```
 
 > [!NOTE]
-> **Note:** Beginning with Android 12, your app can call [`getLocationPowerSaverMode()`](https://developer.android.com/reference/android/os/PowerManager.md.txt#getLocationPowerSaveMode()) to check how the device's location features behave when Battery Saver is active. If this returns [`LOCATION_MODE_FOREGROUND_ONLY`](https://developer.android.com/reference/android/os/PowerManager.md.txt#LOCATION_MODE_FOREGROUND_ONLY), your app will continue to receive location updates while in the foreground or running a foreground service when Battery Saver is on, even if the screen is off.
+> **Note:** In Android 12 (API level 31) and higher, your app can call [`getLocationPowerSaveMode`](https://developer.android.com/reference/android/os/PowerManager.md.txt#getLocationPowerSaveMode()) to check how the device's location features behave when Battery Saver is active. If this returns [`LOCATION_MODE_FOREGROUND_ONLY`](https://developer.android.com/reference/android/os/PowerManager.md.txt#LOCATION_MODE_FOREGROUND_ONLY), your app continues to receive location updates while in the foreground or running a foreground service when Battery Saver is on, even if the screen is off.
 
 **One-time access** In addition to accessing location data in the foreground,
 some use cases have the additional distinction of only needing to access user

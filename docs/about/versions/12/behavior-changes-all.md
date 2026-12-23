@@ -284,7 +284,7 @@ location deliveries.
 Apps that request location through a foreground service should take
 the following steps:
 
-1. Call [`getLocationPowerSaverMode()`](https://developer.android.com/reference/android/os/PowerManager.md.txt#getLocationPowerSaveMode()) to check how the device's location features behave when Battery Saver is active.
+1. Call [`getLocationPowerSaveMode()`](https://developer.android.com/reference/android/os/PowerManager.md.txt#getLocationPowerSaveMode()) to check how the device's location features behave when Battery Saver is active.
 2. If this returns [`LOCATION_MODE_FOREGROUND_ONLY`](https://developer.android.com/reference/android/os/PowerManager.md.txt#LOCATION_MODE_FOREGROUND_ONLY), your app will continue to receive location updates while in the foreground or running a foreground service while Battery Saver is on and the screen is off.
 
 ## Security and privacy

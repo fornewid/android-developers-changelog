@@ -212,7 +212,7 @@ function in your app requires precisely-timed actions.
 
 - Granted automatically
 - Cannot be revoked by the user
-- Subject to an [upcoming Google Play policy](https://support.google.com/googleplay/android-developer/answer/12253906#exact_alarm_preview)
+- Subject to [Google Play policy](https://support.google.com/googleplay/android-developer/answer/16558241#exact_alarm)
 - [Limited use cases](https://developer.android.com/develop/background-work/services/alarms.md.txt#exact-acceptable-use-cases)
 
 `SCHEDULE_EXACT_ALARM`

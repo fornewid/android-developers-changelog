@@ -36,6 +36,7 @@ To set up a 12L virtual device, follow these steps:
 4. In Android Studio, click **Tools \> Device Manager** , then click **Create
    device** in the **Device Manager** panel.
 
+
    ![](https://developer.android.com/static/images/about/versions/12/12L-create-avd.png)
 5. Select a device definition with a large screen, such as the **Pixel C** in
    the **Tablet** category or the **7.6" Fold-in with outer display** in the

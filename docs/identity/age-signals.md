@@ -43,26 +43,21 @@ Follow these practices when designing your age-range request flow:
 ## Understand the API responses
 
 The Android Age Signals API exposes `getAgeRange` (and [`getAgeRangeAsync`](https://developer.android.com/reference/androidx/credentials/agesignals/AgeSignalManager.md.txt#getAgeRangeAsync(android.content.Context,androidx.credentials.agesignals.GetAgeRangeRequest,android.os.CancellationSignal,java.util.concurrent.Executor,androidx.core.os.OutcomeReceiverCompat))
-for Java callers) to request a user's age range. When available, the API returns
-a [`GetAgeRangeResponse`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt) containing an inclusive [`lowerAgeBound`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#lowerAgeBound()), an
-inclusive [`upperAgeBound`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#upperAgeBound()) (or `null` for an open-ended range such as 18
-and older), and an [`assuranceTier`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#assuranceTier()).
+for Java callers) to request a user's age range, evaluated based on the
+birthdate of the primary Google Account on the device. When available, the API
+returns a [`GetAgeRangeResponse`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt) containing an inclusive
+[`lowerAgeBound`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#lowerAgeBound()), an inclusive [`upperAgeBound`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#upperAgeBound()) (or `null` for an
+open-ended range such as 18 and older), and an [`assuranceTier`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/GetAgeRangeResponse.md.txt#assuranceTier()).
 
-When the API can't provide an age signal for the user---for example, if the user
-is outside a supported jurisdiction---it throws
-[`GetAgeRangeUnavailableException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnavailableException.md.txt). For details on all response fields and
-exceptions, see [Implement age signals with Android](https://developer.android.com/identity/age-signals/implement.md.txt).
-
-## Multi-account behavior and regional availability
-
-The Android Age Signals API evaluates age based on the birthdate of the primary
-Google Account on the device.
-
-For information about API behavior in different jurisdictions, see the [Android
-Age Signals Help Center](https://support.google.com/android?p=android_age_signal).
+When the API can't provide an age signal for the user (for example, if the user
+is outside a supported jurisdiction), it throws
+[`GetAgeRangeUnavailableException`](https://developer.android.com/reference/kotlin/androidx/credentials/agesignals/exceptions/GetAgeRangeUnavailableException.md.txt). For the list of supported countries and
+regions, see [Understand regional coverage](https://developer.android.com/identity/age-signals/coverage.md.txt). For details on all response
+fields and exceptions, see [Implement age signals with Android](https://developer.android.com/identity/age-signals/implement.md.txt).
 
 ## Next steps
 
 - [Implement age signals with Android](https://developer.android.com/identity/age-signals/implement.md.txt): Add the Jetpack dependencies, request age ranges, and handle responses and exceptions.
 - [Use with Play Age Signals](https://developer.android.com/identity/age-signals/use-with-play.md.txt): Support both APIs if you distribute your app on Google Play and through other channels.
 - [Test age signals with Android](https://developer.android.com/identity/age-signals/test.md.txt): Verify your decision logic with unit tests and test runtime behavior with a placeholder provider.
+- [Understand regional coverage](https://developer.android.com/identity/age-signals/coverage.md.txt): Check supported countries and regions and region-specific API behavior.

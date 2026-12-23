@@ -4,6 +4,8 @@ url: https://developer.android.com/google/play/licensing/licensing-reference
 source: md.txt
 ---
 
+> Documentation index: https://developer.android.com/google/play/licensing/llms.txt
+
 ## LVL Classes and Interfaces
 
 Table 1 lists all of the source files in the License Verification
@@ -27,7 +29,7 @@ classes and interfaces.
 | Library core, no integration needed | ResponseData | Class that holds the fields of a license response. |
 | Library core, no integration needed | LicenseValidator | Class that decrypts and verifies a response received from the licensing server. |
 | Library core, no integration needed | ValidationException | Class that indicates errors that occur when validating the integrity of data managed by an Obfuscator. |
-| Library core, no integration needed | PreferenceObfuscator | Utility class that writes/reads obfuscated data to the system's `https://developer.android.com/reference/android/content/SharedPreferences` store. |
+| Library core, no integration needed | PreferenceObfuscator | Utility class that writes/reads obfuscated data to the system's `SharedPreferences` store. |
 | Library core, no integration needed | *ILicensingService* | One-way IPC interface over which a license check request is passed to the Google Play client. |
 | Library core, no integration needed | *ILicenseResultListener* | One-way IPC callback implementation over which the application receives an asynchronous response from the licensing server. |
 
@@ -41,8 +43,8 @@ returned by the Google Play server.
 
 | Field | Description |
 |---|---|
-| `responseCode` | The response code returned by the licensing server. The response codes are outlined in [Server Response Codes](https://developer.android.com/google/play/licensing/licensing-reference#server-response-codes). |
-| `signedData` | A string concatenation holding the data returned by the licensing server, as follows: `responseCode|nonce|packageName|versionCode|userId|timestamp:extras`. - `responseCode`: The response code returned by the licensing server. - `nonce`: Nonce identifier of the request. - `packageName`: The package name of the app to check the license for. - `versionCode`: The version code of the app to check the license for. - `userId`: A unique ID for the user per app, where the same user gets a different ID for a different app. - `timestamp`: The number of milliseconds from the epoch of 1970-01-01 00:00:00 UTC to the request. - `extras`: Additional information to assist in the license management of the app. The extra fields are outlined in [Server Response Extras](https://developer.android.com/google/play/licensing/licensing-reference#extras). |
+| `responseCode` | The response code returned by the licensing server. The response codes are outlined in [Server Response Codes](https://developer.android.com/google/play/licensing/licensing-reference.md.txt#server-response-codes). |
+| `signedData` | A string concatenation holding the data returned by the licensing server, as follows: `responseCode|nonce|packageName|versionCode|userId|timestamp:extras`. - `responseCode`: The response code returned by the licensing server. - `nonce`: Nonce identifier of the request. - `packageName`: The package name of the app to check the license for. - `versionCode`: The version code of the app to check the license for. - `userId`: A unique ID for the user per app, where the same user gets a different ID for a different app. - `timestamp`: The number of milliseconds from the epoch of 1970-01-01 00:00:00 UTC to the request. - `extras`: Additional information to assist in the license management of the app. The extra fields are outlined in [Server Response Extras](https://developer.android.com/google/play/licensing/licensing-reference.md.txt#extras). |
 | `signature` | The signature of the `signedData` using an app-specific key. |
 
 ## Server Response Codes
@@ -66,7 +68,7 @@ returned by the Google Play server in a license response.
 | `ERROR_NON_MATCHING_UID` | `259` | Local error --- the application requested a license check for a package whose UID (package, user ID pair) does not match that of the requesting application. | No |   | *Do not retry the license check.* Typically caused by a development error. |
 | `ERROR_NOT_MARKET_MANAGED` | `3` | Server error --- the application (package name) was not recognized by Google Play. | No |   | *Do not retry the license check.* Can indicate that the application was not published through Google Play or that there is a development error in the licensing implementation. |
 
-**Note:** As documented in [Setting Up The Testing Environment](https://developer.android.com/google/play/licensing/setting-up#test-env), the response code can be manually
+**Note:** As documented in [Setting Up The Testing Environment](https://developer.android.com/google/play/licensing/setting-up.md.txt#test-env), the response code can be manually
 overridden for the application developer and any registered test users via the
 Google Play Console.
 
@@ -75,7 +77,6 @@ uploading an unpublished "draft" version. This functionality is no longer
 supported; instead, you must publish it to the alpha or beta distribution
 channel. For more information, see [Draft Apps
 are No Longer Supported](https://developer.android.com/google/play/billing/billing_testing#draft_apps).
-
 
 ## Server Response Extras
 
@@ -98,9 +99,9 @@ response.
 
 | Extra | Description |
 |---|---|
-| `VT` | License validity timestamp. Specifies the date/time at which the current (cached) license response expires and must be rechecked on the licensing server. See the section below about [License validity period](https://developer.android.com/google/play/licensing/licensing-reference#VT). |
-| `GT` | Grace period timestamp. Specifies the end of the period during which a Policy may allow access to the application, even though the response status is `RETRY`. The value is managed by the server, however a typical value would be 5 or more days. See the section below about [Retry period and maximum retry count](https://developer.android.com/google/play/licensing/licensing-reference#GTGR). |
-| `GR` | Maximum retries count. Specifies how many consecutive `RETRY` license checks the `Policy` should allow, before denying the user access to the application. The value is managed by the server, however a typical value would be "10" or higher. See the section below about [Retry period and maximum retry count](https://developer.android.com/google/play/licensing/licensing-reference#GTGR). |
+| `VT` | License validity timestamp. Specifies the date/time at which the current (cached) license response expires and must be rechecked on the licensing server. See the section below about [License validity period](https://developer.android.com/google/play/licensing/licensing-reference.md.txt#VT). |
+| `GT` | Grace period timestamp. Specifies the end of the period during which a Policy may allow access to the application, even though the response status is `RETRY`. The value is managed by the server, however a typical value would be 5 or more days. See the section below about [Retry period and maximum retry count](https://developer.android.com/google/play/licensing/licensing-reference.md.txt#GTGR). |
+| `GR` | Maximum retries count. Specifies how many consecutive `RETRY` license checks the `Policy` should allow, before denying the user access to the application. The value is managed by the server, however a typical value would be "10" or higher. See the section below about [Retry period and maximum retry count](https://developer.android.com/google/play/licensing/licensing-reference.md.txt#GTGR). |
 | `UT` | Update timestamp. Specifies the day/time when the most recent update to this application was uploaded and published. The server returns this extra only for `LICENSED_OLD_KEYS` responses, to allow the `Policy` to determine how much time has elapsed since an update was published with new licensing keys before denying the user access to the application. |
 | `FILE_URL1` or `FILE_URL2` | The URL for an expansion file (1 is for the main file, 2 is the patch file). Use this to download the file over HTTP. |
 | `FILE_NAME1` or `FILE_NAME2` | The expansion file's name (1 is for the main file, 2 is the patch file). You must use this name when saving the file on the device. |

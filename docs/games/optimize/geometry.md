@@ -4,22 +4,22 @@ url: https://developer.android.com/games/optimize/geometry
 source: md.txt
 ---
 
-3D Games that run well on the largest number of devices begin with 3D art that has
-been designed to best take advantage of graphics processors. This guide
-highlights optimizations and best practices for 3D assets on mobile to make
-your game perform better and minimize power consumption.
+> Documentation index: https://developer.android.com/games/optimize/llms.txt
 
-[Portions of this article are based on work contributed and copyrighted by Arm Limited.](https://developer.arm.com/documentation/102448/0100/What-is-geometry)
+3D Games that run well on the largest number of devices begin with 3D art that
+has been designed to best take advantage of graphics processors. This guide
+highlights optimizations and best practices for 3D assets on mobile to make your
+game perform better and minimize power consumption.
+
+[Portions of this article are based on work contributed and copyrighted by Arm
+Limited.](https://developer.arm.com/documentation/102448/0100/What-is-geometry)
 
 ## Definition of geometry
 
 Geometry, or polygon mesh, is a collection of vertices, edges, and faces that
 make up the shape of a 3D object. This can be a car, weapon, environment,
 character, or any sort of visual asset in a game.
-
-![](https://developer.android.com/static/images/games/vertices-edges-triangles.jpg)
-
-**Figure 1.** The vertices, edges, and triangles of a cube.
+![Three panels showing a cube as vertices, wireframe edges, and shaded triangles.](https://developer.android.com/static/images/games/vertices-edges-triangles.jpg) **Figure 1.** The vertices, edges, and triangles of a cube.
 
 Geometry is made of the following parts:
 
@@ -39,19 +39,19 @@ Geometry is made of the following parts:
 
 Use the following sections to learn more about geometry:
 
-- [Triangle and polygon usage](https://developer.android.com/games/optimize/geometry#triangle-and-polygon-usage)
-- [Level of detail (LOD)](https://developer.android.com/games/optimize/geometry#level-of-detail)
-- [Best practices](https://developer.android.com/games/optimize/geometry#best-practices)
+- [Triangle and polygon usage](https://developer.android.com/games/optimize/geometry.md.txt#triangle-and-polygon-usage)
+- [Level of detail (LOD)](https://developer.android.com/games/optimize/geometry.md.txt#level-of-detail)
+- [Additional optimization techniques](https://developer.android.com/games/optimize/geometry.md.txt#best-practices)
 
 ## Triangle and polygon usage
 
 The section outlines the best practices for when you use triangles and polygons.
 This includes the following recommendations:
 
-- [Reduce the number of triangles](https://developer.android.com/games/optimize/geometry#reduce-the-number-of-triangles)
-- [Use triangles in important areas](https://developer.android.com/games/optimize/geometry#use-triangles-in-important-areas)
-- [Remove micro triangles](https://developer.android.com/games/optimize/geometry#remove-micro-triangles)
-- [Avoid long, thin triangles](https://developer.android.com/games/optimize/geometry#avoid-long-thin-triangles)
+- [Reduce the number of triangles](https://developer.android.com/games/optimize/geometry.md.txt#reduce-the-number-of-triangles)
+- [Use triangles in important areas](https://developer.android.com/games/optimize/geometry.md.txt#use-triangles-in-important-areas)
+- [Remove micro triangles](https://developer.android.com/games/optimize/geometry.md.txt#remove-micro-triangles)
+- [Avoid long, thin triangles](https://developer.android.com/games/optimize/geometry.md.txt#avoid-long-thin-triangles)
 
 ### Reduce the number of triangles
 
@@ -65,21 +65,16 @@ triangles you use the more devices the game can be run on without a powerful
 GPU.
 
 The following image shows that you can maintain quality with fewer triangles:
-
-![The object on the left has 584 triangles, while the object on the right has 704.](https://developer.android.com/static/images/games/triangle-comparison.png)
-
-**Figure 2.** Comparison of two objects with different triangle counts that look
-the same in shaded mode. In the object on the left, edges were removed that
-don't contribute to the silhouette.
+![The object on the left has 584 triangles, while the object on the right has 704.](https://developer.android.com/static/images/games/triangle-comparison.png) **Figure 2.** Comparison of two objects with different triangle counts that look the same in shaded mode. In the object on the left, edges were removed that don't contribute to the silhouette.
 
 On mobile platforms, a common maximum number of vertices for an individual mesh
 is 65,535. To ensure maximum compatibility you must stay below this number.
 
 The reason for this limit is that all GPUs only guarantee support for 16-bit
-indices, which can represent a range from 0 to 65,535 vertices. Most, but not all,
-modern GPUs support 32-bit indices, that represent a range from 0 to 4,294,967,295
-vertices. If you exceed the supported range when you use 16-bit indices it
-results in missing or incorrectly rendered geometry.
+indices, which can represent a range from 0 to 65,535 vertices. Most, but not
+all, modern GPUs support 32-bit indices, that represent a range from 0 to
+4,294,967,295 vertices. If you exceed the supported range when you use 16-bit
+indices it results in missing or incorrectly rendered geometry.
 
 Always view and test the game on any devices you intend to release on instead of
 a PC monitor. Some models with a high level of detail might not render correctly
@@ -89,11 +84,7 @@ We recommend using more triangles on foreground objects and fewer on
 background objects. This is more beneficial for games with a static camera point
 of view (POV). The following example shows an appropriate use of detail on
 different objects.
-
-![Details in foreground objects are created with triangles. Background details are baked into flat surfaces.](https://developer.android.com/static/images/games/foreground-and-background.png)
-
-**Figure 3.** This example shows the high level of detail on foreground objects
-compared to background objects.
+![Details in foreground objects are created with triangles. Background details are baked into flat surfaces.](https://developer.android.com/static/images/games/foreground-and-background.png) **Figure 3.** This example shows the high level of detail on foreground objects compared to background objects.
 
 The maximum number of triangles you should use for a model varies based on the
 device and content. If there are more objects on the screen, use fewer triangles
@@ -105,12 +96,7 @@ only has one robot character. Because there's only a single object, the robot
 model has a higher triangle count. The other model is from the Armies demo. This
 demo has hundreds of soldiers in each frame, so each soldier has fewer
 triangles.
-
-![](https://developer.android.com/static/images/games/triangle-model-comparison.png)
-
-**Figure 4.** Triangle count comparison for two different use cases. On the
-left, the CircuitVR Robot has 11,000 triangles. On the right, the Armies Soldier
-has 360 triangles.
+![Wireframe comparison of a high-triangle robot model on the left and a low-triangle soldier model on the right.](https://developer.android.com/static/images/games/triangle-model-comparison.png) **Figure 4.** Triangle count comparison for two different use cases. On the left, the CircuitVR Robot has 11,000 triangles. On the right, the Armies Soldier has 360 triangles.
 
 #### Example of triangle usage
 
@@ -121,11 +107,7 @@ In the Armies demo, which is a 64-bit mobile tech demo built in Unity, the
 camera is static with many animated characters. In total, each frame renders
 about 210,000 triangles. This triangle count enables the demo to run stably at
 approximately 30 frames per second (FPS).
-
-![](https://developer.android.com/static/images/games/total-triangles.png)
-
-**Figure 5.** An example render from The Armies tech demo that shows the number
-of triangles used.
+![Armies tech demo scene with a Unity statistics overlay highlighting 216,200 triangles per frame.](https://developer.android.com/static/images/games/total-triangles.png) **Figure 5.** An example render from The Armies tech demo that shows the number of triangles used.
 
 The largest objects in the scene, the cannon towers, are approximately 3,000
 triangles because they occupy a large portion of the screen.
@@ -133,10 +115,7 @@ triangles because they occupy a large portion of the screen.
 The characters use approximately 360 triangles each. Because there are so many
 of them and they are only seen from a distance, they don't use many triangles.
 From the camera POV, they look suitable.
-
-![](https://developer.android.com/static/images/games/soldier-triangle-count.png)
-
-**Figure 6.** A view of the low-triangle soldiers in the Armies tech demo.
+![Wireframe of a low-triangle soldier linked to crowds of small soldiers in the Armies scene.](https://developer.android.com/static/images/games/soldier-triangle-count.png) **Figure 6.** A view of the low-triangle soldiers in the Armies tech demo.
 
 ### Use triangles in important areas
 
@@ -148,10 +127,7 @@ screen size and placement of 3D objects.
 
 Instead of fine details, focus on large shapes that contribute to the
 silhouette. The following image is an example of focus on the silhouette:
-
-![](https://developer.android.com/static/images/games/focus-on-shapes.png)
-
-**Figure 7.** The red line around the robot represents their silhouette.
+![Front and back views of a robot model with its silhouette outlined.](https://developer.android.com/static/images/games/focus-on-shapes.png) **Figure 7.** The red line around the robot represents their silhouette.
 
 We recommend you use fewer triangles on areas that aren't seen very often from
 the camera POV. For example, the bottom of a car or the back of a wardrobe. If a
@@ -165,10 +141,7 @@ upside down.
 Don't model small details with high-density triangle meshes. Use textures and
 normal maps for fine detail. The following example shows the same mesh with and
 without a [normal map](https://docs.unity3d.com/Manual/StandardShaderMaterialParameterNormalMap.html).
-
-![](https://developer.android.com/static/images/games/normal-maps.png)
-
-**Figure 8.** Comparison of a model with and without a normal map applied.
+![Robot shoulder mesh without a normal map compared side by side with the same mesh showing surface detail from a normal map.](https://developer.android.com/static/images/games/normal-maps.png) **Figure 8.** Comparison of a model with and without a normal map applied.
 
 ### Remove micro triangles
 
@@ -187,17 +160,11 @@ Micro triangles are caused by two things:
 - Details that are too small and consist of many triangles.
 - Objects further from the camera with lots of triangles.
 
-![](https://developer.android.com/static/images/games/micro-triangle-distance.png)
-
-**Figure 9.** Effect of distance on micro triangles.
+![Foreground and distant robots shown shaded and in wireframe, highlighting dense micro triangles on the distant robot.](https://developer.android.com/static/images/games/micro-triangle-distance.png) **Figure 9.** Effect of distance on micro triangles.
 
 In Figure 9, the foreground robot does not have micro triangles. The background
 robot does because each triangle is only 1 to 10 pixels in size.
-
-![](https://developer.android.com/static/images/games/micro-triangle-comparison.png)
-
-**Figure 10.** Comparison of micro triangles on highly detailed models. Most of
-the triangles in the highlighted area are too small to see on phone screens.
+![Close-up of a robot shoulder mesh comparing a recommended low-density mesh with an overly dense mesh containing micro triangles.](https://developer.android.com/static/images/games/micro-triangle-comparison.png) **Figure 10.** Comparison of micro triangles on highly detailed models. Most of the triangles in the highlighted area are too small to see on phone screens.
 
 For an object that's further from the camera, use level of detail (LOD). This
 reduces the complexity of an object and makes it simpler. The result is an
@@ -223,15 +190,12 @@ generally more expensive to process than other triangles.
 
 In the following image, the bevel on the pillar has a long, thin triangle when
 viewed from a distance. These bevels are not a problem if seen close up.
-
-![](https://developer.android.com/static/images/games/long-thin-triangles.png)
-
-**Figure 11.** The bevel on the pillar is a long, thin triangle.
+![Scene pillar with a zoomed inset showing long, thin triangles along its beveled edge.](https://developer.android.com/static/images/games/long-thin-triangles.png) **Figure 11.** The bevel on the pillar is a long, thin triangle.
 
 We recommend that you remove long thin triangles from all objects if possible.
 
 For shiny objects, long and thin triangles might cause a flicker of light as the
-camera moves. [LOD](https://developer.android.com/games/optimize/geometry#level-of-detail) can help remove long, thin triangles when
+camera moves. [LOD](https://developer.android.com/games/optimize/geometry.md.txt#level-of-detail) can help remove long, thin triangles when
 an object is far away from the camera.
 
 If possible, try to keep all triangles close to equilateral. This gives the
@@ -245,26 +209,19 @@ The level of detail (LOD) refers to a technique that reduces complexity as
 objects become more distant from the viewer. The most common form of LOD
 involves multiple versions of a mesh, with progressively fewer vertices. LOD not
 only reduces the number of vertices to be processed, it also avoids the problem
-of [micro triangles](https://developer.android.com/games/optimize/geometry#remove-micro-triangle). It also looks better for objects
+of [micro triangles](https://developer.android.com/games/optimize/geometry.md.txt#remove-micro-triangles). It also looks better for objects
 placed further away in the scene.
 
 We recommend that you use LOD whenever possible. Focus on the silhouette of the
 object. It's best to focus on flat areas to target for vertex reduction. The
 following image shows use of LOD, applied to the robot model.
-
-![On the left, there's the robot with the most detail and largest number of triangles. To the right, the robot is further away, has less detail, and uses fewer triangles.](https://developer.android.com/static/images/games/vertices-at-distance.png)
-
-**Figure 12.** Comparison of the number of vertices used as the LOD
-changes.
+![On the left, there's the robot with the most detail and largest number of triangles. To the right, the robot is further away, has less detail, and uses fewer triangles.](https://developer.android.com/static/images/games/vertices-at-distance.png) **Figure 12.** Comparison of the number of vertices used as the LOD changes.
 
 In Figure 12, it's hard to see the difference between the same object that
 consists of 200 triangles or 2,000 triangles at a distance. An object with more
 triangles adds a high resource cost but doesn't improve the appearance when
 viewed at a distance.
-
-![](https://developer.android.com/static/images/games/distance-comparison.png)
-
-**Figure 13.** Comparison of distant models with different triangle counts.
+![Two distant robot models that look nearly identical, with a zoomed wireframe showing a dense mesh beside a simpler mesh.](https://developer.android.com/static/images/games/distance-comparison.png) **Figure 13.** Comparison of distant models with different triangle counts.
 
 LOD as a concept can also apply to shader complexity and texture resolution. At
 a lower LOD, different materials may be used with simpler shaders and fewer
@@ -275,11 +232,7 @@ performance, with a tradeoff of increasing the size of your data.
 We don't recommend LOD for any game where the camera and objects are static. The
 greatest benefit of LOD is for objects that move toward and away from the
 camera. Static objects don't move, so there's no benefit for LOD.
-
-![](https://developer.android.com/static/images/games/static-camera-no-lod.png)
-
-**Figure 14.** A static-camera scene from the Armies tech demo that doesn't use
-LOD.
+![Overhead static-camera view of the Armies castle arena scene without LOD.](https://developer.android.com/static/images/games/static-camera-no-lod.png) **Figure 14.** A static-camera scene from the Armies tech demo that doesn't use LOD.
 
 ### LOD ratios
 
@@ -289,21 +242,14 @@ recommend you reduce the triangles by 50% for each level.
 Don't use LOD on simple objects. Objects that already have a low triangle count
 don't benefit from LOD. The following example from The Armies tech demo shows
 what the game looks like with a static image and low triangle objects.
-
-![](https://developer.android.com/static/images/games/lod-comparison.png)
-
-**Figure 15.** A comparison between models as the LOD decreases.
+![Four robot models from LOD 0 at 6,000 triangles down to LOD 3 at 750 triangles, shown in both wireframe and shaded views.](https://developer.android.com/static/images/games/lod-comparison.png) **Figure 15.** A comparison between models as the LOD decreases.
 
 > [!NOTE]
 > **Note:** Don't include dense triangles on low LOD. The density is costly and might not be visible at great distances.
 
 Verify the LOD levels change at the proper distances from the camera. Base your
 analysis on how they're used in the game.
-
-![](https://developer.android.com/static/images/games/lod-closeup.png)
-
-**Figure 16.** Comparison of a LOD 3 model's appearance close up and at its
-intended distance.
+![LOD 3 robot model showing blocky geometry close up compared with its clean appearance at its intended distance.](https://developer.android.com/static/images/games/lod-closeup.png) **Figure 16.** Comparison of a LOD 3 model's appearance close up and at its intended distance.
 
 > [!IMPORTANT]
 > **Important:** Too little triangle reduction leads to less performance improvement, as the device still renders a similar number of triangles. Too much polygon reduction, though, and the change in model from one LOD version to the next is more noticeable.
@@ -326,9 +272,9 @@ There are two ways to create LOD meshes: manually and automatically.
 - LOD meshes can be created automatically.
   - You can use a modifier inside a 3D package such as ProOptimizer within 3ds Max or Generate LOD Meshes within Maya.
   - You can use LOD generation software such as Simplygon or InstaLOD.
-  - Some game engines have an automatic LOD generation feature that allows you to create and apply LOD meshes.
+  - Some game engines have an automatic LOD generation feature that lets you create and apply LOD meshes.
 
-## Best practices
+## Additional optimization techniques
 
 There are additional techniques to reduce the resources required for your game
 that also maintain the graphical fidelity.
@@ -339,10 +285,7 @@ Use smoothing groups or custom vertex normals to define the hardness of an edge
 and alter the look of a model. A smoothing group helps create better shading on
 low poly art direction. A smoothing group also affects the UV islands splitting
 and quality of normal maps when you bake.
-
-![An example of a smoothing group. On the left, the robot has a smoothing group applied.](https://developer.android.com/static/images/games/smoothing-group.png)
-
-**Figure 17.** Comparison of a model with and without a smoothing group.
+![An example of a smoothing group. On the left, the robot has a smoothing group applied.](https://developer.android.com/static/images/games/smoothing-group.png) **Figure 17.** Comparison of a model with and without a smoothing group.
 
 If you implement a smoothing group on a 3D model, it must be exported from the
 3D software and imported into the engine.
@@ -354,11 +297,7 @@ is essential for characters and other objects that animate and change. The
 topology doesn't need to be perfect. Keep in mind that end users won't see the
 wireframe and that textures and materials will have a larger impact on the look
 of the model.
-
-![](https://developer.android.com/static/images/games/mesh-topology.png)
-
-**Figure 18.** The topology, wireframe, and final version of a rock from the
-Armies tech demo.
+![Shaded mesh, wireframe topology, and textured versions of a rock model alongside its placement in the Armies scene.](https://developer.android.com/static/images/games/mesh-topology.png) **Figure 18.** The topology, wireframe, and final version of a rock from the Armies tech demo.
 
 ### Shape exaggeration
 
@@ -368,8 +307,4 @@ screens are small, it can be hard to capture certain shapes that are very small.
 Exaggeration of these shapes can help users see the shape even at a distance.
 
 For example, you can make characters with bigger hands so they're easier to see.
-
-![](https://developer.android.com/static/images/games/shape-exaggeration.png)
-
-**Figure 19.** Example model that shows exaggerated proportions for better
-visibility.
+![Low-triangle soldier model with exaggerated weapon, shield, and proportions beside soldiers viewed from afar in the Armies scene.](https://developer.android.com/static/images/games/shape-exaggeration.png) **Figure 19.** Example model that shows exaggerated proportions for better visibility.

@@ -12,14 +12,14 @@ syntax:
     ```
 
 contained in:
-:   `https://developer.android.com/guide/topics/manifest/intent-filter-element`
+:   `<intent-filter>`
 
 description:
 :   Adds an action to an intent filter.
-    An `https://developer.android.com/guide/topics/manifest/intent-filter-element`
+    An `<intent-filter>`
     element must contain one or more `<action>` elements. If there
     are no `<action>` elements in an intent filter, the filter
-    doesn't accept any `https://developer.android.com/reference/android/content/Intent` objects.
+    doesn't accept any `Intent` objects.
     For details about intent filters and the role of action
     specifications within a filter, see
     [Intents and
@@ -30,7 +30,7 @@ attributes:
 
     `android:name`
     :   The name of the action. Some standard actions are defined in the
-        `https://developer.android.com/reference/android/content/Intent#ACTION_CHOOSER` class as
+        `Intent` class as
         `ACTION_*string*` constants. To assign one of these actions to
         this attribute, prepend `android.intent.action.` to the
         `*string*` that follows `ACTION_`.
@@ -51,4 +51,4 @@ introduced in:
 :   API Level 1
 
 see also:
-:   `https://developer.android.com/guide/topics/manifest/intent-filter-element`
+:   `<intent-filter>`

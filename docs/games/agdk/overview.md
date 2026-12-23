@@ -23,7 +23,7 @@ provides plugins and integration that supports Android development on many
 
 You can build Android games in Visual Studio on Windows by using the
 [Android Game Development Extension](https://developer.android.com/games/agde) for Visual Studio (AGDE).
-AGDE is a Visual Studio extension that allows you to use your existing Visual
+AGDE is a Visual Studio extension that lets you use your existing Visual
 Studio projects to build Android games.
 
 ## Libraries
@@ -62,13 +62,6 @@ Displays and hides the soft keyboard, and manages text updates.
 [**Reference**](https://developer.android.com/reference/games/game-text-input.md.txt)
 [**User Guide**](https://developer.android.com/games/agdk/add-support-for-text-input.md.txt)
 
-### Memory Advice API (Beta)
-
-Helps Android apps stay within safety limits for memory use by estimating memory
-use and notifying apps if thresholds are exceeded.  
-
-[**Reference**](https://developer.android.com/reference/games/memory-advice/group/memory-advice.md.txt)
-
 ### Oboe High-performance audio
 
 Reduces audio latency, while avoiding device and platform audio issues.  
@@ -102,8 +95,9 @@ the [optimization overview](https://developer.android.com/games/optimize/overvie
 
 ## Adaptability
 
-Adaptability is a new pillar of the AGDK focused on helping your game understand,
-respond to, and influence changes in the devices thermal and performance state.
+Adaptability is a new pillar of the AGDK focused on helping your game
+understand, respond to, and influence changes in the devices thermal and
+performance state.
 
 ### CPU performance hints
 

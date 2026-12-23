@@ -76,7 +76,7 @@ Android, there are two ways to search for a media session:
   button event and nothing will happen. The logic is shown in the following
   diagram:
 
-  ![](https://developer.android.com/static/guide/topics/media/images/mediabutton-o.png)
+  ![Media button event routing on Android 8.0 and later, checking the last app that played, active MediaSession, and MediaButtonReceiver.](https://developer.android.com/static/guide/topics/media/images/mediabutton-o.png)
 - Prior to Android 8.0 (API level 26), the system tries to send the event to an
   active media session. If there are multiple active media sessions, Android tries
   to choose a media session that is preparing to play (buffering/connecting),
@@ -87,7 +87,7 @@ Android, there are two ways to search for a media session:
   (See [Using media buttons to restart an inactive media session](https://developer.android.com/media/legacy/media-buttons.md.txt#restarting-inactive-mediasessions) for details.)
   The logic is shown in the following diagram:
 
-  ![](https://developer.android.com/static/guide/topics/media/images/mediabutton-pre-o.png)
+  ![Media button event routing before Android 8.0, checking active and inactive MediaSession states, API level 21, and MediaButtonReceiver.](https://developer.android.com/static/guide/topics/media/images/mediabutton-pre-o.png)
 
 ## Handling media buttons in an active media session
 

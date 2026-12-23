@@ -38,8 +38,6 @@ Search the project for `libs.versions.toml`, `app/build.gradle.kts`, and
 `AndroidManifest.xml` before editing build files. Configure `minSdk` and add the
 LiteRT-LM dependency in `app/build.gradle.kts`:
 
-<br />
-
 ```kotlin
 android {
     defaultConfig {
@@ -60,8 +58,6 @@ version 2.4.0, while maximum supported version is 2.3.0`. Pick one fix:
 - **Path A** : Upgrade the Hilt version (`com.google.dagger`) to 2.60.1 or later. Ask the user before editing `gradle/libs.versions.toml`.
 - **Path B** : Keep the Hilt version and add a later version of the metadata reader to the annotation processor path in `app/build.gradle.kts`:
 
-<br />
-
 ```kotlin
 dependencies {
     ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.4.21")
@@ -71,8 +67,6 @@ dependencies {
 For the GPU backend, add both lines inside `<application>` in
 `AndroidManifest.xml`. Add the `INTERNET` permission outside `<application>`
 when the app downloads the model:
-
-<br />
 
 ```xml
 <uses-permission android:name="android.permission.INTERNET"/>
@@ -86,6 +80,15 @@ when the app downloads the model:
         android:required="false"/>
 </application>
 ```
+
+Add a keep rule. Without it, an app built with R8 crashes when it streams a
+reply. With Android Gradle plugin 9.3 or later, put the rule in
+`app/src/main/keepRules/rules.keep`. With an earlier version, put it in
+`app/proguard-rules.pro`, and make sure that `proguardFiles` in
+`app/build.gradle.kts` lists that file.
+
+    # LiteRT-LM's native code finds these classes and methods by name.
+    -keep class com.google.ai.edge.litertlm.* { *; }
 
 ### Step 2: Pick a model from litert-community
 
@@ -151,8 +154,6 @@ cacheDir = ...)` and call `initialize` on a background thread:
 Drive the engine and the conversation from a single-thread executor inside an
 `AndroidViewModel`, stream the reply, and expose immutable state to the UI:
 
-<br />
-
 ```kotlin
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -176,7 +177,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+```
 
+
+```kotlin
 data class ChatState(
     val ready: Boolean = false,
     val busy: Boolean = false,
@@ -263,6 +267,8 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
 }
 ```
 
+<br />
+
 `sendMessageAsync(text)` returns a `Flow<Message>` of chunks, and `toString`
 gives a chunk's text. `sendMessage(text)` blocks and returns the whole reply.
 The conversation keeps its history, so the next `send` continues the chat.
@@ -285,8 +291,6 @@ lands while `release` stops a reply does nothing. A tap queued behind a
 `androidx.lifecycle:lifecycle-viewmodel-compose` and
 `androidx.lifecycle:lifecycle-runtime-compose` (2.10.0):
 
-<br />
-
 ```kotlin
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
@@ -304,7 +308,10 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.ai.edge.litertlm.Backend
+```
 
+
+```kotlin
 @Composable
 fun ChatScreen(modelPath: String, viewModel: ChatViewModel = viewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -326,6 +333,8 @@ fun ChatScreen(modelPath: String, viewModel: ChatViewModel = viewModel()) {
     }
 }
 ```
+
+<br />
 
 ### Step 7: Manage the engine lifecycle
 
@@ -356,6 +365,7 @@ Report the steps that apply to the user after the code compiles:
 ## Checklist
 
 - \[ \] Is `minSdk` set to `24` or higher and is `com.google.ai.edge.litertlm:litertlm-android:0.20.0` added in `app/build.gradle.kts`?
+- \[ \] Does the keep rules file of the release build have the rule from Step 1?
 - \[ \] For the GPU backend, does `AndroidManifest.xml` declare `libvndksupport.so` and `libOpenCL.so` with `android:required="false"` inside `<application>`?
 - \[ \] Is the `.litertlm` file loaded from an absolute path on the device's file system, never from `assets/`?
 - \[ \] Do `initialize`, `sendMessageAsync`, `cancelProcess`, and `close` all run on the same single-thread background executor?

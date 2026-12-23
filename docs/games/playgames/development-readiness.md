@@ -39,14 +39,12 @@ any issues it discovers.
 ### Supported ABI test
 
 - **What it tests:** this makes sure that the game supports an x86, x86-64, or any ARM ABI. This is required to be able to run on Google Play Games on PC
-- **How to address test failures:** [ensure that your game and its supporting
-  libraries](https://developer.android.com/games/playgames/pc-compatibility#x86-requirement) are built for x86-64.
+- **How to address test failures:** [ensure that your game and its supporting libraries](https://developer.android.com/games/playgames/pc-compatibility.md.txt#x86-requirement) are built for x86-64.
 
 ### x86 ABI test
 
 - **What it tests:** this makes sure that the game supports an x86-64 ABI, which is recommended for Google Play Games on PC.
-- **How to address test failures:** [ensure that your game and its supporting
-  libraries](https://developer.android.com/games/playgames/pc-compatibility#x86-requirement) are built for x86-64.
+- **How to address test failures:** [ensure that your game and its supporting libraries](https://developer.android.com/games/playgames/pc-compatibility.md.txt#x86-requirement) are built for x86-64.
 
 ### Unsupported OpenGL version test
 
@@ -73,8 +71,7 @@ any issues it discovers.
 - **What it tests:**
   - Game did not produce enough frames for calculating stable FPS.
   - Game did not consistently produce \>30 FPS.
-- **How to address test failures:** Ensure that your game meets [the frame rate
-  requirements](https://developer.android.com/games/playgames/graphics#increase-max-frame-rate) for Google Play Games on PC and keeps the frame rate stable.
+- **How to address test failures:** Ensure that your game meets [the frame rate requirements](https://developer.android.com/games/playgames/graphics.md.txt#increase-max-frame-rate) for Google Play Games on PC and keeps the frame rate stable.
 
 ### Permissions test
 
