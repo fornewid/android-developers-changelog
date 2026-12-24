@@ -1,0 +1,268 @@
+diff --git a/docs/develop/background-work/services/aidl.md b/docs/develop/background-work/services/aidl.md
+index 3ba1a726..f6ec626d 100644
+--- a/docs/develop/background-work/services/aidl.md
++++ b/docs/develop/background-work/services/aidl.md
+@@ -456,212 +456,79 @@ Bear these points in mind when calling an IPC service:
+ 
+ For more information about binding to a service, read the [Bound services overview](https://developer.android.com/guide/components/bound-services#Binding).
+ 
+-The ApiDemos Remote Service sample uses its own `IRemoteService`
+-interface with `registerCallback()` and
+-`unregisterCallback()`, along with `ISecondary` and
+-`IRemoteServiceCallback`. These interfaces differ from the
+-`IRemoteService.aidl` interface defined earlier on this page. Here is
+-a Kotlin version of the client activity from that sample demonstrating how to
+-call an AIDL-created service:
++Here is some sample code that demonstrates calling an AIDL-created service:
+ 
+ ```kotlin
+-private const val BUMP_MSG = 1
++class BindingActivity : ComponentActivity() {
+ 
+-class Binding : Activity() {
+-
+-    /** The primary interface you call on the service.  */
+-    private var mService: IRemoteService? = null
+-
+-    /** Another interface you use on the service.  */
+-    internal var secondaryService: ISecondary? = null
+-
+-    private lateinit var killButton: Button
+-    private lateinit var callbackText: TextView
+-    private lateinit var handler: InternalHandler
+-
+-    private var isBound: Boolean = false
+-
+-    /**
+-     * Class for interacting with the main interface of the service.
+-     */
+-    private val mConnection = object : ServiceConnection {
++    private var remoteService: IRemoteService? = null
++    private var shouldUnbind = false
++    private var serviceCallJob: Job? = null
+ 
++    private val connection = object : ServiceConnection {
+         override fun onServiceConnected(className: ComponentName, service: IBinder) {
+-            // This is called when the connection with the service is
+-            // established, giving us the service object we can use to
+-            // interact with the service.  We are communicating with our
+-            // service through an IDL interface, so get a client-side
+-            // representation of that from the raw service object.
+-            mService = IRemoteService.Stub.asInterface(service)
+-            killButton.isEnabled = true
+-            callbackText.text = "Attached."
+-
+-            // We want to monitor the service for as long as we are
+-            // connected to it.
+-            try {
+-                mService?.registerCallback(mCallback)
+-            } catch (e: RemoteException) {
+-                // In this case, the service crashes before we can
+-                // do anything with it. We can count on soon being
+-                // disconnected (and then reconnected if it can be restarted)
+-                // so there is no need to do anything here.
+-            }
+-
+-            // As part of the sample, tell the user what happened.
+-            Toast.makeText(
+-                    this@Binding,
+-                    R.string.remote_service_connected,
+-                    Toast.LENGTH_SHORT
+-            ).show()
++            // Cast the IBinder to the generated AIDL interface.
++            remoteService = IRemoteService.Stub.asInterface(service)
++            callRemoteService()
+         }
+ 
+         override fun onServiceDisconnected(className: ComponentName) {
+-            // This is called when the connection with the service is
+-            // unexpectedly disconnected&mdash;that is, its process crashed.
+-            mService = null
+-            killButton.isEnabled = false
+-            callbackText.text = "Disconnected."
+-
+-            // As part of the sample, tell the user what happened.
+-            Toast.makeText(
+-                    this@Binding,
+-                    R.string.remote_service_disconnected,
+-                    Toast.LENGTH_SHORT
+-            ).show()
++            // Called when the connection with the service disconnects unexpectedly.
++            serviceCallJob?.cancel()
++            remoteService = null
+         }
+     }
+ 
+-    /**
+-     * Class for interacting with the secondary interface of the service.
+-     */
+-    private val secondaryConnection = object : ServiceConnection {
+-
+-        override fun onServiceConnected(className: ComponentName, service: IBinder) {
+-            // Connecting to a secondary interface is the same as any
+-            // other interface.
+-            secondaryService = ISecondary.Stub.asInterface(service)
+-            killButton.isEnabled = true
+-        }
+-
+-        override fun onServiceDisconnected(className: ComponentName) {
+-            secondaryService = null
+-            killButton.isEnabled = false
++    override fun onStart() {
++        super.onStart()
++        val intent = Intent(this, RemoteService::class.java)
++        // Always call unbindService() after bindService(), even if bindService() returns false
++        // or throws SecurityException.
++        shouldUnbind = true
++        try {
++            if (!bindService(intent, connection, Context.BIND_AUTO_CREATE)) {
++                Log.w(TAG, "Failed to bind to RemoteService")
++            }
++        } catch (e: SecurityException) {
++            Log.e(TAG, "Permission denied while binding to service", e)
+         }
+     }
+ 
+-    private val mBindListener = View.OnClickListener {
+-        // Establish a couple connections with the service, binding
+-        // by interface names. This lets other applications be
+-        // installed that replace the remote service by implementing
+-        // the same interface.
+-        val intent = Intent(this@Binding, RemoteService::class.java)
+-        intent.action = IRemoteService::class.java.name
+-        bindService(intent, mConnection, Context.BIND_AUTO_CREATE)
+-        intent.action = ISecondary::class.java.name
+-        bindService(intent, secondaryConnection, Context.BIND_AUTO_CREATE)
+-        isBound = true
+-        callbackText.text = "Binding."
+-    }
+-
+-    private val unbindListener = View.OnClickListener {
+-        if (isBound) {
+-            // If we have received the service, and hence registered with
+-            // it, then now is the time to unregister.
++    override fun onStop() {
++        super.onStop()
++        serviceCallJob?.cancel()
++        if (shouldUnbind) {
+             try {
+-                mService?.unregisterCallback(mCallback)
+-            } catch (e: RemoteException) {
+-                // There is nothing special we need to do if the service
+-                // crashes.
++                unbindService(connection)
++            } catch (e: IllegalArgumentException) {
++                Log.w(TAG, "Service connection was not registered", e)
+             }
+-
+-            // Detach our existing connection.
+-            unbindService(mConnection)
+-            unbindService(secondaryConnection)
+-            killButton.isEnabled = false
+-            isBound = false
+-            callbackText.text = "Unbinding."
++            shouldUnbind = false
++            remoteService = null
+         }
+     }
+ 
+-    private val killListener = View.OnClickListener {
+-        // To kill the process hosting the service, we need to know its
+-        // PID.  Conveniently, the service has a call that returns
+-        // that information.
+-        try {
+-            secondaryService?.pid?.also { pid ->
+-                // Note that, though this API lets us request to
+-                // kill any process based on its PID, the kernel
+-                // still imposes standard restrictions on which PIDs you
+-                // can actually kill. Typically this means only
+-                // the process running your application and any additional
+-                // processes created by that app, as shown here. Packages
+-                // sharing a common UID are also able to kill each
+-                // other's processes.
+-                Process.killProcess(pid)
+-                callbackText.text = "Killed service process."
++    private fun callRemoteService() {
++        val service = remoteService ?: return
++        serviceCallJob?.cancel()
++        serviceCallJob = lifecycleScope.launch(Dispatchers.IO) {
++            try {
++                val pid = service.pid
++                Log.d(TAG, "Remote service PID: $pid")
++            } catch (e: DeadObjectException) {
++                // Thrown when the remote process terminated or the connection broke.
++                Log.e(TAG, "Service connection broke", e)
++            } catch (e: RemoteException) {
++                Log.e(TAG, "Remote call failed", e)
++            } catch (e: SecurityException) {
++                // Thrown when the client and service have conflicting AIDL definitions.
++                Log.e(TAG, "Conflicting AIDL definitions or missing permission", e)
+             }
+-        } catch (ex: RemoteException) {
+-            // Recover gracefully from the process hosting the
+-            // server dying.
+-            // For purposes of this sample, put up a notification.
+-            Toast.makeText(this@Binding, R.string.remote_call_failed, Toast.LENGTH_SHORT).show()
+         }
+     }
+ 
+-    // ---
+-    // Code showing how to deal with callbacks.
+-    // ---
+-
+-    /**
+-     * This implementation is used to receive callbacks from the remote
+-     * service.
+-     */
+-    private val mCallback = object : IRemoteServiceCallback.Stub() {
+-        /**
+-         * This is called by the remote service regularly to tell us about
+-         * new values.  Note that IPC calls are dispatched through a thread
+-         * pool running in each process, so the code executing here is
+-         * NOT running in our main thread like most other things. So,
+-         * to update the UI, we need to use a Handler to hop over there.
+-         */
+-        override fun valueChanged(value: Int) {
+-            handler.sendMessage(handler.obtainMessage(BUMP_MSG, value, 0))
+-        }
+-    }
+-
+-    /**
+-     * Standard initialization of this activity.  Set up the UI, then wait
+-     * for the user to interact with it before doing anything.
+-     */
+-    override fun onCreate(savedInstanceState: Bundle?) {
+-        super.onCreate(savedInstanceState)
+-
+-        setContentView(R.layout.remote_service_binding)
+-
+-        // Watch for button taps.
+-        var button: Button = findViewById(R.id.bind)
+-        button.setOnClickListener(mBindListener)
+-        button = findViewById(R.id.unbind)
+-        button.setOnClickListener(unbindListener)
+-        killButton = findViewById(R.id.kill)
+-        killButton.setOnClickListener(killListener)
+-        killButton.isEnabled = false
+-
+-        callbackText = findViewById(R.id.callback)
+-        callbackText.text = "Not attached."
+-        handler = InternalHandler(callbackText)
+-    }
+-
+-    private class InternalHandler(
+-            textView: TextView,
+-            private val weakTextView: WeakReference<TextView> = WeakReference(textView)
+-    ) : Handler() {
+-        override fun handleMessage(msg: Message) {
+-            when (msg.what) {
+-                BUMP_MSG -> weakTextView.get()?.text = "Received from service: ${msg.arg1}"
+-                else -> super.handleMessage(msg)
+-            }
+-        }
++    private companion object {
++        const val TAG = "BindingActivity"
+     }
+ }
+ ```
+\ No newline at end of file

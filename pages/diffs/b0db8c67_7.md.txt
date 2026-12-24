@@ -1,0 +1,222 @@
+diff --git a/docs/blog/latest/7.md b/docs/blog/latest/7.md
+index f6b0f52f..df2e996f 100644
+--- a/docs/blog/latest/7.md
++++ b/docs/blog/latest/7.md
+@@ -85,7 +85,7 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   Last September, we shared our vision for the future of Google Play Games grounded in a core belief: the best way to drive your game's success is to deliver a world-class player experience.
+   March 11, 2026 3 min read
+-- ![](https://developer.android.com/static/blog/assets/P_Mguide_a86dec5079_cjxF5.webp) [![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/yabin-cui.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++- ![](https://developer.android.com/static/blog/assets/P_Mguide_a86dec5079_cjxF5.webp) [![View Prateek Batra's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/yabin-cui.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Boosting Android Performance: Introducing AutoFDO for the Kernel](https://developer.android.com/blog/posts/boosting-android-performance-introducing-autofdo-for-the-kernel.md.txt)
+ 
+@@ -112,15 +112,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   We want to make it faster and easier for you to build high-quality Android apps, and one way we're helping you be more productive is by putting AI at your fingertips.
+   March 5, 2026 2 min read
+-- ![](https://developer.android.com/static/blog/assets/whoop2_fcb73fdc54_hpsm4.webp) [![View Breana Tate's profile](https://developer.android.com/static/blog/assets/Breana_Tate_24c1d03bf2_1PpSPG.webp)](https://developer.android.com/blog/authors/breana-tate.md.txt)[![View Tracy Agyemang's profile](https://developer.android.com/static/blog/assets/Tracy_Agyemang_Headshot_9a0c523435_Z2epjbl.webp)](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
+-
+-  ## [How WHOOP decreased excessive partial wake lock sessions by over 90%](https://developer.android.com/blog/posts/how-whoop-decreased-excessive-partial-wake-lock-sessions.md.txt)
+-
+-  [Breana Tate](https://developer.android.com/blog/authors/breana-tate.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt)
+-
+-
+-  Building an Android app for a wearable means the real work starts when the screen turns off.
+-  March 4, 2026 4 min read
+ - ![](https://developer.android.com/static/blog/assets/battery_Performance_08d6713f94_1XPiXj.webp) [![View Alice Yuan's profile](https://developer.android.com/static/blog/assets/Alice_Yuan_552a4dd4ee_Z1cHgMW.webp)](https://developer.android.com/blog/authors/alice-yuan.md.txt) [How-tos](https://developer.android.com/blog/categories/how-tos.md.txt)
+ 
+   ## [Battery Technical Quality Enforcement is Here: How to Optimize Common Wake Lock Use Cases](https://developer.android.com/blog/posts/battery-technical-quality-enforcement-is-here-how-to-optimize-common-wake-lock-use-cases.md.txt)
+@@ -130,6 +121,15 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   In recognition that excessive battery drain is top of mind for Android users, Google has been taking significant steps to help developers build more power-efficient apps.
+   March 4, 2026 8 min read
++- ![](https://developer.android.com/static/blog/assets/whoop2_fcb73fdc54_hpsm4.webp) [![View Breana Tate's profile](https://developer.android.com/static/blog/assets/Breana_Tate_24c1d03bf2_1PpSPG.webp)](https://developer.android.com/blog/authors/breana-tate.md.txt)[![View Tracy Agyemang's profile](https://developer.android.com/static/blog/assets/Tracy_Agyemang_Headshot_9a0c523435_Z2epjbl.webp)](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
++
++  ## [How WHOOP decreased excessive partial wake lock sessions by over 90%](https://developer.android.com/blog/posts/how-whoop-decreased-excessive-partial-wake-lock-sessions.md.txt)
++
++  [Breana Tate](https://developer.android.com/blog/authors/breana-tate.md.txt), [Tracy Agyemang](https://developer.android.com/blog/authors/tracy-agyemang.md.txt)
++
++
++  Building an Android app for a wearable means the real work starts when the screen turns off.
++  March 4, 2026 4 min read
+ - ![](https://developer.android.com/static/blog/assets/android_Ecosystem_208dfb20df_1DaCXH.webp) [![View Sameer Samat's profile](https://developer.android.com/static/blog/assets/sameer_samat_a8edc4d0ef_2bRzSh.webp)](https://developer.android.com/blog/authors/sameer-samat.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [A new era for choice and openness](https://developer.android.com/blog/posts/a-new-era-for-choice-and-openness.md.txt)
+@@ -157,7 +157,7 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   We are excited to announce a major milestone in bringing mobile and desktop computing closer together on Android: connected display support has reached general availability with the Android 16 QPR3 release!
+   March 3, 2026 7 min read
+-- ![](https://developer.android.com/static/blog/assets/supercharge_99f4219536_1MIVmw.webp) [![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/trevor-johns.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++- ![](https://developer.android.com/static/blog/assets/supercharge_99f4219536_1MIVmw.webp) [![View Prateek Batra's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/trevor-johns.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [Supercharge your Android development with 6 expert tips for Gemini in Android Studio](https://developer.android.com/blog/posts/supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio.md.txt)
+ 
+@@ -184,13 +184,15 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   User expectations for AI on their devices are fundamentally shifting how they interact with their apps.
+   February 25, 2026 3 min read
+-- ![](https://developer.android.com/static/blog/assets/O_SVD_DAC_Banner_1600x476_4x1_1_21e5678d22_Kv7SQ.webp) [Events \& Programs](https://developer.android.com/blog/categories/events-and-programs.md.txt)
++- ![](https://developer.android.com/static/blog/assets/Android_17_s_Lock_Free_Message_Queue_Blog_2169eab465_1v3Azi.webp) [![View Prateek Batra's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/charles-munger.md.txt)[![View Shai Barack's profile](https://developer.android.com/static/blog/assets/shai_1d2925f4dc_2aBzdV.webp)](https://developer.android.com/blog/authors/shai-barack.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [Under the hood: Android 17's lock-free MessageQueue](https://developer.android.com/blog/posts/under-the-hood-android-17-lock-free-message-queue.md.txt)
+ 
+-  ## [Get ready for Google I/O May 19-20](https://developer.android.com/blog/posts/get-ready-for-google-io-may.md.txt)
++  [Charles Munger](https://developer.android.com/blog/authors/charles-munger.md.txt), [Shai Barack](https://developer.android.com/blog/authors/shai-barack.md.txt)
+ 
+ 
+-  Google I/O is back! Join us online as we share our latest AI breakthroughs and updates in products across the company, from Gemini to Android, Chrome, Cloud, and more.
+-  February 17, 2026 1 min read
++  In Android 17, apps targeting SDK 37 or higher will receive a new implementation of MessageQueue where the implementation is lock-free.
++  February 17, 2026 16 min read
+ [arrow_back](https://developer.android.com/blog/latest/6.md.txt)
+ 
+ #### Page 7
+@@ -205,91 +207,91 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Android Studio](https://developer.android.com/blog/topics/android-studio.md.txt)
+ - [#Google I/O](https://developer.android.com/blog/topics/google-i-o.md.txt)
+ - [#Android XR](https://developer.android.com/blog/topics/android-xr.md.txt)
+-- [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
+ - [#Adaptive \& Differentiated](https://developer.android.com/blog/topics/adaptive-and-differentiated.md.txt)
++- [#Performance](https://developer.android.com/blog/topics/performance.md.txt)
+ - [#Compose](https://developer.android.com/blog/topics/compose.md.txt)
+ - [#Jetpack Compose](https://developer.android.com/blog/topics/jetpack-compose.md.txt)
+ - [#Agentic Android development](https://developer.android.com/blog/topics/agentic-android-development.md.txt)
+ - [#Intelligent Apps](https://developer.android.com/blog/topics/intelligent-apps.md.txt)
+-- [#Adaptive apps](https://developer.android.com/blog/topics/adaptive-apps.md.txt)
++- [#Google Play](https://developer.android.com/blog/topics/google-play.md.txt)
++- [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+ - [#Android 17](https://developer.android.com/blog/topics/android-17.md.txt)
+ - [#Wear OS](https://developer.android.com/blog/topics/wear-os.md.txt)
+-- [#Google Play](https://developer.android.com/blog/topics/google-play.md.txt)
++- [#Adaptive apps](https://developer.android.com/blog/topics/adaptive-apps.md.txt)
+ - [#Adaptive development](https://developer.android.com/blog/topics/adaptive-development.md.txt)
+-- [#Memory](https://developer.android.com/blog/topics/memory.md.txt)
+ - [#R8](https://developer.android.com/blog/topics/r8.md.txt)
+ - [#Foldables](https://developer.android.com/blog/topics/foldables.md.txt)
++- [#Adaptive Games](https://developer.android.com/blog/topics/adaptive-games.md.txt)
++- [#beta](https://developer.android.com/blog/topics/beta.md.txt)
++- [#Googlebook](https://developer.android.com/blog/topics/googlebook.md.txt)
+ - [#Mobile App Development](https://developer.android.com/blog/topics/mobile-app-development.md.txt)
+-- [#Jetpack Navigation](https://developer.android.com/blog/topics/jetpack-navigation.md.txt)
+ - [#Automotive OS](https://developer.android.com/blog/topics/automotive-os.md.txt)
+-- [#beta](https://developer.android.com/blog/topics/beta.md.txt)
++- [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
+ - [#AppFunctions](https://developer.android.com/blog/topics/app-functions.md.txt)
+-- [#Android XR SDK](https://developer.android.com/blog/topics/android-xr-sdk.md.txt)
+-- [#Android Skills](https://developer.android.com/blog/topics/android-skills.md.txt)
+-- [#Jetpack](https://developer.android.com/blog/topics/jetpack.md.txt)
+-- [#Widgets](https://developer.android.com/blog/topics/widgets.md.txt)
+ - [#made by google](https://developer.android.com/blog/topics/made-by-google.md.txt)
++- [#Android Skills](https://developer.android.com/blog/topics/android-skills.md.txt)
+ - [#Android Auto](https://developer.android.com/blog/topics/android-auto.md.txt)
+-- [#Googlebook](https://developer.android.com/blog/topics/googlebook.md.txt)
+-- [#ML Kit](https://developer.android.com/blog/topics/ml-kit.md.txt)
+-- [#Adaptive Games](https://developer.android.com/blog/topics/adaptive-games.md.txt)
+-- [#Idling Resources](https://developer.android.com/blog/topics/idling-resources.md.txt)
+-- [#identity](https://developer.android.com/blog/topics/identity.md.txt)
++- [#Widgets](https://developer.android.com/blog/topics/widgets.md.txt)
++- [#Android XR SDK](https://developer.android.com/blog/topics/android-xr-sdk.md.txt)
++- [#Jetpack Navigation](https://developer.android.com/blog/topics/jetpack-navigation.md.txt)
++- [#Jetpack](https://developer.android.com/blog/topics/jetpack.md.txt)
+ - [#Nav3](https://developer.android.com/blog/topics/nav3.md.txt)
+-- [#Now In Android](https://developer.android.com/blog/topics/now-in-android.md.txt)
+-- [#Android 16](https://developer.android.com/blog/topics/android-16.md.txt)
+-- [#Large Screens](https://developer.android.com/blog/topics/large-screens.md.txt)
+-- [#Generative AI](https://developer.android.com/blog/topics/generative-ai.md.txt)
+-- [#Developer Preview](https://developer.android.com/blog/topics/developer-preview.md.txt)
+-- [#Unity](https://developer.android.com/blog/topics/unity.md.txt)
+-- [#Play Console](https://developer.android.com/blog/topics/play-console.md.txt)
+-- [#Android Developers](https://developer.android.com/blog/topics/android-developers.md.txt)
+-- [#Agent Skills](https://developer.android.com/blog/topics/agent-skills.md.txt)
+-- [#Gemini features](https://developer.android.com/blog/topics/gemini-features.md.txt)
++- [#Monetization](https://developer.android.com/blog/topics/monetization.md.txt)
++- [#Connected Apps](https://developer.android.com/blog/topics/connected-apps.md.txt)
+ - [#Engage SDK](https://developer.android.com/blog/topics/engage-sdk.md.txt)
+-- [#On-device](https://developer.android.com/blog/topics/on-device.md.txt)
+-- [#Game engine development](https://developer.android.com/blog/topics/game-engine-development.md.txt)
+-- [#intelligent eyewear](https://developer.android.com/blog/topics/intelligent-eyewear.md.txt)
+-- [#Wired XR glasses](https://developer.android.com/blog/topics/wired-xr-glasses.md.txt)
++- [#Jetpack XR SDK](https://developer.android.com/blog/topics/jetpack-xr-sdk.md.txt)
++- [#Play Console](https://developer.android.com/blog/topics/play-console.md.txt)
++- [#pixel watch](https://developer.android.com/blog/topics/pixel-watch.md.txt)
++- [#Camera X](https://developer.android.com/blog/topics/camera-x.md.txt)
++- [#Android Automotive OS](https://developer.android.com/blog/topics/android-automotive-os.md.txt)
+ - [#Profiling Manager](https://developer.android.com/blog/topics/profiling-manager.md.txt)
+-- [#Developer Preview 4](https://developer.android.com/blog/topics/developer-preview-4.md.txt)
+-- [#coroutines](https://developer.android.com/blog/topics/coroutines.md.txt)
+-- [#Gemini in Android Studio](https://developer.android.com/blog/topics/gemini-in-android-studio.md.txt)
+-- [# Quail 2](https://developer.android.com/blog/topics/quail-2.md.txt)
+-- [#AI-assisted coding](https://developer.android.com/blog/topics/ai-assisted-coding.md.txt)
+-- [#Media3](https://developer.android.com/blog/topics/media3.md.txt)
++- [#Idling Resources](https://developer.android.com/blog/topics/idling-resources.md.txt)
++- [#identity](https://developer.android.com/blog/topics/identity.md.txt)
+ - [#ExoPlayer](https://developer.android.com/blog/topics/exo-player.md.txt)
+-- [#pixel watch](https://developer.android.com/blog/topics/pixel-watch.md.txt)
+-- [#Wear OS 7](https://developer.android.com/blog/topics/wear-os-7.md.txt)
+-- [#Gemini Nano 4](https://developer.android.com/blog/topics/gemini-nano-4.md.txt)
+-- [#ML Kit Prompt API](https://developer.android.com/blog/topics/ml-kit-prompt-api.md.txt)
+-- [#Jetpack XR SDK](https://developer.android.com/blog/topics/jetpack-xr-sdk.md.txt)
+-- [#App Memory Limits](https://developer.android.com/blog/topics/app-memory-limits.md.txt)
+-- [#Android Vitals](https://developer.android.com/blog/topics/android-vitals.md.txt)
+-- [#Multi-Process Architecture](https://developer.android.com/blog/topics/multi-process-architecture.md.txt)
+-- [#Security](https://developer.android.com/blog/topics/security.md.txt)
++- [#Media3](https://developer.android.com/blog/topics/media3.md.txt)
++- [#Now In Android](https://developer.android.com/blog/topics/now-in-android.md.txt)
+ - [#Passkeys](https://developer.android.com/blog/topics/passkeys.md.txt)
++- [#ML Kit Prompt API](https://developer.android.com/blog/topics/ml-kit-prompt-api.md.txt)
++- [#Gemini in Android Studio](https://developer.android.com/blog/topics/gemini-in-android-studio.md.txt)
++- [#Android 16](https://developer.android.com/blog/topics/android-16.md.txt)
+ - [#Wireless Debugging](https://developer.android.com/blog/topics/wireless-debugging.md.txt)
+-- [#ADB Wi-Fi 2.0](https://developer.android.com/blog/topics/adb-wi-fi-2-0.md.txt)
+-- [#Android Automotive OS](https://developer.android.com/blog/topics/android-automotive-os.md.txt)
+-- [#Compose-first](https://developer.android.com/blog/topics/compose-first.md.txt)
+ - [#Google Play subscriptions](https://developer.android.com/blog/topics/google-play-subscriptions.md.txt)
+-- [#Android Bench](https://developer.android.com/blog/topics/android-bench.md.txt)
+ - [#Android MCP](https://developer.android.com/blog/topics/android-mcp.md.txt)
++- [#Compose-first](https://developer.android.com/blog/topics/compose-first.md.txt)
++- [#Multi-Process Architecture](https://developer.android.com/blog/topics/multi-process-architecture.md.txt)
++- [#On-device](https://developer.android.com/blog/topics/on-device.md.txt)
++- [# Quail 2](https://developer.android.com/blog/topics/quail-2.md.txt)
++- [#Security](https://developer.android.com/blog/topics/security.md.txt)
++- [#Wear OS 7](https://developer.android.com/blog/topics/wear-os-7.md.txt)
++- [#Android Bench](https://developer.android.com/blog/topics/android-bench.md.txt)
++- [#Developer Preview](https://developer.android.com/blog/topics/developer-preview.md.txt)
++- [#Gemini features](https://developer.android.com/blog/topics/gemini-features.md.txt)
++- [#Agent Skills](https://developer.android.com/blog/topics/agent-skills.md.txt)
++- [#Gemini Nano 4](https://developer.android.com/blog/topics/gemini-nano-4.md.txt)
++- [#Unity](https://developer.android.com/blog/topics/unity.md.txt)
++- [#Android X](https://developer.android.com/blog/topics/android-x.md.txt)
++- [#Android 18](https://developer.android.com/blog/topics/android-18.md.txt)
+ - [#Gemini Nano](https://developer.android.com/blog/topics/gemini-nano.md.txt)
+-- [#Connected Apps](https://developer.android.com/blog/topics/connected-apps.md.txt)
+-- [#Camera X](https://developer.android.com/blog/topics/camera-x.md.txt)
+-- [#Monetization](https://developer.android.com/blog/topics/monetization.md.txt)
++- [#Wired XR glasses](https://developer.android.com/blog/topics/wired-xr-glasses.md.txt)
++- [#Generative AI](https://developer.android.com/blog/topics/generative-ai.md.txt)
++- [#Android Vitals](https://developer.android.com/blog/topics/android-vitals.md.txt)
+ - [#aosp](https://developer.android.com/blog/topics/aosp.md.txt)
+-- [#Android 18](https://developer.android.com/blog/topics/android-18.md.txt)
+-- [#Android X](https://developer.android.com/blog/topics/android-x.md.txt)
+-- [#authentication](https://developer.android.com/blog/topics/authentication)
++- [#coroutines](https://developer.android.com/blog/topics/coroutines.md.txt)
++- [#Large Screens](https://developer.android.com/blog/topics/large-screens.md.txt)
++- [#intelligent eyewear](https://developer.android.com/blog/topics/intelligent-eyewear.md.txt)
++- [#Developer Preview 4](https://developer.android.com/blog/topics/developer-preview-4.md.txt)
++- [#Android Developers](https://developer.android.com/blog/topics/android-developers.md.txt)
++- [#AI-assisted coding](https://developer.android.com/blog/topics/ai-assisted-coding.md.txt)
++- [#Game engine development](https://developer.android.com/blog/topics/game-engine-development.md.txt)
++- [#ADB Wi-Fi 2.0](https://developer.android.com/blog/topics/adb-wi-fi-2-0.md.txt)
++- [#App Memory Limits](https://developer.android.com/blog/topics/app-memory-limits.md.txt)
+ - [#CredentialManager](https://developer.android.com/blog/topics/credential-manager)
++- [#authentication](https://developer.android.com/blog/topics/authentication)
+ - [#Layouts](https://developer.android.com/blog/topics/layouts)
+-- [#Window Size Classes](https://developer.android.com/blog/topics/blog-topic)
+-- [#usage-based billing GenAI apps](https://developer.android.com/blog/topics/usage-based-billing-gen-ai-apps)
+ - [#Remote Compose](https://developer.android.com/blog/topics/remote-compose)
+ - [#Android intelligence](https://developer.android.com/blog/topics/android-intelligence.md.txt)
++- [#usage-based billing GenAI apps](https://developer.android.com/blog/topics/usage-based-billing-gen-ai-apps)
++- [#Window Size Classes](https://developer.android.com/blog/topics/blog-topic)
+ Stay in the loop
+ 
+ 

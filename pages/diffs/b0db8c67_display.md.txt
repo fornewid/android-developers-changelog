@@ -1,0 +1,91 @@
+diff --git a/docs/media/grow/ultra-hdr/display.md b/docs/media/grow/ultra-hdr/display.md
+index d6b7bede..5cb6a42d 100644
+--- a/docs/media/grow/ultra-hdr/display.md
++++ b/docs/media/grow/ultra-hdr/display.md
+@@ -22,7 +22,7 @@ whether graphics support Ultra HDR, and how to display them properly.
+ Ultra HDR images contain a [*gain map*](https://developer.android.com/guide/topics/media/platform/hdr-image-format#gain_map-generation). The gain map is
+ used to determine the increased brightness of each pixel in the image. To verify
+ if an image is in the Ultra HDR format, convert the image or drawable into a
+-[`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt) and call [`Bitmap.hasGainMap()`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt#hasGainmap())
++[`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt) and call [`Bitmap.hasGainmap()`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt#hasGainmap())
+ (available since Android 14) to check if it has a gain map.
+ 
+ ## Configure your window to display Ultra HDR
+@@ -41,34 +41,54 @@ the device is running Android 14 or higher.)
+ 
+ ## Putting it all together
+ 
+-The following code shows how the whole process looks. This code assumes an image
+-is loaded into a Bitmap, and checks if the image has a gain map. If it does, the
+-code switches the window's color mode to [`COLOR_MODE_HDR`](https://developer.android.com/reference/android/content/pm/ActivityInfo.md.txt#COLOR_MODE_HDR). If
+-the image does not have a gain map, the code switches the window to the default
+-color mode.
++The following Jetpack Compose composable displays a [`Bitmap`](https://developer.android.com/reference/android/graphics/Bitmap.md.txt). On
++Android 14 and higher, it switches the host activity window's
++color mode to [`COLOR_MODE_HDR`](https://developer.android.com/reference/android/content/pm/ActivityInfo.md.txt#COLOR_MODE_HDR) if the image has a gain map,
++or to the default color mode if it doesn't, and restores the previous color mode
++when the composable leaves composition.
+ 
+-### Kotlin
+ 
+ ```kotlin
+-val bitmap = /* Get Bitmap from Image Resource */
+-binding.imageContainer.setImageBitmap(bitmap)
+-
+-// Set color mode of the activity to the correct color mode.
+-requireActivity().window.colorMode =
+-   if (bitmap.hasGainmap()) ActivityInfo.COLOR_MODE_HDR else ActivityInfo.COLOR_MODE_DEFAULT
++@Composable
++fun UltraHdrImage(
++    bitmap: Bitmap,
++    contentDescription: String?,
++    modifier: Modifier = Modifier,
++) {
++    val activity = LocalActivity.current
++    val imageBitmap = remember(bitmap) { bitmap.asImageBitmap() }
++    val hasGainmap =
++        Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
++            bitmap.hasGainmap()
++
++    DisposableEffect(activity, hasGainmap) {
++        val window = activity?.window
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && window != null) {
++            val previousColorMode = window.colorMode
++            // Set color mode of the activity to the correct color mode.
++            window.colorMode =
++                if (hasGainmap) {
++                    ActivityInfo.COLOR_MODE_HDR
++                } else {
++                    ActivityInfo.COLOR_MODE_DEFAULT
++                }
++            onDispose {
++                window.colorMode = previousColorMode
++            }
++        } else {
++            onDispose {}
++        }
++    }
++
++    Image(
++        bitmap = imageBitmap,
++        contentDescription = contentDescription,
++        modifier = modifier,
++    )
++}
+ ```
+ 
+-### Java
+-
+-```java
+-final Bitmap bitmap = /* Get Bitmap from Image Resource */
+-binding.imageContainer.setImageBitmap(bitmap);
+-
+-// Set color mode of the activity to the correct color mode.
+-int colorMode = ActivityInfo.COLOR_MODE_DEFAULT;
+-if (bitmap.hasGainmap()) colorMode = ActivityInfo.COLOR_MODE_HDR;
+-requireActivity().getWindow().setColorMode(colorMode);
+-```
++<br />
+ 
+ ## Additional resources
+ 

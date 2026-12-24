@@ -1,0 +1,13 @@
+diff --git a/docs/blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview.md b/docs/blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview.md
+index 3ec823ed..97536666 100644
+--- a/docs/blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview.md
++++ b/docs/blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview.md
+@@ -115,7 +115,7 @@ Continue reading
+ 
+   To further help bring your ML Kit Prompt API use cases to production, we are excited to announce Automated Prompt Optimization (APO) targeting On-Device models on Vertex AI. Automated Prompt Optimization is a tool that helps you automatically find the optimal prompt for your use cases.
+   January 28, 2026 3 min read
+-- ![](https://developer.android.com/static/blog/assets/kakao_8769e675f9_Pq2bf.webp) [![View Caren Chang's profile](https://developer.android.com/static/blog/assets/Caren_Chang_e58d793559_Z7OUJq.webp)](https://developer.android.com/blog/authors/caren-chang.md.txt)[![View Chengji Yan's profile](https://developer.android.com/static/blog/assets/Chengji_Yan_575ccacca8_1LkRjE.webp)](https://developer.android.com/blog/authors/chengji-yan.md.txt)[![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/penny-li.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++- ![](https://developer.android.com/static/blog/assets/kakao_8769e675f9_Pq2bf.webp) [![View Caren Chang's profile](https://developer.android.com/static/blog/assets/Caren_Chang_e58d793559_Z7OUJq.webp)](https://developer.android.com/blog/authors/caren-chang.md.txt)[![View Chengji Yan's profile](https://developer.android.com/static/blog/assets/Chengji_Yan_575ccacca8_1LkRjE.webp)](https://developer.android.com/blog/authors/chengji-yan.md.txt)[![View Prateek Batra's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/penny-li.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+ 
+   ## [ML Kit's Prompt API: Unlock Custom On-Device Gemini Nano Experiences](https://developer.android.com/blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md.txt)
+ 

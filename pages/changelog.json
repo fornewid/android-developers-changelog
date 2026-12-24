@@ -1,5 +1,195 @@
 [
   {
+    "date": "2026-12-24T15:08:47Z",
+    "commit_hash": "b0db8c67",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/device-ai/litert/litert-runtime/skill\" target=\"_blank\">Build an Android app with the LiteRT CompiledModel API</a>",
+        "path": "agents/skills/device-ai/litert/litert-runtime/skill.md",
+        "summary": "Updated the LiteRT runtime documentation to include a new code snippet and explanation for loading compiled models directly from on-disk paths (such as AI packs or internal storage) via `createCompiledModelFromFile`. Additionally, minor formatting improvements and code block splits were introduced across the implementation steps.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/identity/restore-credentials/skill\" target=\"_blank\">Restore Credentials</a>",
+        "path": "agents/skills/identity/restore-credentials/skill.md",
+        "summary": "Updated the Restore Credentials skill documentation to clarify the AI agent's boundary regarding backend implementation: the agent must focus exclusively on client-side Android integration unless explicitly asked, and must present a comprehensive post-implementation checklist of backend guidelines once the client work is finished.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog\" target=\"_blank\">The Android</a>",
+        "path": "blog.md",
+        "summary": "Updated the 'Product News' section in the blog documentation to feature recent articles covering Android Runtime (ART) time-based garbage collection, Google Play 2026 highlights, and the refreshed AndroidX Biometric libraries for Jetpack Compose. This keeps developers informed about the latest tooling updates and platform architectural changes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_blog.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/case-studies\" target=\"_blank\">Case Studies</a>",
+        "path": "blog/categories/case-studies.md",
+        "summary": "Corrected author profile link texts and avatars in the case studies blog category documentation, ensuring that author names match their respective profile links properly.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_case-studies.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/events-and-programs\" target=\"_blank\">Events \\& Programs</a>",
+        "path": "blog/categories/events-and-programs.md",
+        "summary": "Updated the author profile link from István Nádor to Prateek Batra for the 'Fully Optimized: Wrapping up Performance Spotlight Week' blog post entry in the events and programs category page. This ensures correct attribution for the blog post.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_events-and-programs.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/10\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/10.md",
+        "summary": "The blog index documentation was updated to reorder, add, and replace several recent Android developer blog posts. These updates ensure that developers browsing the latest announcements see the most current articles regarding CameraX 1.5, Google Play tools, ML Kit's Prompt API, and case studies on Gemini Nano integration.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/11\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/11.md",
+        "summary": "Updated the latest blog listings to reorder the Jetpack XR SDK content and refreshed the categorized topic tags at the bottom of the page, ensuring accurate indexing and navigation for recent Android announcements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/3\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/3.md",
+        "summary": "Updated the blog listing page to reorder and adjust blog post entries (such as Tinder's R8 analyzer and Media3 updates) along with minor author and tag list reordering. These changes ensure the documentation accurately reflects the latest article feeds and metadata without introducing functional breaking changes.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/4\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/4.md",
+        "summary": "Updated blog post references in the Android developer documentation, swapping author credits, titles, and metadata for the 'Build intelligent Android apps' series entries, alongside minor tag reordering.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/5\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/5.md",
+        "summary": "Updated the latest Android developer blog feed documentation (5.md) to reorder, add, and remove specific Google I/O 2026 announcements. This update reflects the latest content rollouts, including entries on Wear OS 7, Google Play updates, 17 things to know for Android developers, and Android XR SDK Developer Preview 4.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/6\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/6.md",
+        "summary": "Updated the blog listing document to reorder, add, or adjust entries regarding recent Android developer news, including updates on Jetpack Compose, Android 17 betas, Android Studio releases, and platform requirements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/7\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/7.md",
+        "summary": "Updated the blog listing page to replace an outdated Google I/O event entry with a technical post about Android 17's lock-free MessageQueue, adjusted author and profile metadata for multiple entries, and updated the list of categorized topic tags at the bottom of the page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/8\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/8.md",
+        "summary": "Updated the latest Android blog landing page to feature recent announcements, including Google I/O 2026 details and Android 17 Beta updates, while re-ordering and correcting several author profiles and post listings.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview\" target=\"_blank\">Announcing Gemma 4 in the AICore Developer Preview</a>",
+        "path": "blog/posts/announcing-gemma-4-in-the-ai-core-developer-preview.md",
+        "summary": "Updated author profile reference in the related blog post section, replacing István Nádor with Prateek Batra.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_announcing-gemma-4-in-the-ai-core-developer-preview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-intelligent-android-apps-cloud-and-hybrid-inference\" target=\"_blank\">Build intelligent Android apps: Cloud and hybrid inference</a>",
+        "path": "blog/posts/build-intelligent-android-apps-cloud-and-hybrid-inference.md",
+        "summary": "The git diff shows a reorganization of the \"Continue reading\" related articles section at the bottom of the \"Build intelligent Android apps: Cloud and hybrid inference\" blog post. Specifically, the card for the on-device inference post was moved to correct the chronological or logical display order among the recommended blog posts.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_build-intelligent-android-apps-cloud-and-hybrid-inference.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-intelligent-android-apps-in-app-agentic-workflows\" target=\"_blank\">Build intelligent Android apps: In-app agentic workflows</a>",
+        "path": "blog/posts/build-intelligent-android-apps-in-app-agentic-workflows.md",
+        "summary": "Updated the \"Continue reading\" section links, authors, images, and descriptions for related blog posts in the intelligent Android apps series. This fixes mismatched metadata and ensures the correct titles, authors, and preview images correspond to their respective articles on AppFunctions and on-device inference.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_build-intelligent-android-apps-in-app-agentic-workflows.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-intelligent-android-apps-introduction-to-jetpacker\" target=\"_blank\">Build intelligent Android apps: Introduction to Jetpacker</a>",
+        "path": "blog/posts/build-intelligent-android-apps-introduction-to-jetpacker.md",
+        "summary": "Updated the \"Continue reading\" section of the blog post to correct and reorder article references, author attributions (switching between Ben Weiss and Caren Chang), and associated metadata. This ensures readers are directed to the correct subsequent articles in the series with accurate contextual summaries.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_build-intelligent-android-apps-introduction-to-jetpacker.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-intelligent-android-apps-on-device-inference\" target=\"_blank\">Build intelligent Android apps: On-device inference</a>",
+        "path": "blog/posts/build-intelligent-android-apps-on-device-inference.md",
+        "summary": "Reordered the 'Continue reading' section recommendations at the bottom of the document to place the Jetpacker introduction card after the AppFunctions article, improving the chronological or contextual flow of the blog post series links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_build-intelligent-android-apps-on-device-inference.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop\" target=\"_blank\">LLM flexibility, Agent Mode improvements, and new agentic experiences in Android Studio Otter 3 Feature Drop</a>",
+        "path": "blog/posts/llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop.md",
+        "summary": "Updated author profile references within the blog post metadata to replace István Nádor with Prateek Batra.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_llm-flexibility-agent-mode-improvements-and-new-agentic-experiences-in-android-studio-otter-3-feature-drop.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/security\" target=\"_blank\">#Security</a>",
+        "path": "blog/topics/security.md",
+        "summary": "The author attribution profile link for István Nádor was updated to Prateek Batra in the security blog topic page, ensuring correct author representation and metadata alignment.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_security.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/background-work/services/aidl\" target=\"_blank\">Android Interface Definition Language (AIDL)</a>",
+        "path": "develop/background-work/services/aidl.md",
+        "summary": "Updated the AIDL sample code documentation to feature a simplified, modern Kotlin implementation. The new code uses `ComponentActivity`, `lifecycleScope`, and coroutines instead of legacy UI elements, handlers, and complex multi-service binding, making it easier for developers to understand standard service binding and remote calls.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_aidl.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/grow/ultra-hdr/display\" target=\"_blank\">Display Ultra HDR images</a>",
+        "path": "media/grow/ultra-hdr/display.md",
+        "summary": "The Ultra HDR display documentation was updated to replace the legacy View-based code snippet with a modern Jetpack Compose example. The new composable implementation utilizes a `DisposableEffect` to automatically manage and restore the activity window's color mode based on the presence of an image gain map, aligning the documentation with recommended modern Android UI development practices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_display.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/cars/apps/library/customization\" target=\"_blank\">Customize your app</a>",
+        "path": "training/cars/apps/library/customization.md",
+        "summary": "Updated documentation for Car App Library version 1.9 and higher to clarify app theming behavior starting in Car App API level 9. The changes explain that hosts on Android Automotive OS now apply dynamic, OEM-provided styling by default, clarify how to override getCarAppThemeSource() to control styling preferences, and refine the instructions for declaring a custom theme in the app manifest when opting into app theming.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b0db8c67_customization.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-23T15:09:36Z",
     "commit_hash": "7affaf08",
     "entries": [

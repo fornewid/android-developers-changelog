@@ -1,0 +1,24 @@
+diff --git a/docs/training/cars/apps/library/customization.md b/docs/training/cars/apps/library/customization.md
+index aa1b2175..fb6a709d 100644
+--- a/docs/training/cars/apps/library/customization.md
++++ b/docs/training/cars/apps/library/customization.md
+@@ -30,13 +30,12 @@ the default vehicle theme.
+ 
+ ### Opt in to app theming (Car App Library Version 1.9 and higher)
+ 
+-To opt in to app theming, you must declare a custom theme in your app's
+-manifest file. Starting in Car App API level 9, hosts on Android Automotive OS
+-can apply dynamic, OEM-provided styling to your app's templates. If you don't
+-declare a custom theme in the manifest, your app adopts the default vehicle
+-theming. To control whether your app adopts system styling or retains your
+-custom app theme, override [`getCarAppThemeSource()`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt#getCarAppThemeSource()) in your
+-[`CarAppService`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt) implementation as follows:
++Starting in Car App API level 9, hosts on Android Automotive OS can apply
++dynamic, OEM-provided styling to your app's templates by default. To control
++whether your app adopts system styling or retains your custom app theme,
++override [`getCarAppThemeSource()`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt#getCarAppThemeSource()) in your [`CarAppService`](https://developer.android.com/reference/androidx/car/app/CarAppService.md.txt)
++implementation. If you opt in to app theming with custom theme attributes, also
++declare a custom theme in your app's manifest file.
+ 
+ > [!IMPORTANT]
+ > **Important:** Apps that add custom theming to Car App Library components with version 1.9 or higher **must support both light and dark themes** . For details, see the [Car app quality guidelines](https://developer.android.com/docs/quality-guidelines/car-app-quality.md.txt#theming).
