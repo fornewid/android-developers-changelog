@@ -10,7 +10,7 @@ source: md.txt
 
 # Beyond the smartphone: How JioHotstar optimized its UX for foldables and tablets
 
-3 min read ![](https://developer.android.com/static/blog/assets/beyond_Smartphone_e17b5979d9_TVvtm.webp) 26 Jan 2026 [![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/prateek-batra.md.txt) [Prateek Batra](https://developer.android.com/blog/authors/prateek-batra.md.txt) Developer Relations Engineer, Android Adaptive Apps
+3 min read ![](https://developer.android.com/static/blog/assets/beyond_Smartphone_e17b5979d9_TVvtm.webp) 26 Jan 2026 [![View Prateek Batra's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/prateek-batra.md.txt) [Prateek Batra](https://developer.android.com/blog/authors/prateek-batra.md.txt) Developer Relations Engineer, Android Adaptive Apps
 
 ### **Beyond Phones: How JioHotstar Built an Adaptive UX**
 
@@ -85,7 +85,7 @@ Written by:
   ###### Developer Relations Engineer
 
   [read_more
-  View profile](https://developer.android.com/blog/authors/prateek-batra) ![](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg) ![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)
+  View profile](https://developer.android.com/blog/authors/prateek-batra) ![](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg) ![View Prateek Batra's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)
 Continue reading
 - ![](https://developer.android.com/static/blog/assets/ABL_159_Case_Study_Porter_uses_Profiling_Manager_Cover_01_9f0bb59a7b_1WLhDU.webp) [![View Alice Yuan's profile](https://developer.android.com/static/blog/assets/Alice_Yuan_552a4dd4ee_Z1cHgMW.webp)](https://developer.android.com/blog/authors/alice-yuan.md.txt)[![View Todd Burner's profile](https://developer.android.com/static/blog/assets/unnamed_33_b9a3b4bb69_Z2jRgu1.webp)](https://developer.android.com/blog/authors/todd-burner.md.txt)[![View Shaique Khan's profile](https://developer.android.com/static/blog/assets/dsc0_d020d7ac4e_Z24Wunu.webp)](https://developer.android.com/blog/authors/shaique-khan.md.txt) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
 

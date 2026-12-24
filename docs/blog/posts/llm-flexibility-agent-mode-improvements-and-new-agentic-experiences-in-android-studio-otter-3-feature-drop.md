@@ -10,7 +10,7 @@ source: md.txt
 
 # LLM flexibility, Agent Mode improvements, and new agentic experiences in Android Studio Otter 3 Feature Drop
 
-9 min read ![](https://developer.android.com/static/blog/assets/as_Otter3feb_2dc12a1b18_ZUOMxT.webp) 15 Jan 2026 [![View Sandhya Mohan's profile](https://developer.android.com/static/blog/assets/Sandhya_Mohan_30435468a9_1PwJsP.webp)](https://developer.android.com/blog/authors/sandhya-mohan.md.txt)[![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/trevor-johns.md.txt) [Sandhya Mohan](https://developer.android.com/blog/authors/sandhya-mohan.md.txt) \& [Trevor Johns](https://developer.android.com/blog/authors/trevor-johns.md.txt) We are excited to announce that Android Studio Otter 3 Feature Drop is now stable! This feature-packed release brings a huge update to your agentic workflows in Android Studio, and offers you more flexibility and control for how you use AI to help you build Android apps.
+9 min read ![](https://developer.android.com/static/blog/assets/as_Otter3feb_2dc12a1b18_ZUOMxT.webp) 15 Jan 2026 [![View Sandhya Mohan's profile](https://developer.android.com/static/blog/assets/Sandhya_Mohan_30435468a9_1PwJsP.webp)](https://developer.android.com/blog/authors/sandhya-mohan.md.txt)[![View Prateek Batra's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/trevor-johns.md.txt) [Sandhya Mohan](https://developer.android.com/blog/authors/sandhya-mohan.md.txt) \& [Trevor Johns](https://developer.android.com/blog/authors/trevor-johns.md.txt) We are excited to announce that Android Studio Otter 3 Feature Drop is now stable! This feature-packed release brings a huge update to your agentic workflows in Android Studio, and offers you more flexibility and control for how you use AI to help you build Android apps.
 
 - **Bring Your Own Model:**You can now use any LLM to power the AI functionality in Android Studio.
 - **Agent Mode Enhancements:** You can now more easily have Agent Mode interact with your app on devices, review and accept suggested changes, and have multiple conversations threads.
@@ -215,9 +215,9 @@ Written by:
   ###### Staff Developer Programs Engineer
 
   [read_more
-  View profile](https://developer.android.com/blog/authors/trevor-johns) ![](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg) ![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)
+  View profile](https://developer.android.com/blog/authors/trevor-johns) ![](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg) ![View Prateek Batra's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)
 Continue reading
-- ![](https://developer.android.com/static/blog/assets/as_Otter2_96831eedef_hH9yT.webp) [![View Sandhya Mohan's profile](https://developer.android.com/static/blog/assets/Sandhya_Mohan_30435468a9_1PwJsP.webp)](https://developer.android.com/blog/authors/sandhya-mohan.md.txt)[![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/trevor-johns.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/as_Otter2_96831eedef_hH9yT.webp) [![View Sandhya Mohan's profile](https://developer.android.com/static/blog/assets/Sandhya_Mohan_30435468a9_1PwJsP.webp)](https://developer.android.com/blog/authors/sandhya-mohan.md.txt)[![View Prateek Batra's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/trevor-johns.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Android Studio Otter 2 Feature Drop is stable!](https://developer.android.com/blog/posts/android-studio-otter-2-feature-drop-is-stable.md.txt)
 
@@ -226,7 +226,7 @@ Continue reading
 
   The Android Studio Otter 2 Feature Drop is here to supercharge your productivity.
   December 4, 2025 3 min read
-- ![](https://developer.android.com/static/blog/assets/supercharge_99f4219536_1MIVmw.webp) [![View István Nádor's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/trevor-johns.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+- ![](https://developer.android.com/static/blog/assets/supercharge_99f4219536_1MIVmw.webp) [![View Prateek Batra's profile](https://developer.android.com/static/blog/assets/default-avatar.DvQ_6oi6_Z1SMg9h.svg)](https://developer.android.com/blog/authors/trevor-johns.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
 
   ## [Supercharge your Android development with 6 expert tips for Gemini in Android Studio](https://developer.android.com/blog/posts/supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio.md.txt)
 

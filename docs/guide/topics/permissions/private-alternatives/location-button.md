@@ -47,7 +47,7 @@ recognizable, you can modify the following visual elements:
 ## Implement the location button
 
 To integrate the location button, use the
-[Jetpack Library](https://developer.android.com/jetpack/androidx/releases/core-locationbutton#1.0.0-alpha01). This library simplifies setup,
+[Jetpack Library](https://developer.android.com/jetpack/androidx/releases/core-locationbutton.md.txt#1.0.0-alpha01). This library simplifies setup,
 handles secure rendering on newer platforms, and provides a fallback for
 apps targeting Android 16 and lower.
 

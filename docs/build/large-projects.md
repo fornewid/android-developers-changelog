@@ -339,12 +339,12 @@ Android applications and Android libraries, in the
 `build-logic/conventions/src/main/kotlin/com/example/internal/CommonConfiguration.kt`
 file:
 
-```kotlin
-package com.example.internal
 
+```kotlin
 internal class CommonConfiguration(
   private val commonExtension: CommonExtension,
 ) {
+
   fun configure(): Unit = commonExtension.run {
     compileSdk {
       version = release(36) {
@@ -363,6 +363,8 @@ internal class CommonConfiguration(
   }
 }
 ```
+
+<br />
 
 The helper class usually grows over time, as build requirements grow and change.
 

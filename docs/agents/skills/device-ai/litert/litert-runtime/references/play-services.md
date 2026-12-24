@@ -94,7 +94,10 @@ import com.google.android.gms.litert.client.LiteRtInitializationOptions
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
+```
 
+
+```kotlin
 object PlayServicesEnvironment {
     private val mutex = Mutex()
     private var environment: Environment? = null
@@ -107,6 +110,8 @@ object PlayServicesEnvironment {
     }
 }
 ```
+
+<br />
 
 `setEnableGpu` is `false` by default; without it, `CompiledModel.create` with
 `Accelerator.GPU` fails. When the device can't load the GPU accelerator,
@@ -128,6 +133,7 @@ devices with an older Play services LiteRT module, it crashes the process with
 - **Step 2** : Remove the `environment` property and give `Classifier` an `environment: Environment` constructor parameter, which `CompiledModel.create` receives. When no `ViewModel` caller retries on the CPU as in Step 3, pass `CompiledModel.Options(accelerator, Accelerator.CPU)` so the model runs on the CPU when the Play services GPU module isn't loaded. Everything else in Step 2 stays.
 - **Step 3** : In `load`, get the `Environment` before creating the `Classifier`, inside the same `scope.launch`:
 
+
 ```kotlin
 val environment = try {
     PlayServicesEnvironment.get(appContext)
@@ -138,6 +144,8 @@ val environment = try {
 if (classifier != null) return@launch
 classifier = Classifier(appContext, preferred, environment)
 ```
+
+<br />
 
 Pass the same `environment` to the CPU retry. The GPU-to-CPU fallback, the
 buffers, `infer`, and `close` stay as in the skill.

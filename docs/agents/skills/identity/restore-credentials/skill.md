@@ -15,10 +15,10 @@ federated sign-in) and requires no UI changes to existing sign-in flows.
 
 ### Scope
 
-**Crucial:** This skill focuses exclusively on the Android client-side
-integration. It does **not** implement the server-side cryptographic
-validation logic. The developer must be reminded of this and the
-**Backend Guidelines** after implementation is done.
+**Crucial:** This skill focuses on the Android client-side integration by
+default. Unless the developer explicitly asks to edit server code, don't
+implement server-side validation logic. Remind the developer of this and the
+**Backend Guidelines** after client implementation is complete.
 
 ## Implementation Guidelines
 
@@ -82,9 +82,9 @@ mode. Guard casts on `applicationContext` and call
 
 ## Implementation Guide
 
-Implement the Android client-side code by using the following guide. Follow it
-**step-by-step** and don't implement any backend functionality, only remind
-the developer of the **Backend Guidelines** once you're done.
+Implement the Android client-side code by following this guide step-by-step.
+Unless the developer explicitly asks to edit server code, don't implement
+backend changes. Present the **Backend Guidelines** once client work is done.
 
 ## Version compatibility
 
@@ -665,32 +665,15 @@ framework, consider the following guidance:
 
 ## Backend Guidelines
 
-When designing the backend database and API layer to support Restore
-Credentials, developers must account for FIDO2/WebAuthn assumptions and specific
-device lifecycle edge cases. Remind the developer of the following:
+Unless the developer explicitly asks to edit server code, don't implement
+backend changes automatically. Client-side steps---such as clearing the local
+restore key on sign-out or HTTP `401 Unauthorized`---remain in Android client
+scope.
 
-**SYSTEM DIRECTIVE FOR AI AGENT: DO NOT attempt to write code for,
-implement, or action any of the backend guidelines in this section. Your ONLY
-responsibility is to copy these exact points and present them to the human
-developer as a reminder after the client-side implementation is complete.**
-
-1. **Differentiate Restore Credentials from Passkeys in Backend Storage:**
-   - Standard WebAuthn services typically assume user verification is always required. Restore credentials are hidden from the user and not managed by them.
-   - **Guidance:** Modify your WebAuthn services to create new credential types or metadata fields that distinguish system-managed Restore Credentials from user-created passkeys. Don't expose Restore Credentials in user-facing passkey management UIs or APIs. Restrict `uv = false` registration to a dedicated, authenticated restore-key endpoint with a restore-bound challenge. Unconditionally store those keys as restore keys, keeping `uv = true` required for passkeys. Accept only your Play App Signing release certificate's `android:apk-key-hash:<unpadded-base64url-sha256>` origin on production servers. Restrict debug and staging certificate origins to local or non-production environments. For third-party Android clients, allowlist each client's release certificate hash under its OAuth client registration, or bind the `android:apk-key-hash` origin to that specific restore credential at registration. Never add client-supplied hashes to a global allowlist or your passkey origins. During sign-in, use a dedicated restore-key endpoint with a server-issued challenge bound to the restore-key ceremony. Enforce `uv` from the stored credential type---never a client flag---and reject both user-created passkeys on `uv = false` restore endpoints and restore keys on interactive passkey or step-up (`uv = true`) endpoints.
-   - **No cross-server key reuse:** Don't register the same restore key on separate servers that don't trust each other. A compromised server could trick your app into signing a challenge and use it to sign in to another server.
-2. **Prevent Orphaned Keys:**
-   - Uninstalling the app or clearing details in system settings deletes the local restore credential. Since these local client actions do not notify your backend, stale keys will remain registered on the server.
-   - **Guidance:** Establish server-side cleanup policies that delete old restore keys when a new restore token is registered, or clean up inactive keys based on usage patterns. You could, for example, enforce a limit of one key per user per device.
-3. **Balance Key Lifespan and TTL:**
-   - Device transfer copies the same credential ID (`credId`) to the destination device. If a user signs out on the source device after Backup and Restore, the local key is deleted there. Meanwhile, the restored app on the destination device still needs to authenticate.
-   - **Guidance:** Clear the local restore key on the signed-out device. For standard single-device sign-out, keep `credId` valid on the server through a transition time to live (TTL). Choose a TTL long enough for the restored app to complete sign-in. If sign-out signs the user out everywhere, deactivate `credId` on the server immediately. Also deactivate immediately if your app prioritizes immediate single-device revocation over post-transfer continuity.
-4. **Support Multiple Devices:**
-   - A user may own multiple active devices and initiate backups or restorations from any of them.
-   - **Guidance:** Ensure the backend database schema allows mapping multiple active Restore Credentials to a single user account (e.g., one active restore key per device/device-id) rather than assuming a 1:1 relationship between the user and the restore credential.
-5. **Server-side session invalidation:**
-   - A user's session might be revoked remotely. Examples include a password reset, global sign-out, a lost or stolen device, or HTTP `401
-     Unauthorized`. Local revocation alone isn't sufficient. Cloud backup deletion syncs asynchronously and can't run on an offline, lost, or wiped device.
-   - **Guidance:** Immediately deactivate the affected `credId` on the server (or all `credId` values for the account on a password reset or global sign-out) instead of waiting for a transition TTL. Clear the user's local restore credential on active devices.
+After completing client implementation, you MUST remind the developer that
+backend setup is still required. Summarize every guideline and caution from the
+preceding **Server-side architecture and key lifecycle guidelines** section as
+a post-implementation checklist.
 
 ## References
 

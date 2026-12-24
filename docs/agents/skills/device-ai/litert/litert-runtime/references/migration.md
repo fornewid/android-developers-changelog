@@ -87,6 +87,7 @@ one path:
 - **Path B (no device)**: Don't capture. Report the capture and the device
   comparison of Step 6 to the user as post-implementation steps.
 
+
 ```kotlin
 // Before the dependency swap: record the legacy app's output for one fixed
 // input, one value per line.
@@ -109,6 +110,8 @@ fun readGoldenOutput(testContext: Context, path: String = "golden/output.txt"): 
         reader.readLines().filter { it.isNotBlank() }.map { it.toFloat() }.toFloatArray()
     }
 ```
+
+<br />
 
 ## 3. Swap the dependencies
 
@@ -148,11 +151,14 @@ grep -rl 'org\.tensorflow\.lite\.support' --include='*.java' --include='*.kt' --
 An app that never used the Support library doesn't add it. Without the Support
 library, load labels from assets:
 
+
 ```kotlin
 // Replaces FileUtil.loadLabels in an app that drops the Support library.
 fun loadLabels(context: Context, name: String = "labels.txt"): List<String> =
     context.assets.open(name).bufferedReader().use { it.readLines() }
 ```
+
+<br />
 
 ### Toolchain
 
@@ -172,12 +178,15 @@ classes carry Kotlin 2.4 metadata. Ask the user before editing
 - **NNAPI** (`NnApiDelegate`, `setUseNNAPI(true)`): NNAPI is deprecated from Android 15, and the `CompiledModel` API has no NNAPI accelerator. Remove the delegate, and map an NNAPI choice in the app to the GPU option. You must tell the user about this change in the final report, because the speed and the numerical results of a quantized model that ran on a DSP or an NPU through NNAPI change on the GPU. NPU acceleration is a separate topic that this skill doesn't cover ([NPU acceleration with LiteRT](https://ai.google.dev/edge/litert/next/npu)).
 - **Select TensorFlow operators** (`FlexDelegate`): No LiteRT 2.x artifact contains the Flex delegate. This skill doesn't cover it. Tell the user that the model needs to be exported again without Select TensorFlow operators.
 
+
 ```kotlin
 // Replaces GpuDelegate: the CPU runs the operators that the GPU doesn't
 // support, as it did with the delegate. Keep the CPU fallback of Step 3 for a
 // model that the GPU can't compile at all.
 val gpuWithCpuFallback = CompiledModel.Options(Accelerator.GPU, Accelerator.CPU)
 ```
+
+<br />
 
 ## 5. Rewrite the inference code
 
@@ -192,6 +201,7 @@ Keep the app's own classes and their public functions as the callers.
 - **Signatures** : `runSignature(inputs, outputs, key)` becomes `run(inputs, outputs, key)` on the lists that `createInputBuffers(key)` and `createOutputBuffers(key)` return, created once with the model. Use this List overload by default on both runtimes, and always on the Google Play services runtime: with `litert-api` 2.3.0, the `Map<String, TensorBuffer>` overload of `run` aborts the process on that runtime, and the List overload doesn't, so code that uses it keeps running when the app changes runtime or upgrades LiteRT. The lists follow the order of the signature's inputs and outputs in the model, so a signature with one input and one output needs no names. For a signature with more than one input or output on the bundled runtime, create each buffer by name with `createInputBuffer(name, key)` and `createOutputBuffer(name, key)`, and pass maps from those names to `run(inputs, outputs, key)`; on the Google Play services runtime, keep the lists and check each position against the golden output. Every by-name call (`createInputBuffer`, `createOutputBuffer`, `run` with maps, `getInputTensorType`, `getInputBufferRequirements`) takes the names in the signature, such as `x` or `args_0` and `output_0`, not the graph tensor names such as `serving_default_x:0`. When the model has no signatures, the names are its input and output tensor names (such as `images` and `Softmax`). `CompiledModel` has no call that lists them, so take them from the legacy code (Step 2). A missing or wrong name in an output map crashes the process (JNI abort) instead of throwing, so check the names before the first `run`.
 - **Closing** : Closing the interpreter becomes the helper's `close`.
 
+
 ```kotlin
 // Replaces Interpreter.Options.setNumThreads. Create new options; never change
 // the shared CompiledModel.Options.CPU.
@@ -200,6 +210,9 @@ fun cpuOptionsWithThreads(numThreads: Int): CompiledModel.Options =
         cpuOptions = CompiledModel.CpuOptions(numThreads = numThreads)
     }
 ```
+
+<br />
+
 
 ```kotlin
 // Replaces interpreter.getInputTensor(0).shape() for float tensors. Look the
@@ -211,6 +224,9 @@ fun inputShape(model: CompiledModel, inputName: String): List<Int>? =
 fun inputSizeBytes(model: CompiledModel, inputName: String, signature: String): Int =
     model.getInputBufferRequirements(inputName, signature).bufferSize
 ```
+
+<br />
+
 
 ```kotlin
 // Replaces interpreter.runSignature(mapOf("args_0" to input),
@@ -232,6 +248,9 @@ fun runSignature(
 }
 ```
 
+<br />
+
+
 ```kotlin
 // Bundled runtime only, for a signature with more than one input or output:
 // create each buffer by its signature name, once. Never use the map overload
@@ -249,6 +268,8 @@ fun createSignatureBuffers(
 // Then, for every call: model.run(inputs, outputs, signature)
 ```
 
+<br />
+
 ### With the Support library
 
 Migrated code must not import any `org.tensorflow.lite` class, including
@@ -261,6 +282,7 @@ backward compatibility. Apply these rules to the Support code:
 
 The following code writes a processed image into the helper's buffers and pairs
 the output scores with the labels, without `DataType`:
+
 
 ```kotlin
 // Replaces the Support library's Model class. ImageProcessor and TensorImage
@@ -284,6 +306,8 @@ fun runWithSupportImage(
     return labels.zip(outputs[0].readFloat().toList()).toMap()
 }
 ```
+
+<br />
 
 ### Without the Support library
 
