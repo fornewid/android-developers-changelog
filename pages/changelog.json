@@ -1,5 +1,56 @@
 [
   {
+    "date": "2026-12-25T15:08:36Z",
+    "commit_hash": "f82a732c",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/media/ai-enhancement/studio-sound/media3\" target=\"_blank\">Separate and remix audio with Studio Sound in Media3</a>",
+        "path": "media/ai-enhancement/studio-sound/media3.md",
+        "summary": "This new documentation page explains how to use Studio Sound in an Android Media3 app to separate audio clips into individual stems (speech, music, noise), preview them, and export remixed audio using on-device AI.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/ai-enhancement/studio-sound/overview\" target=\"_blank\">Studio Sound overview</a>",
+        "path": "media/ai-enhancement/studio-sound/overview.md",
+        "summary": "Introduces Studio Sound, an on-device AI feature for audio separation and denoising that helps creators achieve clearer recordings through Jetpack Media3 or Google Play services.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/ai-enhancement/studio-sound/play-services\" target=\"_blank\">Separate audio with the Studio Sound API in Google Play services</a>",
+        "path": "media/ai-enhancement/studio-sound/play-services.md",
+        "summary": "This documentation explains how to directly integrate and use the Studio Sound API in Google Play services to separate and remix audio stems on-device.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/nightly\" target=\"_blank\">Android Studio Nightly</a>",
+        "path": "studio/nightly.md",
+        "summary": "Updated the Android Studio nightly build documentation to reference the latest 2026-12-25 build instead of 2026-12-24. This includes updating all download links and filenames for Windows, macOS (Apple and Intel silicon), and Linux platforms to ensure developers download the most current nightly release.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/f82a732c_nightly.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/android-skills/browse\" target=\"_blank\">Browse Android skills</a>",
+        "path": "tools/agents/android-skills/browse.md",
+        "summary": "Added a new 'Analyze bitmap memory' skill entry to the documentation, which helps developers measure and diagnose Android bitmap memory issues, verify background cache eviction, and handle oversized or duplicate bitmaps. This addition also included updating the icon for the existing 'Implement AppFunctions' skill.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/f82a732c_browse.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/memory/bitmaps\" target=\"_blank\">Optimize bitmap memory</a>",
+        "path": "topic/performance/memory/bitmaps.md",
+        "summary": "This update introduces new Android CLI skills for the Bitmap Memory Analyzer, adds helpful architectural diagrams (such as bitmap accounting splits, adaptive cache sizing, and foreground service trim traps), clarifies trim memory behavior under foreground services, and refines guidance on hardware bitmaps and memory verification baselines.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/f82a732c_bitmaps.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-24T15:08:47Z",
     "commit_hash": "b0db8c67",
     "entries": [
