@@ -30,7 +30,9 @@ Record and analyze Android performance data to diagnose bottlenecks, jank, and m
 ### Audit and fix ANRs
 Audit Android codebases for Application Not Responding (ANR) risks and diagnose ANR stack dumps.](https://github.com/android/skills/tree/main/performance/anr-audit-and-fix) [![](https://developer.android.com/static/images/picto-icons/machine-learning.svg)
 ### Implement AppFunctions
-Expose key user workflows to the Android system, allowing AI agents to discover and execute them on-device.](https://github.com/android/skills/tree/main/device-ai/appfunctions) [![](https://developer.android.com/static/images/picto-icons/target-audience.svg)
+Expose key user workflows to the Android system, allowing AI agents to discover and execute them on-device.](https://github.com/android/skills/tree/main/device-ai/appfunctions) [![](https://developer.android.com/static/images/picto-icons/improve-performance.svg)
+### Analyze bitmap memory
+Measure and diagnose Android bitmap memory, verify background cache eviction, and fix oversized or duplicate bitmaps.](https://github.com/android/skills/tree/main/performance/bitmap-memory-analyzer) [![](https://developer.android.com/static/images/picto-icons/target-audience.svg)
 ### CameraX
 Migrate to CameraX and implement CameraX best practices.](https://github.com/android/skills/tree/main/camera/camerax) [![](https://developer.android.com/static/images/picto-icons/dual-screen-devices.svg)
 ### Make app adaptive

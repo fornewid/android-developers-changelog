@@ -19,6 +19,19 @@ architectural layers where bitmap defects occur, how to apply the **Reduce,
 Reuse, and Recycle (3Rs)** framework, and how to verify fixes locally and in
 production.
 
+
+## Android skills
+
+[View on GitHub](https://github.com/android/skills/tree/main/performance/bitmap-memory-analyzer)
+
+### Bitmap Memory Analyzer
+
+Use the Bitmap Memory Analyzer [Android skill](https://developer.android.com/tools/agents/android-skills.md.txt) to measure Android bitmap memory, verify `TRIM_MEMORY_UI_HIDDEN` cache eviction, and diagnose oversized, duplicate, empty, or trimmable bitmaps. To install the skill from the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), run:
+
+    android skills add bitmap-memory-analyzer
+
+<br />
+
 ## Why bitmap memory governs stability
 
 Memory is the silent foundation behind visible app performance metrics such as
@@ -47,11 +60,10 @@ size:
 Most UI images decode into `ARGB_8888` at **4 bytes per pixel** , while
 wide-gamut or HDR images using `RGBA_F16` require **8 bytes per pixel** . A
 120 KB JPEG decoded at 2000 × 1500 pixels in `ARGB_8888` consumes 12,000,000
-bytes (\~11.44 MiB binary, where 1 MiB = 1,048,576 bytes, or 12.0 MB decimal,
-where 1 MB = 1,000,000 bytes).
+bytes (\~11.4 MiB, where 1 MiB = 1,048,576 bytes).
 
 In Android 8.0 (API level 26) and higher, standard heap bitmap pixel buffers
-reside in the **native heap** , while only a small wrapper object (\~56 to 74
+reside in the **native heap** , while only a small wrapper object (about 56
 bytes) sits on the Java heap. Because those small wrappers add minimal pressure
 to the Java heap, routine garbage collection might not reclaim unreferenced
 native pixel buffers before system memory limits intervene. By
@@ -82,10 +94,10 @@ sizing and test coverage across these four device tiers:
 
 | Device RAM tier | Typical display and form factor | One full-screen `ARGB_8888` frame | Primary bitmap failure mode |
 |---|---|---|---|
-| **4 GB** (and \<= 3 GB `isLowRamDevice`) | Entry-level HD+ (\~720 × 1600) | \~4.4 MiB (4.6 MB) | **Oversized decode waste and `lmkd` kills**: Fixed high-resolution CDN assets that skip downsampling exhaust scarce RAM during startup or external payment and sign-in app switches. |
-| **6-8 GB** | Mainstream FHD+ (\~1080 × 2400) | \~9.9 MiB (10.4 MB) | **Backstack churn and multi-loader collisions**: Cumulative retention across deep feed-to-detail navigation flows or coexisting View and Compose image caches. |
-| **12 GB** | Flagship QHD+ (\~1344 × 2992 to 1440 × 3120) | \~15.3-17.1 MiB (16.1-18.0 MB) | **High-DPI viewport and `RGBA_F16` overhead** : Large full-bleed buffers and allocation churn during 120 Hz scrolling when wide-gamut (`8 B/px`) decodes aren't restricted to HDR content. |
-| **16 GB+** | High-RAM flagships, tablets, and unfolded foldables (`sw >= 600dp`, \~2076 × 2152) | \~17.0 MiB (17.9 MB) | **Full-width graphics buffer spikes**: Stretching single-column phone layouts across an unfolded canvas (\~3.9× the pixel area of a 720 × 1600 screen) rapidly inflates GPU buffers. |
+| **4 GB** and low-RAM devices, including Android (Go edition), where `isLowRamDevice` is `true` | Entry-level HD+ (\~720 × 1600) | \~4.4 MiB | **Oversized decode waste and `lmkd` kills**: Fixed high-resolution CDN assets that skip downsampling exhaust scarce RAM during startup or external payment and sign-in app switches. |
+| **6-8 GB** | Mainstream FHD+ (\~1080 × 2400) | \~9.9 MiB | **Backstack churn and multi-loader collisions**: Cumulative retention across deep feed-to-detail navigation flows or coexisting View and Compose image caches. |
+| **12 GB** | Flagship QHD+ (\~1344 × 2992 to 1440 × 3120) | \~15.3-17.1 MiB | **High-DPI viewport and `RGBA_F16` overhead** : Large full-bleed buffers and allocation churn during 120 Hz scrolling when wide-gamut (`8 B/px`) decodes aren't restricted to HDR content. |
+| **16 GB+** | High-RAM flagships, tablets, and unfolded foldables (`sw >= 600dp`, \~2076 × 2152) | \~17.0 MiB | **Full-width graphics buffer spikes**: Stretching single-column phone layouts across an unfolded canvas (\~3.9× the pixel area of a 720 × 1600 screen) rapidly inflates GPU buffers. |
 
 ### How platform limits and Android vitals count bitmaps
 
@@ -97,6 +109,12 @@ in distinct ways:
   - **Cached**: 400 MB bad behavior threshold.
 - **Heap versus graphics and shared buffers** : Standard `malloc`-backed heap bitmaps count toward [Android vitals anonymous RSS + swap](https://developer.android.com/google/play/vitals/memory-usage.md.txt), [Android 17 app memory limits](https://developer.android.com/about/versions/17/behavior-changes-all.md.txt#app-memory-limits), and declarative [app
   memory budgets](https://developer.android.com/topic/performance/memory/app-memory-budgets). Hardware bitmaps (`DMA-BUF`) and shared bitmaps (`ashmem` or `memfd`) sit outside heap budgets, **but count** toward the Android vitals bitmap memory metric.
+
+![Heap bitmaps on the native heap count toward anonymous RSS plus swap,
+Android 17 app memory limits, and memory.high budgets. Shared ashmem or
+memfd bitmaps and HARDWARE DMA-BUF or gralloc bitmaps sit outside heap
+limits, whereas Android vitals Bitmap memory counts all three against
+200 MB foreground-service and background and 400 MB cached thresholds.](https://developer.android.com/static/topic/performance/memory/images/bitmap-accounting-split.svg) **Figure 1.** Bitmap buffer types counted by heap limits and Android vitals.
 
 > [!NOTE]
 > **Note:** Android vitals bad behavior thresholds use binary megabytes (`1 MB = 1,024
@@ -134,8 +152,8 @@ thresholds](https://developer.android.com/google/play/vitals#core-vitals) if you
 screen:
 
 - **`TRIM_MEMORY_UI_HIDDEN` deafness** : Starting in Android 14 (API level 34), the system no longer sends `TRIM_MEMORY_RUNNING_*`, `TRIM_MEMORY_MODERATE`, or `TRIM_MEMORY_COMPLETE` callbacks (formally deprecated in Android 15, API level 35). Apps must rely on the [`TRIM_MEMORY_UI_HIDDEN`](https://developer.android.com/reference/android/content/ComponentCallbacks2.md.txt#TRIM_MEMORY_UI_HIDDEN) and [`TRIM_MEMORY_BACKGROUND`](https://developer.android.com/reference/android/content/ComponentCallbacks2.md.txt#TRIM_MEMORY_BACKGROUND) constants. However, most image and animation libraries retain 50% to 100% of their in-memory caches on `TRIM_MEMORY_UI_HIDDEN` unless explicitly configured.
-- **The `ForegroundService` UI-retention trap** : When a user leaves your UI while a foreground service (such as media playback, location, connected-device sync, or an upload) runs in the same process, the system keeps the process at [`IMPORTANCE_FOREGROUND_SERVICE`](https://developer.android.com/reference/android/app/ActivityManager.RunningAppProcessInfo.md.txt#IMPORTANCE_FOREGROUND_SERVICE) (`oom_score_adj` 200 to 249). It delivers `TRIM_MEMORY_UI_HIDDEN`, **but
-  never delivers `TRIM_MEMORY_BACKGROUND`**, leaving UI-hidden-deaf bitmap caches pinned in RAM for the lifetime of the service.
+- **The `ForegroundService` UI-retention trap** : When a user leaves your UI while a foreground service (such as media playback, location, connected-device sync, or an upload) runs in the same process, the system keeps the process at [`IMPORTANCE_FOREGROUND_SERVICE`](https://developer.android.com/reference/android/app/ActivityManager.RunningAppProcessInfo.md.txt#IMPORTANCE_FOREGROUND_SERVICE) (`oom_score_adj` 200 to 249). Because the process stays above background importance, the system delivers **neither `TRIM_MEMORY_UI_HIDDEN` nor
+  `TRIM_MEMORY_BACKGROUND`** . Bitmap caches gated on `TRIM_MEMORY_UI_HIDDEN` or `TRIM_MEMORY_BACKGROUND` stay pinned in RAM for the lifetime of the service.
 - **Backstack churn and negative eviction** : Destroyed detail screens that retain view references ratchet memory upward on repeated navigation, while uncanceled asynchronous scroll decodes completing after `onStop` cause background memory to *grow* after the user leaves the app.
 
 ### Layer 4: Hardware tier, window, and multi-process scaling
@@ -231,11 +249,12 @@ decoder so it never falls back to decoding the full-resolution source.
 #### Prefer `HARDWARE` configs over blanket `RGB_565`
 
 - **Enable `Bitmap.Config.HARDWARE` for static UI** : Coil enables hardware
-  bitmaps by default on API level 26 and higher. In Glide, hardware bitmaps
-  are disabled by default (`Downsampler.ALLOW_HARDWARE_CONFIG = false`); opt
-  in globally in your `AppGlideModule`, and apply rounded corners using
-  Compose `Modifier.clip` or View `ViewOutlineProvider` instead of CPU bitmap
-  transformations that force software copies:
+  bitmaps by default on Android 8.0 (API level 26) and higher. Glide disables
+  hardware bitmaps by default (`Downsampler.ALLOW_HARDWARE_CONFIG = false`)
+  and supports them on Android 9 (API level 28) and higher. Apply rounded
+  corners using Compose `Modifier.clip` or View `ViewOutlineProvider` instead
+  of CPU bitmap transformations that force software copies. To enable hardware
+  bitmaps globally in Glide, configure your `AppGlideModule`:
 
   ```kotlin
   @GlideModule
@@ -251,9 +270,10 @@ decoder so it never falls back to decoding the full-resolution source.
   pixel, but forcing it across general photo feeds can cause color banding. It
   can also allocate temporary `4 B/px` conversion buffers during wide-gamut
   color-space transforms and lower bitmap-pool hit rates alongside `ARGB_8888`
-  requests. Reserve `RGB_565` for verified opaque surfaces (such as downscaled
-  `PdfRenderer` previews or `RemoteViews` thumbnails), and restrict `RGBA_F16`
-  (`8 B/px`) to surfaces that render HDR content.
+  requests. Reserve `RGB_565` for verified opaque surfaces, such as
+  `RemoteViews` thumbnails or `PdfRenderer` previews that you convert from
+  `ARGB_8888`. Restrict `RGBA_F16` (`8 B/px`) to surfaces that display HDR
+  content.
 
 #### Bound parallel decodes and tight frame loops
 
@@ -281,8 +301,8 @@ divide your total cache budget between them.
 
 Sizing an in-memory cache as a flat 20% of a 256 MiB Java heap (`memoryClass`)
 reserves \~51 MiB on a 720 × 1600 device, even though two full screens of
-`ARGB_8888` pixels need only \~8.8 MiB (9.2 MB). Startup `DisplayMetrics` sizing
-also fails to adapt when a foldable unfolds or enters split-screen mode.
+`ARGB_8888` pixels need only \~8.8 MiB. Startup `DisplayMetrics` sizing also
+fails to adapt when a foldable unfolds or enters split-screen mode.
 
 Size your strong memory cache dynamically from the active window bounds
 (`WindowMetricsCalculator`), clamped by `memoryClass` and scaled by process
@@ -293,6 +313,12 @@ visibility:
 - **`window_width × window_height × 4`** : Bytes for one window of `ARGB_8888` pixels (`K = 2` windows covers on-screen content plus scroll lookahead).
 - **`0.20 × memory_class_bytes`** : Upper heap guardrail (using standard `ActivityManager.memoryClass`, or tightening further when [`ActivityManager.isLowRamDevice`](https://developer.android.com/reference/android/app/ActivityManager.md.txt#isLowRamDevice()) is `true`).
 - **`state_multiplier`** : `1.0` while any activity in the process is started; `0.0` when all UI is stopped (or `0.25` briefly if your app frequently resumes from short external payment or share-sheet hops, dropping to `0.0` on `TRIM_MEMORY_BACKGROUND`).
+
+![Comparison of a flat 20 percent 256 MiB heap cache (~51 MiB) against
+adaptive two-window sizing across 4 GB 720p (~8.8 MiB), 6 to 8 GB 1080p
+(~19.8 MiB), and 16 GB+ unfolded foldable (~34.0 MiB) tiers, paired with
+state_multiplier scaling from 1.0 when UI is active to 0.25 on short
+hops and 0.0 when all UI stops.](https://developer.android.com/static/topic/performance/memory/images/bitmap-adaptive-cache.svg) **Figure 2.** Adaptive window-sized cache budgets versus a flat 20 percent heap cache.
 
 ```kotlin
 object AdaptiveBitmapCacheBudget {
@@ -344,10 +370,10 @@ default:
 
 Because an active `ForegroundService` keeps your process at perceptible
 priority (`IMPORTANCE_FOREGROUND_SERVICE`) and prevents the system from sending
-`TRIM_MEMORY_BACKGROUND`, gating cache cleanup on `TRIM_MEMORY_BACKGROUND`
-leaves UI bitmaps pinned indefinitely. Conversely, clearing caches inside a
-single `Activity.onStop` wipes your cache during normal in-app
-activity-to-activity navigation.
+`TRIM_MEMORY_UI_HIDDEN` or `TRIM_MEMORY_BACKGROUND`, gating cache cleanup on
+`onTrimMemory` alone leaves UI bitmaps pinned indefinitely. Conversely,
+clearing caches inside a single `Activity.onStop` wipes your cache during
+normal in-app activity-to-activity navigation.
 
 Observe [`ProcessLifecycleOwner`](https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner.md.txt) (which dispatches
 `ON_STOP` only when **zero** activities in your process remain started)
@@ -407,6 +433,13 @@ class MyApplication : Application(), SingletonImageLoader.Factory {
     }
 }
 ```
+![Comparison of HOME transitions with and without a foreground service.
+Without a foreground service, the process drops to background
+importance and receives TRIM_MEMORY_UI_HIDDEN and TRIM_MEMORY_BACKGROUND
+to clear caches. With an active foreground service, the process stays at
+IMPORTANCE_FOREGROUND_SERVICE so neither trim callback arrives;
+observing ProcessLifecycleOwner ON_STOP clears UI caches when zero
+activities remain started.](https://developer.android.com/static/topic/performance/memory/images/bitmap-fgs-trim-trap.svg) **Figure 3.** Foreground service trim trap and ProcessLifecycleOwner cache release.
 
 > [!CAUTION]
 > **Caution:** Keep `onStop` and `onTrimMemory` handlers strictly lightweight and non-blocking. Never perform synchronous disk I/O or block on contended cache locks on the main thread during lifecycle transitions, as doing so can cause Application Not Responding (ANR) errors.
@@ -447,30 +480,45 @@ allocations across realistic user journeys.
    ```bash
    adb shell dumpsys meminfo -s com.example.app
    ```
-2. **Always compare against a `HOME` no-trim baseline** : Pressing `HOME` tears
-   down window surfaces and substantially reduces `Graphics` memory even when
-   zero `onTrimMemory` callbacks fire. Furthermore,
-   `adb shell am send-trim-memory` only ratchets a process's trim level upward
-   until the app relaunches. Measure true `TRIM_MEMORY_UI_HIDDEN` release
-   using a clean pass: settle your user journey (`T0`), press `HOME` and
-   record `HOME_NO_TRIM`, send `UI_HIDDEN`, wait 3 seconds, and compare
-   `HOME_NO_TRIM` against `BG_UI_HIDDEN` (plus a 10-second follow-up check to
-   catch background inflation):
+2. **Separate window teardown from app-level `UI_HIDDEN` release** : When a user
+   presses `HOME`, a standard app moves to a background process state. The
+   system dispatches `TRIM_MEMORY_UI_HIDDEN`, tears down window surfaces, and
+   trims HWUI GPU caches. A `HOME` snapshot therefore already includes your
+   app's `UI_HIDDEN` response.
+
+   Compare your settled foreground journey (`T0`) against `HOME` (+5 s) by
+   compartment:
+   - **`Graphics`**: Attribute drops to window teardown and HWUI cache trims.
+   - **`Native Allocations`** (Android 16, API level 36 and higher): Attribute `Bitmap (malloced)` and `Bitmap (nonmalloced)` drops to your app's `UI_HIDDEN` or `ON_STOP` eviction.
+   - **`Native Heap`** (Android 15, API level 35 and lower): Attribute drops to your app's `UI_HIDDEN` or `ON_STOP` eviction.
+
+   Confirm system delivery in `dumpsys activity processes` (`hasShownUi=true`
+   and `pendingUiClean=false`). If you run `adb shell am send-trim-memory`
+   afterward, pass `HIDDEN` or `20` (not `UI_HIDDEN`). Treat this command as an
+   idempotence check only. The command ratchets the shell trim level upward
+   until the process restarts. The system also rejects `send-trim-memory` for
+   foreground-service processes.
+
+   Run these commands to measure UI-hidden release:
 
    ```bash
-   # 1. After driving a realistic scroll journey, move to HOME and let surfaces settle:
+   # 1. Record the settled foreground baseline (T0) after driving a realistic scroll journey:
+   adb shell dumpsys meminfo -s com.example.app
+
+   # 2. Move to HOME (system dispatches TRIM_MEMORY_UI_HIDDEN), wait 5s, and re-measure:
    adb shell input keyevent KEYCODE_HOME
    sleep 5
-   adb shell dumpsys meminfo com.example.app
+   adb shell dumpsys meminfo -s com.example.app
+   adb shell dumpsys activity processes com.example.app | grep -E "hasShownUi|pendingUiClean"
 
-   # 2. Deliver TRIM_MEMORY_UI_HIDDEN to the main process, wait 3s, and re-measure:
-   adb shell am send-trim-memory com.example.app UI_HIDDEN
+   # 3. Optional repeat-delivery idempotence check (use HIDDEN or 20, not UI_HIDDEN):
+   adb shell am send-trim-memory com.example.app HIDDEN
    sleep 3
-   adb shell dumpsys meminfo com.example.app
+   adb shell dumpsys meminfo -s com.example.app
 
-   # 3. Re-check 10s later to catch uncanceled background decode inflation:
+   # 4. Re-check 10s later to catch uncanceled background decode inflation:
    sleep 10
-   adb shell dumpsys meminfo com.example.app
+   adb shell dumpsys meminfo -s com.example.app
    ```
 3. **Confirm pixel waste with lossless PNG heap dumps** : Grouping heap bitmaps
    solely by `(width, height, config)` frequently misclassifies distinct
@@ -498,7 +546,8 @@ allocations across realistic user journeys.
   Studio heap dump analyzer](https://developer.android.com/studio/profile/capture-heap-dump), or catch retained UI leaks in the IDE using LeakCanary integration. Explore heap dumps in [Perfetto Heap Dump
   Explorer](https://perfetto.dev/docs/visualization/heap-dump-explorer), track live `Bitmap Memory` and `Bitmap
   Count` counters with the `gfx` category in Perfetto (see [Hands-on bitmap
-  exploration](https://developer.android.com/topic/performance/memory/guide/bitmaps#hands-on-exercise-bitmap-exploration)), or automate two-arm `onTrimMemory` and heap-dump audits with [Android Skills](https://github.com/android/skills).
+  exploration](https://developer.android.com/topic/performance/memory/guide/bitmaps#hands-on-exercise-bitmap-exploration)), or automate `onTrimMemory` and heap-dump audits with the [Bitmap Memory Analyzer Android
+  skill](https://github.com/android/skills/tree/main/performance/bitmap-memory-analyzer).
 - **Continuous integration** : Lock in improvements with [Jetpack
   Macrobenchmark](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview) memory metrics across critical scroll and backstack journeys.
 - **Production observability** : Track field regressions by process state in [Android vitals](https://developer.android.com/google/play/vitals/bitmap-memory-usage.md.txt), and capture field heap dumps before out-of-memory or memory-limiter terminations using [`ProfilingManager`

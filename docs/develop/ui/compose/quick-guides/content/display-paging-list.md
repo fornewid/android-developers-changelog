@@ -32,7 +32,7 @@ higher.
 You can configure a horizontal or vertical paging list, depending on the
 orientation required for your app. The following code creates a horizontal
 paging list displaying 10 items:
-<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/display-paging-list_0f51969a597e986455198898f3b2e49f0971918551e5a535fcd6984fabf7628a.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/display-paging-list_e0c9eac53ed38eb8852c8e917189eb78a23eeaf47d3a2cb4742e007d2ddfe9d1.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
 
 ### Key points about the code
 
