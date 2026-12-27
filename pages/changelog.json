@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-27T15:09:17Z",
+    "commit_hash": "f4a381eb",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/topic/performance/memory/bitmaps\" target=\"_blank\">Optimize bitmap memory</a>",
+        "path": "topic/performance/memory/bitmaps.md",
+        "summary": "Updated the bitmap memory caching documentation with precise implementation guidelines for handling `state_multiplier` logic, incorporating a grace timer, and avoiding the `ForegroundService` trim trap. It also adds specific version requirements and configuration details for Coil 3 (v3.3.0+) and Fresco library integration.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/f4a381eb_bitmaps.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-25T15:08:36Z",
     "commit_hash": "f82a732c",
     "entries": [
