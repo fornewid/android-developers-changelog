@@ -312,7 +312,7 @@ visibility:
 
 - **`window_width × window_height × 4`** : Bytes for one window of `ARGB_8888` pixels (`K = 2` windows covers on-screen content plus scroll lookahead).
 - **`0.20 × memory_class_bytes`** : Upper heap guardrail (using standard `ActivityManager.memoryClass`, or tightening further when [`ActivityManager.isLowRamDevice`](https://developer.android.com/reference/android/app/ActivityManager.md.txt#isLowRamDevice()) is `true`).
-- **`state_multiplier`** : `1.0` while any activity in the process is started; `0.0` when all UI is stopped (or `0.25` briefly if your app frequently resumes from short external payment or share-sheet hops, dropping to `0.0` on `TRIM_MEMORY_BACKGROUND`).
+- **`state_multiplier`** : `1.0` while any activity in the process is started and `0.0` when all UI stops. If your app frequently resumes from short external payment or share-sheet hops, hold `0.25` with a grace timer of 4 seconds or less. Drop to `0.0` when the timer expires. Don't rely on `TRIM_MEMORY_BACKGROUND`, which isn't invoked while a foreground service is running.
 
 ![Comparison of a flat 20 percent 256 MiB heap cache (~51 MiB) against
 adaptive two-window sizing across 4 GB 720p (~8.8 MiB), 6 to 8 GB 1080p
@@ -360,10 +360,10 @@ default:
 
 | Library | Default behavior on `TRIM_MEMORY_UI_HIDDEN` | Recommended configuration |
 |---|---|---|
-| **Coil 3** | **0% evicted** : `memoryCacheMaxSizePercentWhileInBackground` defaults to `1.0` (100%). | Set `.memoryCacheMaxSizePercentWhileInBackground(0.0)` on `ImageLoader.Builder`. |
+| **Coil 3** | **0% evicted (Coil 3.3.0 and later)** : `memoryCacheMaxSizePercentWhileInBackground` defaults to `1.0` (100%); earlier Coil 3 releases halve the cache. | On Coil 3.3.0 and later, set `.memoryCacheMaxSizePercentWhileInBackground(0.0)` on `ImageLoader.Builder` (requires `@OptIn(ExperimentalCoilApi::class)` before 3.5.0) and add a `ProcessLifecycleOwner` `ON_STOP` observer for foreground-service processes. On earlier Coil 3 releases, call `imageLoader.memoryCache?.clear()` on `TRIM_MEMORY_UI_HIDDEN` and process `ON_STOP`. |
 | **Coil 2** | **0% evicted** : Default trim range excludes `TRIM_MEMORY_UI_HIDDEN`, clearing only at `TRIM_MEMORY_BACKGROUND` or higher. | Call `imageLoader.memoryCache?.clear()` on `TRIM_MEMORY_UI_HIDDEN` or process `ON_STOP`. |
 | **Glide 4 / 5** | **Partial** : Halves `LruResourceCache` and clears `LruBitmapPool`; full `clearMemory` waits for `TRIM_MEMORY_BACKGROUND`. | Call `Glide.get(appContext).clearMemory()` on process `ON_STOP` (and clear custom pools). |
-| **Fresco** | **0% evicted** : Uses a no-op `MemoryTrimmableRegistry` unless wired by the app. | Register a `MemoryTrimmableRegistry` or call `Fresco.getImagePipeline().clearMemoryCaches()`. |
+| **Fresco** | **0% evicted** : Uses a no-op `MemoryTrimmableRegistry` unless wired by the app. | Register a `MemoryTrimmableRegistry` on `ImagePipelineConfig` and `PoolConfig` that dispatches `MemoryTrimType.OnAppBackgrounded` on `TRIM_MEMORY_UI_HIDDEN` and process `ON_STOP`, because default trim strategies ignore `OnSystemUiHidden`. Alternatively, call `Fresco.getImagePipeline().clearMemoryCaches()` on those callbacks. |
 | **Lottie** | **0% evicted** : Registers no `ComponentCallbacks2` listener on static composition caches. | Call `LottieCompositionFactory.clearCache(appContext, false)` (Lottie 6.6.0+) to clear only the in-memory cache without synchronous disk-cache deletion, and release custom image-asset holders. |
 
 #### Defeat the `ForegroundService` trap with `ProcessLifecycleOwner`
@@ -377,7 +377,11 @@ normal in-app activity-to-activity navigation.
 
 Observe [`ProcessLifecycleOwner`](https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner.md.txt) (which dispatches
 `ON_STOP` only when **zero** activities in your process remain started)
-alongside `ComponentCallbacks2` on your `Application` class:
+alongside `ComponentCallbacks2` on your `Application` class. The following
+Coil 3 example uses `memoryCacheMaxSizePercentWhileInBackground` and mutable
+`MemoryCache.maxSize`, both introduced in Coil 3.3.0. On Coil 3.3.0 through
+3.4.x, `memoryCacheMaxSizePercentWhileInBackground` requires
+`@OptIn(ExperimentalCoilApi::class)`; it's stable in Coil 3.5.0 and later:
 
 ```kotlin
 class MyApplication : Application(), SingletonImageLoader.Factory {
@@ -396,7 +400,9 @@ class MyApplication : Application(), SingletonImageLoader.Factory {
                     .maxSizeBytes(maxCacheBytes)
                     .build()
             }
-            // Evict 100% of the strong memory cache as soon as all Activities stop.
+            // Requires Coil 3.3.0 or later. Evicts the strong memory cache on
+            // TRIM_MEMORY_UI_HIDDEN; the ProcessLifecycleOwner observer in onCreate
+            // covers foreground services.
             .memoryCacheMaxSizePercentWhileInBackground(0.0)
             .build()
     }
@@ -410,6 +416,7 @@ class MyApplication : Application(), SingletonImageLoader.Factory {
                     val bounds = WindowMetricsCalculator.getOrCreate()
                         .computeCurrentWindowMetrics(activity).bounds
                     val am = activity.getSystemService(ActivityManager::class.java)
+                    // Mutable MemoryCache.maxSize requires Coil 3.3.0 or later.
                     SingletonImageLoader.get(activity).memoryCache?.maxSize =
                         AdaptiveBitmapCacheBudget.computeForegroundBytes(bounds, am)
                 }
