@@ -1604,8 +1604,8 @@
     },
     "develop/ui/compose/quick-guides/content/display-paging-list.md": {
       "original_url": "https://developer.android.com/develop/ui/compose/quick-guides/content/display-paging-list",
-      "hash": "9030f6adbabd12df08e682a1c0e8961a6785f6e508c11930ec44ba66277dc0fd",
-      "last_updated": "2026-12-27T15:05:37.821114",
+      "hash": "4fbf33f38f5ab39ff27cf5a963410d6f169ae16cda78ce92c743e659ebabb241",
+      "last_updated": "2026-12-28T15:06:08.030634",
       "fetch_method": "md.txt"
     },
     "guide/topics/connectivity/cross-device-sdk/device-discovery.md": {
@@ -3320,8 +3320,8 @@
     },
     "develop/ui/compose/quick-guides/content/add-toggle-switch.md": {
       "original_url": "https://developer.android.com/develop/ui/compose/quick-guides/content/add-toggle-switch",
-      "hash": "a9ca7b44e9fd6f4cbf5a867217d38f183d1079ffc4dbe7f901165ea9cfa142ef",
-      "last_updated": "2026-12-27T15:03:41.107466",
+      "hash": "da7992e0a207f22b064e83540b9e9c89a2a7127e388fcefa4c17e938060a0977",
+      "last_updated": "2026-12-28T15:03:48.239965",
       "fetch_method": "md.txt"
     },
     "guide/topics/manifest/uses-native-library-element.md": {
@@ -4406,8 +4406,8 @@
     },
     "develop/ui/compose/quick-guides/content/create-bottom-sheet.md": {
       "original_url": "https://developer.android.com/develop/ui/compose/quick-guides/content/create-bottom-sheet",
-      "hash": "2af88b577338d0fae59603f1d76a7d11e507eb983fbc431eb7041858eaae45d1",
-      "last_updated": "2026-12-27T15:07:39.138354",
+      "hash": "87936753505d702d182873a22d05f4a93e7bbc322b96496748180880e11a0d41",
+      "last_updated": "2026-12-28T15:08:21.846494",
       "fetch_method": "md.txt"
     },
     "privacy-and-security/risks/content-resolver.md": {
@@ -7238,8 +7238,8 @@
     },
     "develop/ui/compose/quick-guides/content/create-button.md": {
       "original_url": "https://developer.android.com/develop/ui/compose/quick-guides/content/create-button",
-      "hash": "7d5ef592b5bcadc25108d302bd3576f2749885108b12d00c662e484b606f61e1",
-      "last_updated": "2026-12-27T15:07:00.056157",
+      "hash": "cad12c5929e90278420d20e696475633d03e6608ec2be7561467c5cec39795f5",
+      "last_updated": "2026-12-28T15:07:52.553215",
       "fetch_method": "md.txt"
     },
     "develop/connectivity/wifi/wifi-save-network-passpoint-config.md": {
@@ -10130,8 +10130,8 @@
     },
     "develop/ui/compose/quick-guides/content/create-navigation-drawer.md": {
       "original_url": "https://developer.android.com/develop/ui/compose/quick-guides/content/create-navigation-drawer",
-      "hash": "96b7cdea2b1c10b30c268925c1006db59b72182bf067efd838951be24442d1b8",
-      "last_updated": "2026-12-27T15:05:08.590990",
+      "hash": "56d5149741ae65b8cc3f0acba70efe6f44704715f322c9277b4c3071eeed4f24",
+      "last_updated": "2026-12-28T15:05:24.897260",
       "fetch_method": "md.txt"
     },
     "work/device-management-policy.md": {
@@ -10766,8 +10766,8 @@
     },
     "develop/ui/compose/quick-guides/content/display-top-app-bar.md": {
       "original_url": "https://developer.android.com/develop/ui/compose/quick-guides/content/display-top-app-bar",
-      "hash": "257939c6d8918418ba0decca839f7a39b6a568df93411ddae08dffd22e235c60",
-      "last_updated": "2026-12-27T15:06:27.059644",
+      "hash": "33bfa23853520bfcf1832fa485f4c802f3c553158943e8c4facf64de024cd85a",
+      "last_updated": "2026-12-28T15:06:47.432690",
       "fetch_method": "md.txt"
     },
     "guide/topics/androidgo.md": {
@@ -11102,8 +11102,8 @@
     },
     "develop/ui/compose/quick-guides/content/create-range-slider.md": {
       "original_url": "https://developer.android.com/develop/ui/compose/quick-guides/content/create-range-slider",
-      "hash": "87c2303a6dfc25a30a911a619c1b807418340a27081abb061f9fefc25d46ed94",
-      "last_updated": "2026-12-27T15:05:12.770954",
+      "hash": "ee430a59ab4d09afce277d145e26dfdf91aae21e8cdbc414b4c7b9eb2ef4a2f2",
+      "last_updated": "2026-12-28T15:05:13.948605",
       "fetch_method": "md.txt"
     },
     "jetpack/androidx/releases/metrics.md": {
@@ -13880,8 +13880,8 @@
     },
     "studio/nightly.md": {
       "original_url": "https://developer.android.com/studio/nightly",
-      "hash": "0c50947ff68e30f40bd5c688fb56f16143af12762440f01a74ff87e34ec7edbc",
-      "last_updated": "2026-12-25T15:07:52.412423",
+      "hash": "748063128df76b731c932f85ae00308e17f87786891050cf461febbe89f93a0b",
+      "last_updated": "2026-12-28T15:09:08.594186",
       "fetch_method": "md.txt"
     },
     "develop/xr/jetpack-xr-sdk/arcore/hands.md": {
@@ -20378,8 +20378,8 @@
     },
     "develop/ui/compose/quick-guides/content/create-snackbar-notification.md": {
       "original_url": "https://developer.android.com/develop/ui/compose/quick-guides/content/create-snackbar-notification",
-      "hash": "1845d3cad034d030066efc2cf74a6b9139030a8162863aa473f1a6be734dd623",
-      "last_updated": "2026-12-27T15:08:27.424884",
+      "hash": "b66d542ee471f51bd5e0215a68cd785bdfd4b51df9cab13bc243ad6af17c9bb1",
+      "last_updated": "2026-12-28T15:09:16.590748",
       "fetch_method": "md.txt"
     },
     "identity/sign-in/credential-manager-siwg.md": {
@@ -38407,5 +38407,5 @@
       "fetch_method": "md.txt"
     }
   },
-  "last_updated": "2026-12-27T15:09:16.889763"
+  "last_updated": "2026-12-28T15:10:04.741141"
 }
