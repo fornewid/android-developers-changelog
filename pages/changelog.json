@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-28T15:10:05Z",
+    "commit_hash": "76386b73",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/studio/nightly\" target=\"_blank\">Android Studio Nightly</a>",
+        "path": "studio/nightly.md",
+        "summary": "Updated the Android Studio nightly build documentation to reference the latest build date (2026-12-28 instead of 2026-12-25) across all download links and headers for Windows, macOS, and Linux platforms. This ensures developers download the most current nightly build to verify recent fixes and features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/76386b73_nightly.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-27T15:09:17Z",
     "commit_hash": "f4a381eb",
     "entries": [
