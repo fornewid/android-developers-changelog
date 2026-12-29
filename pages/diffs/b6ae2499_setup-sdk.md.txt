@@ -1,0 +1,13 @@
+diff --git a/docs/about/versions/16/qpr2/setup-sdk.md b/docs/about/versions/16/qpr2/setup-sdk.md
+index 846c173e..21c033cd 100644
+--- a/docs/about/versions/16/qpr2/setup-sdk.md
++++ b/docs/about/versions/16/qpr2/setup-sdk.md
+@@ -22,7 +22,7 @@ side-by-side](https://developer.android.com/studio/preview/install-preview).
+ 
+ <br />
+ 
+-[Get Android Studio](https://developer.android.com/studio/preview)
++[Get Android Studio](https://developer.android.com/studio/preview.md.txt)
+ 
+ ## Update your app's build configuration
+ 

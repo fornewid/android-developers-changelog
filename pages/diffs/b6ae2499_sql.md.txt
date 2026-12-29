@@ -1,0 +1,39 @@
+diff --git a/docs/agents/skills/profilers/android-profiler/references/perfetto/sql.md b/docs/agents/skills/profilers/android-profiler/references/perfetto/sql.md
+index 9e78e1d1..ed162cea 100644
+--- a/docs/agents/skills/profilers/android-profiler/references/perfetto/sql.md
++++ b/docs/agents/skills/profilers/android-profiler/references/perfetto/sql.md
+@@ -57,11 +57,13 @@ SELECT s.package, s.startup_type, s.dur / 1e6 AS ms FROM android_startups AS s;
+ 
+ The standard library has ready-made tables for most common questions, and
+ its views already join threads and processes onto events. Prefer it over
+-hand-written joins on raw tables. If a query fails with "no such table",
+-newer `trace_processor` builds name the module to `INCLUDE` in the error;
+-otherwise search for the name as above. (`__intrinsic_stdlib_objects` is
+-an implementation detail: fine to use interactively, do not bake it into
+-committed scripts.)
++hand-written joins on raw tables. Always inspect the running binary's stdlib
++using `__intrinsic_stdlib_objects` instead of browsing upstream `perfetto`
++source trees, whose modules may differ from the installed `trace_processor`. If
++a query fails with "no such table", newer `trace_processor` builds name the
++module to `INCLUDE` in the error; otherwise search for the name as above.
++(`__intrinsic_stdlib_objects` is an implementation detail: fine to use
++interactively, do not bake it into committed scripts.)
+ 
+ Raw tables worth knowing: `slice` (anything with a duration), `thread`,
+ `process`, `thread_state` (Running / Runnable / Sleeping per thread),
+@@ -82,6 +84,7 @@ Modules that answer most questions:
+ | Low-memory kills, process RSS | `android.memory.lmk`, `linux.memory.process` | `android_lmk_events`, `memory_rss_and_swap_per_process` |
+ | CPU frequency, clusters | `linux.cpu.frequency`, `android.cpu.cluster_type` | `cpu_frequency_counters`, `android_cpu_cluster_mapping` |
+ | Java heap retained sizes | `android.memory.heap_graph.dominator_tree` | `heap_graph_dominator_tree` |
++| Graph BFS / shortest paths | `graphs.search` | `graph_reachable_bfs!` (edges need `source_node_id`, `dest_node_id`; roots need `node_id`) |
+ | CPU sampling stacks | `stacks.cpu_profiling` | `cpu_profiling_samples` |
+ | Interval overlap / intersection | `intervals.intersect`, `intervals.overlap` | `_interval_intersect!`, `interval_merge_overlapping!`, `intervals_overlap_count!` |
+ 
+@@ -95,6 +98,7 @@ Static references: <https://perfetto.dev/docs/analysis/stdlib-docs>,
+ - `dur = -1` means the slice was still open at trace end; `dur = 0` is an instant. When summing or bounding, use `IIF(dur = -1, trace_end() - ts, dur)`.
+ - Match strings with `=`, `GLOB '*Render*'` or `regexp('render', name, 'i')`, not `LIKE` (slow, and `_` is a wildcard). `GLOB` reads `[...]` as a character class, so a bare `[` silently misses names like `VRI[...]` or `SurfaceView[...]`. Escape `[` as `[[]` (not `\[`), or use `instr(name, 'VRI[') > 0`.
+ - Aggregate (`COUNT`, `SUM`, `GROUP BY`, `LIMIT`) instead of dumping raw rows; a trace can have millions.
++- For shortest paths on cyclic graphs (such as `heap_graph_reference`), build the BFS parent tree (`node_id`, `parent_node_id`) with `graph_reachable_bfs!` from `graphs.search` first, then walk `parent_node_id` in a recursive CTE; never run a raw recursive CTE directly over cyclic edge tables (cycles can cause the server to stop responding).
+ - Make statements re-runnable: `CREATE OR REPLACE PERFETTO TABLE|VIEW|FUNCTION|MACRO`. Virtual tables (`SPAN_JOIN`) do not support it: `DROP TABLE IF EXISTS x;` first.
+ - Materialise expensive intermediates with `CREATE PERFETTO TABLE`.
+ - For interval intersection prefer the `intervals.*` modules or `SPAN_JOIN`. `SPAN_JOIN` needs integer `PARTITIONED` columns, and overlapping spans within a partition silently produce wrong rows. Nested slices overlap even within one `track_id`: use `depth = 0` only, or flatten them first with `interval_merge_overlapping_partitioned!` (`intervals.overlap`). Only fall back to manual arithmetic (`overlap iff start1 < end2 AND start2 < end1`, `dur = MIN(end1, end2) - MAX(start1, start2)`) when neither applies.

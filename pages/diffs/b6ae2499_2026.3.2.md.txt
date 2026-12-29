@@ -1,0 +1,19 @@
+diff --git a/docs/studio/releases/fixed-bugs/studio/2026.3.2.md b/docs/studio/releases/fixed-bugs/studio/2026.3.2.md
+index 909e7877..be9aba4a 100644
+--- a/docs/studio/releases/fixed-bugs/studio/2026.3.2.md
++++ b/docs/studio/releases/fixed-bugs/studio/2026.3.2.md
+@@ -6,6 +6,14 @@ source: md.txt
+ 
+ > Documentation index: https://developer.android.com/studio/releases/llms.txt
+ 
++### Android Studio Stingray 2 \| 2026.3.2 Canary 2
++
++**Released together with:**
++
++- Android Gradle Plugin 9.7.0-alpha02
++
++Fixed Issues **Android Gradle Plugin** [Issue #585636761](https://issuetracker.google.com/issues/585636761) compose-screenshot-testing has incorrect task dependencies when databinding is enabled, build fails **Espresso Recorder** [Issue #567626042](https://issuetracker.google.com/issues/567626042) Could not save Robo script to a file" -- read-action threading assertion on EDT when saving recorded Robo script **Import/Sync** [Issue #548337484](https://issuetracker.google.com/issues/548337484) Resilient Sync: Migrate Android ProjectImportModelProviders to use resilient model fetch API **Lint** [Issue #452940736](https://issuetracker.google.com/issues/452940736) Outdated Data Binding inspection: suggests applying 'kotlin-kapt' instead of recognizing 'com.android.legacy-kapt' **Manifests** [Issue #124227176](https://issuetracker.google.com/issues/124227176) AS does not flag as invalid **Multiplatform** [Issue #362791963](https://issuetracker.google.com/issues/362791963) Adding Kotlin multiplatform module breaks the user build **Project View** [Issue #462217258](https://issuetracker.google.com/issues/462217258) Android Project View Provider is not registered in Android Studio 2025.2.2 RC 1 and 2.3 Canary 1 **Resources** [Issue #145944350](https://issuetracker.google.com/issues/145944350) html is NOT xml [Issue #243611074](https://issuetracker.google.com/issues/243611074) Android Chipmunk: Extract string resource not working **Running Tests** [Issue #561717242](https://issuetracker.google.com/issues/561717242) Running tests with JDK 25 results in warnings
++
+ ### Android Studio Stingray 2 \| 2026.3.2 Canary 1
+ 
+ **Released together with:**

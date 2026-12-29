@@ -1,0 +1,12 @@
+diff --git a/docs/tools/agents/quickstart.md b/docs/tools/agents/quickstart.md
+index 19e8476f..8b752d24 100644
+--- a/docs/tools/agents/quickstart.md
++++ b/docs/tools/agents/quickstart.md
+@@ -23,7 +23,6 @@ workflow with official Android resources.
+ | Prototype an app idea | New to coding and new to Android | [Google AI Studio](https://aistudio.google.com/docs/aistudio-android) |
+ | Integrate Android into an existing CLI workflow | Experienced coder, new to Android | Your preferred coding agent (such as Claude Code or Google Antigravity) equipped with [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt), [Android skills](https://developer.android.com/tools/agents/android-skills.md.txt), and the [Android Knowledge Base](https://developer.android.com/studio/gemini/access-helpful-resources.md.txt#android-knowledge-base) |
+ | Build in an Android-specific IDE using your preferred agent | Experienced coder, new to Android | [Android Studio](https://developer.android.com/studio.md.txt) with [Bring Your Own Agent (BYOA)](https://developer.android.com/studio/releases/past-releases/as-rabbit-2-release-notes#bring-your-own-agent), [Use a remote model](https://developer.android.com/studio/gemini/use-a-remote-model.md.txt), or [Create a project with AI](https://developer.android.com/studio/gemini/create-a-new-project-with-ai.md.txt) |
+-| Migrate an existing app from another platform to Android | Experienced coder | Android Studio with the [Migration Assistant](https://developer.android.com/tools/agents/workflows/app-migrations.md.txt) |
+ | Build, profile, and optimize a production Android app | Experienced Android developer | Android Studio |
+ 
+ ## Prototype an app idea from scratch

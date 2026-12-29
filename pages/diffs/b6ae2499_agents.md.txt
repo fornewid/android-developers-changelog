@@ -1,0 +1,45 @@
+diff --git a/docs/tools/agents.md b/docs/tools/agents.md
+index 4467d14e..03a9fa9c 100644
+--- a/docs/tools/agents.md
++++ b/docs/tools/agents.md
+@@ -13,7 +13,8 @@ way to check its work. This page explains how agents work, so that you can solve
+ those problems and make the most of AI assistance in your Android projects.
+ 
+ > [!NOTE]
+-> **Note:** Ready to start building? [Quickstart](https://developer.android.com/tools/agents/quickstart.md.txt) your agentic Android development.
++> **Note:** Ready to start building? See [Get started building Android apps with AI
++> agents](https://developer.android.com/tools/agents/quickstart).
+ 
+ ## Why LLMs need a harness
+ 
+@@ -92,8 +93,8 @@ up space in the context window. The code that supports execution is independent
+ of the LLM, so it doesn't take up space in its context window.
+ 
+ Agents differ mostly in their harness: where it runs, which tools it provides,
+-and how much Android tooling comes built in. The [quickstart](https://developer.android.com/tools/agents/quickstart.md.txt) helps
+-you choose an agent for your Android work.
++and how much Android tooling comes built in. To choose an agent for your Android
++work, see [Get started building Android apps with AI agents](https://developer.android.com/tools/agents/quickstart.md.txt).
+ 
+ ### Foundation
+ 
+@@ -174,7 +175,7 @@ short, and move details into files that it references. Skills use the open
+ [Agent Skills](https://agentskills.io/specification) format.
+ 
+ > [!IMPORTANT]
+-> **Key Point:** Skills are static, so they go out of date unless someone maintains them. Update the skills that you rely on, and use skills for procedures, not as a knowledge repository. To give the agent current facts, use tools that retrieve documentation, such as Android CLI's [docs search](https://developer.android.com/tools/agents/android-cli/commands/docs_search.md.txt).
++> **Key Point:** Skills are static, so they go out of date unless someone maintains them. Update the skills that you rely on, and use skills for procedures, not as a knowledge repository. To give the agent current facts, use tools that retrieve documentation, such as Android CLI's [docs search](https://developer.android.com/tools/agents/android-cli/commands/docs_search.md.txt). An agent that fetches `developer.android.com` directly can also append `.md` to a page URL or send the `Accept: text/markdown` header to retrieve Markdown instead of HTML.
+ 
+ ### Execution
+ 
+@@ -311,8 +312,8 @@ The following terms appear throughout this page:
+ 
+ Set up an agent for your Android project, and give it Android tools and skills:
+ 
+-- [Choose your tools](https://developer.android.com/tools/agents/quickstart.md.txt)
+-- [Port apps to Android](https://developer.android.com/tools/agents/workflows/app-migrations.md.txt)
++- [Get started building Android apps with AI agents](https://developer.android.com/tools/agents/quickstart.md.txt)
++- [Migrate Views to Compose](https://developer.android.com/tools/agents/workflows/app-migrations.md.txt)
+ - [Learn about Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt)
+ - [Download and install Android CLI](https://developer.android.com/tools/agents/android-cli/download.md.txt)
+ - [Install agent plugins](https://developer.android.com/tools/agents/android-cli/agent-plugins.md.txt)

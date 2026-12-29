@@ -1,5 +1,211 @@
 [
   {
+    "date": "2026-12-29T15:09:39Z",
+    "commit_hash": "b6ae2499",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/16/qpr2/setup-sdk\" target=\"_blank\">Set up the Android 16 QPR2 SDK</a>",
+        "path": "about/versions/16/qpr2/setup-sdk.md",
+        "summary": "Updated the Android Studio download link in the setup-sdk.md documentation to point to the source text file instead of the preview landing page. This ensures developers access the correct resource format when setting up the Android 16 QPR2 SDK.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_setup-sdk.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/about/versions/18/get\" target=\"_blank\">Get Android 18</a>",
+        "path": "about/versions/18/get.md",
+        "summary": "Updated the Android Studio preview download links in the virtual device setup instructions to point to the correct markdown text file format (.md.txt), ensuring developers access the correct documentation resource.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_get.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/references/perfetto/sql\" target=\"_blank\">Querying Perfetto traces</a>",
+        "path": "agents/skills/profilers/android-profiler/references/perfetto/sql.md",
+        "summary": "The Perfetto SQL documentation has been updated to include guidance on inspecting the running binary's stdlib via `__intrinsic_stdlib_objects` rather than upstream source trees, added a reference for graph BFS and shortest path modules, and introduced a critical warning against running raw recursive CTEs over cyclic edge tables (such as `heap_graph_reference`), recommending the use of `graph_reachable_bfs!` to prevent server unresponsiveness.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_sql.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/profilers/android-profiler/skill\" target=\"_blank\">Android Profiler</a>",
+        "path": "agents/skills/profilers/android-profiler/skill.md",
+        "summary": "Refined the Android Profiler skill documentation to streamline the introduction, improve the workflow descriptions (including adding LeakCanary support and expanded analysis use cases), and consolidate the routing instructions for better clarity and conciseness.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/ai-tools\" target=\"_blank\">Start with an idea. Build with AI. Ship on Android</a>",
+        "path": "ai-tools.md",
+        "summary": "Updated documentation links and corrected content related to AI tools and workflows in Android development. Specifically, the migration section was updated from generic cross-platform porting to focusing on View-to-Jetpack Compose migration with AI assistance, and several documentation links were adjusted.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_ai-tools.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-16-qpr-2-is-released\" target=\"_blank\">Android 16 QPR2 is Released</a>",
+        "path": "blog/posts/android-16-qpr-2-is-released.md",
+        "summary": "Updated the Android Studio Otter link in the Android 16 QPR2 release blog post to point to the correct markdown documentation file (.md.txt) for the preview environment. This ensures developers are directed to the appropriate resource for setting up their development environment.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_android-16-qpr-2-is-released.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/android-dev-summit-26-developer-tools-performance\" target=\"_blank\">What's new in Android developer tools and performance at Android Dev Summit</a>",
+        "path": "blog/posts/android-dev-summit-26-developer-tools-performance.md",
+        "summary": "The documentation updates internal links for Android Studio downloads by appending '.md.txt' extensions. This change ensures proper routing within the documentation site structure, helping developers access the correct stable and canary build pages.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_android-dev-summit-26-developer-tools-performance.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-native-android-apps-in-google-ai-studio\" target=\"_blank\">Build native Android apps in Google AI Studio</a>",
+        "path": "blog/posts/build-native-android-apps-in-google-ai-studio.md",
+        "summary": "Updated links in the documentation to point to local markdown text files for Android Studio and Android CLI resources, ensuring proper internal documentation routing.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_build-native-android-apps-in-google-ai-studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-your-way-use-any-ai-agent-of-your-choice-in-android-studio\" target=\"_blank\">Build your way: Use any AI agent of your choice in Android Studio</a>",
+        "path": "blog/posts/build-your-way-use-any-ai-agent-of-your-choice-in-android-studio.md",
+        "summary": "Updated documentation links to include '.md.txt' extensions for Android Studio preview and developer resources, ensuring proper navigation within the documentation site.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_build-your-way-use-any-ai-agent-of-your-choice-in-android-studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/introducing-android-performance-analyzer-the-next-evolution-in-profiling-for-android\" target=\"_blank\">Introducing Android Performance Analyzer - The Next Evolution in Profiling for Android</a>",
+        "path": "blog/posts/introducing-android-performance-analyzer-the-next-evolution-in-profiling-for-android.md",
+        "summary": "Updated the Android Studio preview download links to point directly to the '.md.txt' documentation path, ensuring developers access the correct preview reference files.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_introducing-android-performance-analyzer-the-next-evolution-in-profiling-for-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/introducing-android-xr-sdk-developer-preview\" target=\"_blank\">Introducing Android XR SDK Developer Preview</a>",
+        "path": "blog/posts/introducing-android-xr-sdk-developer-preview.md",
+        "summary": "Updated the link for Android Studio Meerkat in the Android XR SDK developer preview documentation to point to the correct `.md.txt` preview page, ensuring developers access the right resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_introducing-android-xr-sdk-developer-preview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/land-your-apps-on-googlebook-with-adaptive-development\" target=\"_blank\">Land your apps on Googlebook with adaptive development</a>",
+        "path": "blog/posts/land-your-apps-on-googlebook-with-adaptive-development.md",
+        "summary": "Updated documentation links to point to the correct markdown and text files for Android Studio Canary preview and the Android CLI tools, ensuring developers access the correct resources for testing and AI-assisted development.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_land-your-apps-on-googlebook-with-adaptive-development.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/lets-talk-security-answering-your-top\" target=\"_blank\">Let's talk security: Answering your top questions about Android developer verification</a>",
+        "path": "blog/posts/lets-talk-security-answering-your-top.md",
+        "summary": "Updated a hyperlink for Android Studio to point to the correct `.md.txt` documentation path, ensuring consistency with the site's internal link structure.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_lets-talk-security-answering-your-top.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/leverage-android-skills-and-gemma-4-in-android-studio-quail-4\" target=\"_blank\">Leverage Android skills and Gemma 4 in Android Studio Quail 4</a>",
+        "path": "blog/posts/leverage-android-skills-and-gemma-4-in-android-studio-quail-4.md",
+        "summary": "Updated the download and support resource links in the Android Studio Quail 4 blog post to point to specific markdown documentation files instead of standard web URLs, ensuring consistent navigation within the documentation portal.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_leverage-android-skills-and-gemma-4-in-android-studio-quail-4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio\" target=\"_blank\">Supercharge your Android development with 6 expert tips for Gemini in Android Studio</a>",
+        "path": "blog/posts/supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio.md",
+        "summary": "Updated the Android Studio download link URL in the Gemini in Android Studio blog post to point directly to the `.md.txt` documentation format instead of the standard landing page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/setup\" target=\"_blank\">Quick start</a>",
+        "path": "develop/ui/compose/setup.md",
+        "summary": "Updated the Android Studio download link in the Compose setup documentation to point to the correct markdown file reference (.md.txt). This ensures consistency with other internal documentation links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_setup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/media3/transformer/composition\" target=\"_blank\">Define a Composition of media items</a>",
+        "path": "media/media3/transformer/composition.md",
+        "summary": "Updated documentation for `EditedMediaItemSequence` to detail how sequences are created using track types and static factory methods or the `Builder` class. It explains how declared track types dictate outputs, handle missing tracks by generating silent audio or blank video, and dropped undeclared tracks, along with minor URL fixes for reference links.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_composition.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview\" target=\"_blank\">Android Studio Preview</a>",
+        "path": "studio/preview.md",
+        "summary": "Updated the Android Studio preview documentation to reference Android Studio Stingray 2 | 2026.3.2 Canary 2 across all platforms (Windows, macOS, and Linux), updating the download URLs, file names, and version identifiers from Canary 1 to Canary 2.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_preview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases\" target=\"_blank\">Android Studio Rabbit 3</a>",
+        "path": "studio/releases.md",
+        "summary": "Added a documentation link pointing to the 'Migrate Views to Jetpack Compose in Android Studio' guide. This matters because it provides developers with direct access to official workflows for migrating their UI code using the new agent features.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_releases.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases/fixed-bugs/studio/2026.3.2\" target=\"_blank\">Android Studio Stingray 2 Closed Issues</a>",
+        "path": "studio/releases/fixed-bugs/studio/2026.3.2.md",
+        "summary": "Added release notes for Android Studio Stingray 2 | 2026.3.2 Canary 2 and Android Gradle Plugin 9.7.0-alpha02. This update documents various bug fixes across the Android Gradle Plugin, Espresso Recorder, Project Import/Sync, Lint, Manifests, Multiplatform, Project View, Resources, and Running Tests.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_2026.3.2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases/past-releases/as-4-1-0-release-notes\" target=\"_blank\">Android Studio 4.1 (August 2020)</a>",
+        "path": "studio/releases/past-releases/as-4-1-0-release-notes.md",
+        "summary": "Updated the documentation link for the Android Studio 4.2 preview release in the Android Studio 4.1 release notes. This change ensures that the link points to the correct documentation file (.md.txt) rather than the previous URL.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_as-4-1-0-release-notes.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents\" target=\"_blank\">Build Android apps with AI agents</a>",
+        "path": "tools/agents.md",
+        "summary": "Updated documentation links and titles for AI agent resources in Android development, including a renamed quickstart guide, a more specific title for the Compose migration workflow, and added details on how agents can fetch Markdown documentation directly using `.md` extensions or appropriate headers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_agents.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/quickstart\" target=\"_blank\">Get started building Android apps with AI agents</a>",
+        "path": "tools/agents/quickstart.md",
+        "summary": "The quickstart documentation was updated to remove the workflow row for migrating an existing app from another platform using the Migration Assistant. This matters as it streamlines the introductory workflow table to focus on core prototyping, CLI integration, IDE usage, and production app development.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_quickstart.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/agents/workflows/app-migrations\" target=\"_blank\">Migrate Views to Jetpack Compose in Android Studio</a>",
+        "path": "tools/agents/workflows/app-migrations.md",
+        "summary": "Updated the app-migrations documentation to reflect a shift from full project migration (iOS/Flutter/React Native) to migrating existing Android View-based UI layouts to Jetpack Compose using Android Studio's AI agent. The revised guide details the multi-stage migration workflow, migration strategies (feature flag vs. direct replacement), step-by-step layout migration instructions, and automated visual parity verification via screenshot comparisons.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_app-migrations.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/tools/sdkmanager\" target=\"_blank\">sdkmanager</a>",
+        "path": "tools/sdkmanager.md",
+        "summary": "Updated the download links for the Android command-line tools package in the `sdkmanager` documentation to point to local markdown resource paths (`.md.txt`) instead of external URLs, ensuring proper internal linking and navigation within the documentation site.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/b6ae2499_sdkmanager.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-28T15:10:05Z",
     "commit_hash": "76386b73",
     "entries": [

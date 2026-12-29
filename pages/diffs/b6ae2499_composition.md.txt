@@ -1,0 +1,24 @@
+diff --git a/docs/media/media3/transformer/composition.md b/docs/media/media3/transformer/composition.md
+index 282d8fe1..4e57652c 100644
+--- a/docs/media/media3/transformer/composition.md
++++ b/docs/media/media3/transformer/composition.md
+@@ -12,8 +12,8 @@ manipulating media. A core component for multi-asset editing is the
+ such as video clips, images, and audio tracks, into a single, coherent structure
+ that can then be processed, previewed, or exported. A `Composition` can be
+ thought of as a timeline that holds one or more sequences of media. Each
+-sequence (defined by an [`EditedMediaItemSequence`](https://developer.android.com/reference/kotlin/androidx/media3/transformer/EditedMediaItemSequence.md.txt)) contains individual
+-media items (defined as [`EditedMediaItem`](https://developer.android.com/reference/kotlin/androidx/media3/transformer/EditedMediaItem.md.txt) instances).
++sequence (defined by an [`EditedMediaItemSequence`](https://developer.android.com/reference/androidx/media3/transformer/EditedMediaItemSequence.md.txt)) contains individual
++media items (defined as [`EditedMediaItem`](https://developer.android.com/reference/androidx/media3/transformer/EditedMediaItem.md.txt) instances).
+ [Transformations and effects](https://developer.android.com/media/media3/transformer/transformations.md.txt) can be applied to an individual
+ `EditedMediaItem`, or to an entire `Composition`.
+ ![The structure of a Composition object](https://developer.android.com/static/media/media3/transformer/images/composition-structure.png) The structure of a Composition object
+@@ -51,7 +51,7 @@ classes involved in constructing a media composition:
+ `EditedMediaItemSequence`:
+ 
+ - **Purpose:** Represents a linear sequence of `EditedMediaItem` objects that are intended to be played one after the other.
+-- **How it's used:** An `EditedMediaItemSequence` is constructed with a list of `EditedMediaItem` objects. Each sequence within a `Composition` is similar to a track or layer in a multi-track video editing timeline. For example, one sequence might contain your main video clips, while another sequence, overlapping in time, might contain video clips to be overlaid on the first, and yet another sequence may contain only an audio track for background music.
++- **How it's used:** Create an `EditedMediaItemSequence` by specifying both its output track types and its `EditedMediaItem` objects. Use one of the static factory methods (`withAudioAndVideoFrom`, `withAudioFrom`, or `withVideoFrom`), or pass `C.TRACK_TYPE_AUDIO`, `C.TRACK_TYPE_VIDEO`, or both to `EditedMediaItemSequence.Builder(Set)`. Declared track types determine what the sequence outputs: the sequence drops undeclared tracks and automatically generates silent audio or blank video when an item lacks a declared track type (such as an image in an audio-and-video sequence). Each sequence within a `Composition` is similar to a track or layer in a multi-track video editing timeline. For example, one sequence might contain your main video clips, while another sequence, overlapping in time, might contain video clips to be overlaid on the first, and yet another sequence might contain only an audio track for background music.
+ - **Why it's important:** An `EditedMediaItemSequence` groups related media items that should follow each other directly. By using multiple sequences, you can build up more complex arrangements, like layering audio or creating visual overlays.
+ 
+ `Composition`:
