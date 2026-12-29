@@ -69,7 +69,7 @@ After December 17th 2026, Gemini will be removed from Model Provider settings fo
 
 Here's how to run your first migration:
 
-1. **Update Android Studio:** Download [Android Studio Rabbit 3](https://developer.android.com/studio).
+1. **Update Android Studio:** Download [Android Studio Rabbit 3](https://developer.android.com/studio.md.txt).
 2. **Choose your AI coding agent:** The migration runs on whichever agent you use in Android Studio, such as Antigravity, Claude, or Codex. To add or switch agents, open **Settings \> Tools \> AI \> Agents**.
 3. **Start a migration:** Right-click a layout XML file and choose **Migrate to Compose**, then review the plan the agent proposes.
 

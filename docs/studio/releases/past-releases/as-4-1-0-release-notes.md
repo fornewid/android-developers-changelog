@@ -226,7 +226,7 @@ To learn more about the Native Memory Profiler, see
 
 The Native Memory Profiler in Android Studio 4.1 does not work for Android 11
 devices. Support for profiling Android 11 devices is currently available in
-the [4.2 preview release"](https://developer.android.com/studio/preview).
+the [4.2 preview release"](https://developer.android.com/studio/preview.md.txt).
 
 <br />
 

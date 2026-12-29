@@ -919,6 +919,9 @@ layouts, view binding code, and UI logic into idiomatic Compose. The integrated
 Progress UI provides end-to-end visibility across planning, code transformation,
 and build verification, producing migrated screens ready for review and testing.
 
+To learn more, see [Migrate Views to Jetpack Compose in Android
+Studio](https://developer.android.com/tools/agents/workflows/app-migrations).
+
 ### Progress UI for long-running agent tasks
 
 ![](https://developer.android.com/static/studio/releases/assistant/images/progress-ui.png)

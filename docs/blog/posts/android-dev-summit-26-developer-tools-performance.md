@@ -174,8 +174,8 @@ Getting rejected from review is a frustrating way to slow down a launch. The `pl
 
 Ready to dive in? Here's how to get started:
 
-- Download [the latest stable version of Android Studio](https://developer.android.com/studio) to try Bring Your Own Agent, Change Review, and the XR Emulators.
-- Download the latest [Android Studio Canary](https://developer.android.com/studio/preview) to try Lightbuild.
+- Download [the latest stable version of Android Studio](https://developer.android.com/studio.md.txt) to try Bring Your Own Agent, Change Review, and the XR Emulators.
+- Download the latest [Android Studio Canary](https://developer.android.com/studio/preview.md.txt) to try Lightbuild.
 - [Install Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) and run `android init` to set up your agent.
 - Install the Android plugin in Google Antigravity App.
 - Browse and install [Android skills](https://developer.android.com/tools/agents/android-skills/browse.md.txt).

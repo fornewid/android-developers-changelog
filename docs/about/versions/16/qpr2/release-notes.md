@@ -195,7 +195,7 @@ started.
 
 Remember to update your SDK and the Android Emulator as well before you try out
 the latest features and changes. The best way to do this is using the SDK
-Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview).
+Manager in the [latest preview version of Android Studio](https://developer.android.com/studio/preview.md.txt).
 
 Depending on your development and testing needs, you can also get Android 16 in
 the following ways:

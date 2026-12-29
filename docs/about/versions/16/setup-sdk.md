@@ -19,7 +19,7 @@ versions of Android Studio. For the best development experience with the Android
 
 <br />
 
-[Get Android Studio](https://developer.android.com/studio)
+[Get Android Studio](https://developer.android.com/studio.md.txt)
 
 ## Update your app's build configuration
 

@@ -13,4 +13,4 @@ However, we recommend that you download the
 
 For Android Emulator downloads, see the
 [Emulator download archives](https://developer.android.com/studio/emulator_archive.md.txt).
-<iframe src="https://android.devsite.google/frame/studio/archive_f93f65e0fc56a3dc615cbe2d605edc0538145a075ae88fc057a7d78e67e57425.frame" class="framebox inherit-locale scroll" allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+<iframe src="https://android.devsite.google/frame/studio/archive_9e9f4fd4fe67a0d2e39cae671ff47793465e18e7ce1c600f6c80bdca41248ec5.frame" class="framebox inherit-locale scroll" allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>

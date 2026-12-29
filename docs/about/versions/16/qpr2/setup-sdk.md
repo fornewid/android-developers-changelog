@@ -22,7 +22,7 @@ side-by-side](https://developer.android.com/studio/preview/install-preview).
 
 <br />
 
-[Get Android Studio](https://developer.android.com/studio/preview)
+[Get Android Studio](https://developer.android.com/studio/preview.md.txt)
 
 ## Update your app's build configuration
 

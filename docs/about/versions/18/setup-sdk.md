@@ -15,14 +15,14 @@ on Android 18.
 
 The Android 18 SDK includes changes that are not compatible with some lower
 versions of Android Studio. For the best development experience with the Android
-18 SDK, use the [latest preview version](https://developer.android.com/studio/preview) of Android Studio (minimum version:
+18 SDK, use the [latest preview version](https://developer.android.com/studio/preview.md.txt) of Android Studio (minimum version:
 Android Studio Rabbit 3 \| 2026.2.3 RC 2). Remember that you can keep your existing
 version of Android Studio installed, as you can
 [install multiple versions side-by-side](https://developer.android.com/studio/preview/install-preview.md.txt).
 
 <br />
 
-[Get Android Studio](https://developer.android.com/studio/preview)
+[Get Android Studio](https://developer.android.com/studio/preview.md.txt)
 
 ## Update your app's build configuration
 
