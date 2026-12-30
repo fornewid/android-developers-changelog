@@ -32,7 +32,7 @@ described in sections on this page:
 3. [Declare your `CarAppService` and `CarAppActivity`](https://developer.android.com/training/cars/apps/automotive-os.md.txt#car-app-activity)
 4. [Update your Gradle dependencies](https://developer.android.com/training/cars/apps/automotive-os.md.txt#update-gradle-dependencies)
 
-Use the latest stable version of [Android Studio](https://developer.android.com/studio.md.txt) to ensure
+Use the latest stable version of [Android Studio](https://developer.android.com/studio) to ensure
 that all Android Automotive OS features are enabled.
 
 ## Create an automotive module

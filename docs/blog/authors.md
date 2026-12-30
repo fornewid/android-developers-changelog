@@ -206,6 +206,15 @@ source: md.txt
 
 
   1 post
+- ![](https://developer.android.com/static/blog/assets/unnamed_36_9de586e13b_Z2f8V4J.webp)
+
+  ## [Bram Bonné](https://developer.android.com/blog/authors/bram-bonne.md.txt)
+
+
+  Software Engineer
+
+
+  1 post
 - ![](https://developer.android.com/static/blog/assets/Breana_Tate_24c1d03bf2_1PpSPG.webp)
 
   ## [Breana Tate](https://developer.android.com/blog/authors/breana-tate.md.txt)
@@ -1178,6 +1187,15 @@ source: md.txt
 
 
   1 post
+- ![](https://developer.android.com/static/blog/assets/IMG_20260405_130722_dccd84bda6_Z2drvae.webp)
+
+  ## [Sebastian Poreba](https://developer.android.com/blog/authors/sebastian-poreba.md.txt)
+
+
+  Software Engineer
+
+
+  1 post
 - ![](https://developer.android.com/static/blog/assets/shai_1d2925f4dc_2aBzdV.webp)
 
   ## [Shai Barack](https://developer.android.com/blog/authors/shai-barack.md.txt)
@@ -1211,6 +1229,15 @@ source: md.txt
 
 
   Senior Software Engineer
+
+
+  1 post
+- ![](https://developer.android.com/static/blog/assets/unnamed_38_f089ad0c15_2gy4WN.webp)
+
+  ## [Shuaibo Huang](https://developer.android.com/blog/authors/shuaibo-huang.md.txt)
+
+
+  Product Manager
 
 
   1 post

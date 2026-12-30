@@ -7,7 +7,7 @@ source: md.txt
 > Documentation index: https://developer.android.com/topic/libraries/architecture/viewmodel/llms.txt
 
 # ViewModel overview
-Part of [Android Jetpack](https://developer.android.com/jetpack.md.txt).
+Part of [Android Jetpack](https://developer.android.com/jetpack).
 
 
 Try with Kotlin Multiplatform Kotlin Multiplatform allows sharing the business logic with other platforms. Learn how to set up and work with ViewModel in KMP [Set up ViewModel for KMP →](https://developer.android.com/kotlin/multiplatform/viewmodel.md.txt) ![](https://developer.android.com/static/images/android-kmp-logo.png)
