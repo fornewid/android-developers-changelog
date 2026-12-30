@@ -1,5 +1,510 @@
 [
   {
+    "date": "2026-12-30T15:10:27Z",
+    "commit_hash": "33887673",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/agents/skills/identity/restore-credentials/skill\" target=\"_blank\">Restore Credentials</a>",
+        "path": "agents/skills/identity/restore-credentials/skill.md",
+        "summary": "Updated documentation for the Restore Credentials skill to include explicit guidance on testing simulated backups (`CLOUD_ENCRYPTED` and `DEVICE_TO_DEVICE` modes) via automated tests and Android Studio in relation to the `android:allowBackup` manifest attribute. It also updates the next steps section to reflect broader testing options including automated tests and real devices.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_skill.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog\" target=\"_blank\">The Android</a>",
+        "path": "blog.md",
+        "summary": "Added a new blog post titled 'Securing Android's network connections for the quantum era' covering upgrades to Android's network stack for quantum-resistant security, and updated the blog index page layout.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_blog.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors\" target=\"_blank\">Authors</a>",
+        "path": "blog/authors.md",
+        "summary": "Added new author profiles for Bram Bonné, Sebastian Poreba, and Shuaibo Huang to the blog authors documentation, complete with their avatars, titles, and post counts. This update expands the directory of Android blog contributors.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_authors.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/bram-bonne\" target=\"_blank\">Bram Bonné</a>",
+        "path": "blog/authors/bram-bonne.md",
+        "summary": "Added a new author profile documentation page for Bram Bonné, highlighting his contributions to Android security, specifically focusing on quantum-resistant network connections.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/sebastian-poreba\" target=\"_blank\">Sebastian Poreba</a>",
+        "path": "blog/authors/sebastian-poreba.md",
+        "summary": "Added a new author profile page for Sebastian Poreba, showcasing his contributions to Android product news and security, specifically regarding quantum-resistant network connections.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/authors/shuaibo-huang\" target=\"_blank\">Shuaibo Huang</a>",
+        "path": "blog/authors/shuaibo-huang.md",
+        "summary": "Added a new author profile documentation page for Shuaibo Huang, Product Manager on Android, highlighting contributions such as securing Android's network connections for the quantum era.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news.md",
+        "summary": "The Product News documentation was updated to include a new blog post regarding quantum-resistant network security upgrades on Android, authored by Bram Bonné, Sebastian Poreba, and Shuaibo Huang. Additionally, an older article regarding contact editing permissions was removed from the feed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_product-news.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/2\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/2.md",
+        "summary": "The product news blog category page was updated to include a new post regarding a more reliable way to add and edit contacts on Android (noting changes to the WRITE_CONTACTS permission for upcoming releases) while removing an older post about one-handed gestures on Wear OS.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/3\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/3.md",
+        "summary": "The product news blog index was updated to add a new article on bringing one-handed gestures to Wear OS apps by Chiara Chiappini, while removing an older article about Google I/O announcements by Matthew McCullough. This keeps the product news feed current with the latest platform capabilities for wearables.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/4\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/4.md",
+        "summary": "Updated the product news blog listing page by adding a new post about 17 key Android developer announcements for Google I/O '26 and removing an older post regarding Android Studio's support for Gemma 4.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/5\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/5.md",
+        "summary": "The product news blog index was updated to include a new post regarding Android Studio's support for the Gemma 4 model for local agentic coding, while removing an older entry about Android 17 resizability and orientation changes. This keeps the product news feed current with the latest developer tooling announcements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/6\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/6.md",
+        "summary": "The product news blog index was updated to include a new post regarding app preparation for resizability and orientation changes in Android 17, while older entries like the Android 16 QPR2 release announcement were removed from this page.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/7\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/7.md",
+        "summary": "The product news blog index was updated to include the announcement of Android 16 QPR2 release while removing an older entry regarding Media3 media playback preloading (Part 1). This keeps the product news feed current with the latest platform releases.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/categories/product-news/8\" target=\"_blank\">Product News</a>",
+        "path": "blog/categories/product-news/8.md",
+        "summary": "Added a new product news entry for 'Elevating media playback: Introducing preloading with Media3 - Part 1' by Mayuri Khinvasara Khabya, detailing the new media preloading features to improve playback experience in Android apps.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest.md",
+        "summary": "The latest documentation updates add a new blog post titled 'Securing Android's network connections for the quantum era,' detailing efforts to make Android's network stack quantum-resistant. Additionally, an older post regarding Google Play buyer reach was removed, and the Android Security topic tag was added to the sidebar.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_latest.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/10\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/10.md",
+        "summary": "Added a new blog post entry for the Android Performance Spotlight Week by Ben Weiss, removed an outdated entry for The Android Show Fall episode, and updated the topic tag list to include Android Security.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_10.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/11\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/11.md",
+        "summary": "The latest documentation update adds an announcement for the Fall 2025 episode of The Android Show live from Droidcon London, removes an older blog post entry regarding a product manager's guide to adapting Android apps, and includes the new '#Android Security' topic tag to keep the developer resources and navigation up to date.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_11.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/12\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/12.md",
+        "summary": "The 'The Latest' blog index page was updated to include a new product news post titled 'A product manager's guide to adapting Android apps across devices' by Fahd Imtiaz, along with the addition of the '#Android Security' topic tag to the sidebar list. These additions keep developers informed about the latest multi-platform guidance and security resources.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_12.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/2\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/2.md",
+        "summary": "The latest Android blog updates introduce a new post about expanding buyer reach across new surfaces using Google Play channel expansion tools, remove an older post regarding Googlebook adaptive development, and add the 'Android Security' topic tag to the metadata list.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/3\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/3.md",
+        "summary": "The Android blog updates page has been refreshed to include a new product announcement regarding adaptive development for laptops on Googlebook by Fahd Imtiaz and Loryn Hairston, while removing an older post celebrating 5 years of Jetpack Compose. Additionally, a new topic tag for 'Android Security' has been added to the tag list.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_3.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/4\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/4.md",
+        "summary": "The latest Android blog page update adds a new featured post celebrating five years of Jetpack Compose, removes an older post about building premium Android experiences from Google I/O '26, and includes 'Android Security' in the list of topics.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/5\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/5.md",
+        "summary": "Updated the latest Android blog posts feed on page 5 by adding a new announcement regarding 'Building Premium Android Experiences at Google I/O '26', removing an older post about publishing safer apps, and introducing the 'Android Security' topic tag to keep developers informed on current platform updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_5.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/6\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/6.md",
+        "summary": "The latest blog updates page was updated to feature a new product news post by Vijaya Kaza titled 'A look ahead: Making it easier and faster to publish safer apps', remove an older post regarding location privacy in Android 17, and add the new '#Android Security' tag to the topics list. This keeps the announcements current and highlights upcoming platform safety measures for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_6.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/7\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/7.md",
+        "summary": "Updated the latest blog index (7.md) by adding an announcement regarding 'Redefining Location Privacy: New Tools and Improvements for Android 17' by Robert Clifford, removing a previous entry about Android 17's lock-free MessageQueue, and adding the '#Android Security' topic tag to the sidebar. This matters as it keeps developer documentation synchronized with recent Android 17 feature highlights and privacy updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_7.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/8\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/8.md",
+        "summary": "The documentation was updated to add a new blog post entry about Android 17's lock-free MessageQueue for apps targeting SDK 37 or higher, remove an older post regarding Android security and malware prevention, and include the '#Android Security' topic tag.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_8.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/latest/9\" target=\"_blank\">The Latest</a>",
+        "path": "blog/latest/9.md",
+        "summary": "Updated the latest Android blog posts list by adding a new article on enhancing Android security to prevent malware from accessing app data, removing an older post regarding Android Performance Spotlight Week, and introducing the new '#Android Security' topic tag to the documentation.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_9.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/a-new-era-for-choice-and-openness\" target=\"_blank\">A new era for choice and openness</a>",
+        "path": "blog/posts/a-new-era-for-choice-and-openness.md",
+        "summary": "The blog post list was updated to include a new article about securing Android's network connections for the quantum era while removing an older entry about the refreshed AndroidX Biometric libraries. This keeps the 'Continue reading' recommendations section current with the latest developer news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_a-new-era-for-choice-and-openness.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/beyond-the-app-google-play-buyer-reach\" target=\"_blank\">Beyond the app: Expanding buyer reach across new surfaces with Google Play</a>",
+        "path": "blog/posts/beyond-the-app-google-play-buyer-reach.md",
+        "summary": "Updated the \"Continue reading\" section by adding a new related blog post about quantum-resistant network connections and removing an older post regarding Android CLI and skills updates, keeping the recommended reading list current.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_beyond-the-app-google-play-buyer-reach.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/boost-user-engagement-with-ai-image-generation\" target=\"_blank\">Boost user engagement with AI Image Generation</a>",
+        "path": "blog/posts/boost-user-engagement-with-ai-image-generation.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to add a new article regarding quantum-resistant network security on Android while removing an older Google Play 2026 recap article.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_boost-user-engagement-with-ai-image-generation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/boosting-user-privacy-and-business-protection-with-updated-play-policies\" target=\"_blank\">Boosting user privacy and business protection with updated Play policies</a>",
+        "path": "blog/posts/boosting-user-privacy-and-business-protection-with-updated-play-policies.md",
+        "summary": "Updated the \"Continue reading\" section of the blog post to add a new article regarding quantum-resistant network connections on Android, while removing an older entry about Android CLI and skills updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_boosting-user-privacy-and-business-protection-with-updated-play-policies.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-native-android-apps-in-google-ai-studio\" target=\"_blank\">Build native Android apps in Google AI Studio</a>",
+        "path": "blog/posts/build-native-android-apps-in-google-ai-studio.md",
+        "summary": "Updated the 'Continue reading' blog recommendations section by adding a new post about securing Android's network connections for the quantum era and removing an older post regarding the refreshed AndroidX Biometric libraries.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_build-native-android-apps-in-google-ai-studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/build-smarter-apps-with-gemini-3-flash\" target=\"_blank\">Build smarter apps with Gemini 3 Flash</a>",
+        "path": "blog/posts/build-smarter-apps-with-gemini-3-flash.md",
+        "summary": "The 'Continue reading' recommendation section at the bottom of the blog post was updated. It removed a reference to the Google Play 2026 notes post and added a new recommendation for the article titled 'Securing Android's network connections for the quantum era'.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_build-smarter-apps-with-gemini-3-flash.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/dynamic-app-links-elevating-your-android-deep-linking\" target=\"_blank\">Dynamic App Links: Elevating your Android deep linking</a>",
+        "path": "blog/posts/dynamic-app-links-elevating-your-android-deep-linking.md",
+        "summary": "The recent changes update the 'Continue reading' section of the blog post by adding a reference to a new article on quantum-resistant network connections and removing an older reference to the refreshed AndroidX Biometric libraries. These changes keep the recommended reading list current with recent Android publications.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_dynamic-app-links-elevating-your-android-deep-linking.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/eclipsa-video-hdr-that-looks-right-on-every-screen\" target=\"_blank\">Eclipsa Video: HDR That Looks Right on Every Screen</a>",
+        "path": "blog/posts/eclipsa-video-hdr-that-looks-right-on-every-screen.md",
+        "summary": "The blog post's sidebar or related reading section was updated to replace a card for the AndroidX Biometric libraries with a new post card regarding Android's network connections and quantum-era security. This matters for keeping related article navigation current on the developer blog.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_eclipsa-video-hdr-that-looks-right-on-every-screen.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/elevating-app-quality-reducing-memory-usage-and-improving-device-migration\" target=\"_blank\">Elevating app quality: Reducing memory usage and improving device migration</a>",
+        "path": "blog/posts/elevating-app-quality-reducing-memory-usage-and-improving-device-migration.md",
+        "summary": "Updated the related blog posts and reading recommendations section by adding a new post about securing Android's network connections for the quantum era and removing an outdated reference to the AndroidX Biometric libraries.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_elevating-app-quality-reducing-memory-usage-and-improving-device-migration.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2\" target=\"_blank\">Elevating media playback: A deep dive into Media3's PreloadManager - Part 2</a>",
+        "path": "blog/posts/elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2.md",
+        "summary": "Updated the 'Continue reading' recommendation section at the bottom of the Media3 Preload Manager blog post by replacing an older Android CLI post with a newer article about securing Android's network connections for the quantum era.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_elevating-media-playback-a-deep-dive-into-media3-s-preload-manager-part-2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/elevating-media-playback-introducing-preloading-with-media3-part-1\" target=\"_blank\">Elevating media playback: Introducing preloading with Media3 - Part 1</a>",
+        "path": "blog/posts/elevating-media-playback-introducing-preloading-with-media3-part-1.md",
+        "summary": "Updated the 'Continue reading' recommendation section at the bottom of the article by replacing an older Android CLI post link with a newer post about securing Android's network connections for the quantum era.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_elevating-media-playback-introducing-preloading-with-media3-part-1.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/enhancing-android-security-stop-malware-from-snooping-on-your-app-data\" target=\"_blank\">Enhancing Android security: Stop malware from snooping on your app data</a>",
+        "path": "blog/posts/enhancing-android-security-stop-malware-from-snooping-on-your-app-data.md",
+        "summary": "The 'Continue reading' section of the blog post was updated to replace a Google Play 2026 article reference with a new related post regarding quantum-resistant network security on Android. This keeps the recommended reading list current with the latest security topics.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_enhancing-android-security-stop-malware-from-snooping-on-your-app-data.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content\" target=\"_blank\">Ensuring Safety in the Generative AI Ecosystem: Protecting Users from Non-Consensual Intimate Content</a>",
+        "path": "blog/posts/ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content.md",
+        "summary": "The 'Continue reading' section of the blog post was updated to include a new related article about securing Android's network connections for the quantum era, while removing an older entry regarding Android CLI and skills updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_ensuring-safety-in-the-generative-ai-ecosystem-protecting-users-from-non-consensual-intimate-content.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/experimental-hybrid-inference-and-new-gemini-models-for-android\" target=\"_blank\">Experimental hybrid inference and new Gemini models for Android</a>",
+        "path": "blog/posts/experimental-hybrid-inference-and-new-gemini-models-for-android.md",
+        "summary": "The changes update the 'Continue reading' section of the blog post by adding a recommendation for a new article about securing Android's network connections for the quantum era and removing an older recommendation regarding Google Play 2026 notes. This matters because it keeps the recommended reading list current with recent Android developer content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_experimental-hybrid-inference-and-new-gemini-models-for-android.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/gemini-3-is-now-available-for-ai-assistance-in-android-studio\" target=\"_blank\">Gemini 3 is now available for AI assistance in Android Studio</a>",
+        "path": "blog/posts/gemini-3-is-now-available-for-ai-assistance-in-android-studio.md",
+        "summary": "The recent changes update the 'Continue reading' blog recommendations section at the bottom of the page, adding a new post about securing Android's network connections for the quantum era while removing an older entry related to the refreshed AndroidX Biometric libraries. This ensures that readers see the most up-to-date and relevant Android developer blog posts.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_gemini-3-is-now-available-for-ai-assistance-in-android-studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/get-inspired-and-take-your-apps-to-desktop\" target=\"_blank\">Get inspired and take your apps to desktop</a>",
+        "path": "blog/posts/get-inspired-and-take-your-apps-to-desktop.md",
+        "summary": "The blog post list was updated to include a new article about securing Android's network connections for the quantum era while removing an older entry regarding the refreshed AndroidX Biometric libraries. This keeps the featured reading list current with the latest Android developer news.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_get-inspired-and-take-your-apps-to-desktop.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/go-from-prompt-to-working-prototype-with-android-studio-panda-2\" target=\"_blank\">Go from prompt to working prototype with Android Studio Panda 2</a>",
+        "path": "blog/posts/go-from-prompt-to-working-prototype-with-android-studio-panda-2.md",
+        "summary": "The related blog posts section at the end of the article was updated to include a new post regarding quantum-era network security while removing an older Google Play 2026 recap post. This ensures readers are directed to the most relevant and up-to-date Android developer content.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_go-from-prompt-to-working-prototype-with-android-studio-panda-2.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/googlebook-linux-terminal-preview-vm\" target=\"_blank\">Introducing the Googlebook Linux Terminal Preview: A VM-Backed Environment for AI and Development</a>",
+        "path": "blog/posts/googlebook-linux-terminal-preview-vm.md",
+        "summary": "Updated the 'Continue reading' section of the blog post to add a new recommended article about quantum-resistant network security in Android, while removing an older entry about Android CLI updates. This keeps the suggested related content fresh and relevant for readers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_googlebook-linux-terminal-preview-vm.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/jetpack-navigation-3-is-stable\" target=\"_blank\">Jetpack Navigation 3 is stable</a>",
+        "path": "blog/posts/jetpack-navigation-3-is-stable.md",
+        "summary": "The git diff shows updates to the 'Continue reading' section at the end of the Jetpack Navigation 3 stability blog post, specifically replacing an older Android CLI blog reference with a new article about quantum-resistant network security in Android.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_jetpack-navigation-3-is-stable.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/level-up-your-development-with-planning-mode-and-next-edit-prediction-in-android-studio-panda-4\" target=\"_blank\">Level up your development with Planning Mode and Next Edit Prediction in Android Studio Panda 4</a>",
+        "path": "blog/posts/level-up-your-development-with-planning-mode-and-next-edit-prediction-in-android-studio-panda-4.md",
+        "summary": "Updated the \"Continue reading\" recommended blog posts section at the end of the document. Specifically, a post about Google Play notes was removed and replaced with a new entry covering \"Securing Android's network connections for the quantum era,\" keeping the related reading list current with recent Android announcements.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_level-up-your-development-with-planning-mode-and-next-edit-prediction-in-android-studio-panda-4.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/material-3-adaptive-1-2-0-is-stable\" target=\"_blank\">Material 3 Adaptive 1.2.0 is stable</a>",
+        "path": "blog/posts/material-3-adaptive-1-2-0-is-stable.md",
+        "summary": "The blog post updates the 'Continue reading' section by adding a reference to the new article on 'Securing Android's network connections for the quantum era' and removing the reference to the 'Refreshed AndroidX Biometric Libraries' post.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_material-3-adaptive-1-2-0-is-stable.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/media3-whats-new\" target=\"_blank\">Media3 1.9.0 - What's new</a>",
+        "path": "blog/posts/media3-whats-new.md",
+        "summary": "The Media3 What's New documentation was updated to include a new blog post entry regarding quantum-resistant network security on Android while removing an older entry about the refreshed AndroidX Biometric libraries. This keeps the recent related articles list up to date with the latest Android developer publications.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_media3-whats-new.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences\" target=\"_blank\">ML Kit's Prompt API: Unlock Custom On-Device Gemini Nano Experiences</a>",
+        "path": "blog/posts/ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md",
+        "summary": "Updated the \"Continue reading\" related articles section at the end of the ML Kit Prompt API blog post, replacing a Google Play 2026 recap article link with a new post about securing Android's network connections for the quantum era.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_ml-kit-s-prompt-api-unlock-custom-on-device-gemini-nano-experiences.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/modernizing-the-room\" target=\"_blank\">Room 3.0 - Modernizing the Room</a>",
+        "path": "blog/posts/modernizing-the-room.md",
+        "summary": "The 'Continue reading' section of the blog post was updated to include a reference to the post about securing Android network connections for the quantum era while removing the reference to the AndroidX Biometric libraries post.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_modernizing-the-room.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/notes-from-google-play-2026\" target=\"_blank\">Notes from Google Play 2026: Broader reach, smarter tools, lasting growth</a>",
+        "path": "blog/posts/notes-from-google-play-2026.md",
+        "summary": "Updated the 'notes-from-google-play-2026.md' blog post list to replace a referenced article on time-based garbage collection with a new post about securing Android's network connections for the quantum era, including updated authors, publication details, and security tags.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_notes-from-google-play-2026.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/notes-from-google-play-a-look-back-at-the-tools-that-powered-your-growth-in-2025\" target=\"_blank\">Notes from Google Play: A look back at the tools that powered your growth in 2025</a>",
+        "path": "blog/posts/notes-from-google-play-a-look-back-at-the-tools-that-powered-your-growth-in-2025.md",
+        "summary": "Updated the 'Continue reading' section of the Google Play 2025 year-in-review post by adding a reference to the new article on securing Android's network connections for the quantum era, and removing the reference to the AndroidX Biometric libraries post.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_notes-from-google-play-a-look-back-at-the-tools-that-powered-your-growth-in-2025.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/open-source-google-sign-in-unity\" target=\"_blank\">Powering Seamless Player Sign-In: Introducing the Open-Source Sign in with Google Plugin for Unity</a>",
+        "path": "blog/posts/open-source-google-sign-in-unity.md",
+        "summary": "The 'Continue reading' section of the blog post was updated to feature new related articles (such as quantum-resistant network connections) while removing older entries (such as the AndroidX Biometric libraries update), altering the recommended reading list for readers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_open-source-google-sign-in-unity.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era\" target=\"_blank\">Securing Android's network connections for the quantum era</a>",
+        "path": "blog/posts/securing-androids-network-connections-for-the-quantum-era.md",
+        "summary": "This new blog post outlines Android's roadmap for upgrading its network stack to be quantum-resistant, detailing the rollout of hybrid post-quantum key exchanges, phase-out of legacy P-256 certificates, and steps for developers to prepare their apps and backends.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio\" target=\"_blank\">Supercharge your Android development with 6 expert tips for Gemini in Android Studio</a>",
+        "path": "blog/posts/supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio.md",
+        "summary": "The 'Continue reading' recommendation section at the end of the post was updated to replace a Google Play 2026 blog entry with a new post about securing Android's network connections for the quantum era. This keeps the suggested reading list fresh and relevant for developers exploring modern Android updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_supercharge-your-android-development-with-6-expert-tips-for-gemini-in-android-studio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/the-fourth-beta-of-android-17\" target=\"_blank\">The Fourth Beta of Android 17</a>",
+        "path": "blog/posts/the-fourth-beta-of-android-17.md",
+        "summary": "Updated the 'Continue reading' section of the Android 17 beta 4 post to include a new related article about securing Android network connections for the quantum era, while removing an older entry regarding Android CLI and skills updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_the-fourth-beta-of-android-17.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/top-3-updates-for-android-developer-productivity\" target=\"_blank\">Top 3 updates for Android developer productivity</a>",
+        "path": "blog/posts/top-3-updates-for-android-developer-productivity.md",
+        "summary": "Updated the 'Continue reading' section recommendations to replace an older post about time-based garbage collection with a new article on securing Android's network connections for the quantum era, reflecting the latest relevant content for developers.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_top-3-updates-for-android-developer-productivity.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/whats-new-in-the-jetpack-compose-april-26-release\" target=\"_blank\">What's new in the Jetpack Compose April '26 release</a>",
+        "path": "blog/posts/whats-new-in-the-jetpack-compose-april-26-release.md",
+        "summary": "The Jetpack Compose release notes blog post was updated to include a reference to the 'Securing Android's network connections for the quantum era' article in the 'Continue reading' section, while removing an older reference to the Android CLI updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_whats-new-in-the-jetpack-compose-april-26-release.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/posts/whats-new-in-the-jetpack-compose-december-release\" target=\"_blank\">What's new in the Jetpack Compose December '25 release</a>",
+        "path": "blog/posts/whats-new-in-the-jetpack-compose-december-release.md",
+        "summary": "Updated the 'Continue reading' section of the Jetpack Compose December release blog post to replace a recommended article on garbage collection with a new post about securing Android's network connections for the quantum era, including updated authors, images, tags, and reading times.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_whats-new-in-the-jetpack-compose-december-release.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/blog/topics/android-security\" target=\"_blank\">#Android Security</a>",
+        "path": "blog/topics/android-security.md",
+        "summary": "This new documentation page introduces the Android Security topic index, highlighting updates such as quantum-resistant network stack improvements. It provides developers with centralized access to critical security news and articles.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/sign-in/restore-credentials-implementation\" target=\"_blank\">Implement Restore Credentials with Credential Manager</a>",
+        "path": "identity/sign-in/restore-credentials-implementation.md",
+        "summary": "Updated the documentation for testing restore credentials and handling `android:allowBackup`. The changes clarify how `CLOUD_ENCRYPTED` and `DEVICE_TO_DEVICE` behave in automated tests regarding `allowBackup`, and expanded the 'Next steps' section to mention automated testing and real devices alongside Android Studio.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_restore-credentials-implementation.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/nightly\" target=\"_blank\">Android Studio Nightly</a>",
+        "path": "studio/nightly.md",
+        "summary": "Updated the Android Studio nightly build documentation to reference the latest version from December 30, 2026 (replacing December 29, 2026), updating all corresponding download links and filenames for Windows, macOS, and Linux platforms.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_nightly.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/training/testing/other-components/ui-automator-legacy\" target=\"_blank\">Use the UI Automator legacy API</a>",
+        "path": "training/testing/other-components/ui-automator-legacy.md",
+        "summary": "Updated the Android Studio documentation link in the UI Automator legacy testing guide to point directly to the developer console URL instead of the local markdown file path. This ensures users are directed to the correct active web documentation when accessing the link.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/33887673_ui-automator-legacy.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-29T15:09:39Z",
     "commit_hash": "b6ae2499",
     "entries": [

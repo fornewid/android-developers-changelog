@@ -1,0 +1,46 @@
+diff --git a/docs/blog/latest/6.md b/docs/blog/latest/6.md
+index 4d853c95..1a85962d 100644
+--- a/docs/blog/latest/6.md
++++ b/docs/blog/latest/6.md
+@@ -9,6 +9,16 @@ source: md.txt
+ # The Latest
+ 
+ Stay up to date with the latest announcements, feature rollouts, and updates across Android tools, libraries, and platforms.
++- ![](https://developer.android.com/static/blog/assets/260429_A_look_ahead_to_2026_Banner_Strapi_2000_x_1000_px_b302a5104a_VJ4Tk.webp) [![View Vijaya Kaza's profile](https://developer.android.com/static/blog/assets/Vijaya_Kaza_38a0089092_2tkw6z.webp)](https://developer.android.com/blog/authors/vijaya-kaza.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
++
++  ## [A look ahead: Making it easier and faster to publish safer apps](https://developer.android.com/blog/posts/a-look-ahead-making-it-easier-and-faster-to-publish-safer-apps.md.txt)
++
++  [Vijaya Kaza](https://developer.android.com/blog/authors/vijaya-kaza.md.txt)
++
++
++  The mobile ecosystem is always evolving, bringing both new opportunities and new threats. Through these changes, Android and Google Play remain committed to ensuring that billions of users can continue to enjoy their apps with confidence and developer innovation can thrive.
++  May 7, 2026 3 min read
++  - [#Android](https://developer.android.com/blog/topics/android.md.txt)
+ - ![](https://developer.android.com/static/blog/assets/AANDDM_KARROT_Strapi_eed79b0e1b_276PBK.webp) [![View Thomas Ezan's profile](https://developer.android.com/static/blog/assets/thomas_ezan_d29c7508d0_Z14J7zk.webp)](https://developer.android.com/blog/authors/thomas-ezan.md.txt)[![View Tracy Agyemang's profile](https://developer.android.com/static/blog/assets/Tracy_Agyemang_Headshot_9a0c523435_Z2epjbl.webp)](https://developer.android.com/blog/authors/tracy-agyemang.md.txt) [Case Studies](https://developer.android.com/blog/categories/case-studies.md.txt)
+ 
+   ## [Gemini and Firebase AI Logic enabled Karrot to increase sales with a translation feature built in under 2 weeks](https://developer.android.com/blog/posts/gemini-and-firebase-ai-logic-enabled-karrot-to-increase-sales-with-a-translation-feature.md.txt)
+@@ -184,16 +194,6 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ 
+   Privacy and user control remain at the heart of the Android experience. Just as the photo picker made media sharing secure and easy to implement, we are now bringing that same level of privacy, simplicity, and great user experience to contact selection.
+   March 26, 2026 4 min read
+-- ![](https://developer.android.com/static/blog/assets/Redefining_Location_5e4a362604_2b67BT.webp) [![View Robert Clifford's profile](https://developer.android.com/static/blog/assets/robert_clifford_a139ee8d05_Z2wbL3d.webp)](https://developer.android.com/blog/authors/robert-clifford.md.txt) [Product News](https://developer.android.com/blog/categories/product-news.md.txt)
+-
+-  ## [Redefining Location Privacy: New Tools and Improvements for Android 17](https://developer.android.com/blog/posts/redefining-location-privacy-new-tools-and-improvements-for-android-17.md.txt)
+-
+-  [Robert Clifford](https://developer.android.com/blog/authors/robert-clifford.md.txt)
+-
+-
+-  A pillar of the Android ecosystem is our shared commitment to user trust. As the mobile landscape has evolved, so does our approach to protecting sensitive information.
+-  March 26, 2026 3 min read
+-  - [#Android 17](https://developer.android.com/blog/topics/android-17.md.txt)
+ [arrow_back](https://developer.android.com/blog/latest/5.md.txt)
+ 
+ #### Page 6
+@@ -260,6 +260,7 @@ Stay up to date with the latest announcements, feature rollouts, and updates acr
+ - [#Android MCP](https://developer.android.com/blog/topics/android-mcp.md.txt)
+ - [#Compose-first](https://developer.android.com/blog/topics/compose-first.md.txt)
+ - [#Multi-Process Architecture](https://developer.android.com/blog/topics/multi-process-architecture.md.txt)
++- [#Android Security](https://developer.android.com/blog/topics/android-security.md.txt)
+ - [#On-device](https://developer.android.com/blog/topics/on-device.md.txt)
+ - [# Quail 2](https://developer.android.com/blog/topics/quail-2.md.txt)
+ - [#Security](https://developer.android.com/blog/topics/security.md.txt)
