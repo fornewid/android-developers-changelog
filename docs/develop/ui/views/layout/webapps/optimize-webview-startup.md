@@ -57,14 +57,19 @@ dependencies {
 
 ## Use the `startUpWebView` API
 
-How you optimize your startup flow depends on when your app actually needs to
-display the WebView.
+How you optimize your startup flow depends on when your app needs to display
+the WebView.
+
+> [!CAUTION]
+> **Caution:** With the default configuration, calling `WebViewCompat.startUpWebView` eagerly during app launch, such as in [`Application.onCreate`](https://developer.android.com/reference/android/app/Application.md.txt#onCreate()), loads the native WebView engine in your app process and, in multi-process mode, spawns an isolated renderer process early. Eager initialization increases your app's RAM footprint even in sessions that never display a WebView and raises the risk that Android's Low Memory Killer (LMK) terminates background processes, including your app or its renderer, especially on devices with 4 GB to 6 GB of RAM. Defer calling `startUpWebView` until the user enters a flow that is likely to display a WebView. For more information, see [Manage and
+> diagnose WebView memory](https://developer.android.com/develop/ui/views/layout/webapps/manage-webview-memory).
 
 ### When WebView isn't on the critical path
 
-If your app doesn't need to load a WebView immediately, you can hide the
-initialization cost completely. Call `startUpWebView` early in your app's
-lifecycle and wait for the success callback to fire.
+If your app doesn't need to load a WebView immediately, hide the initialization
+cost by calling `startUpWebView` when the user enters a flow that is likely to
+display a WebView, rather than during app launch, and wait for the success
+callback to fire.
 
 Ideally, you should wait for the callback before calling other WebView APIs. If
 you trigger `startUpWebView` but don't wait for it to finish before touching
@@ -74,11 +79,11 @@ the background work already completed, but not the maximum benefit.
 
 ### When WebView is on the critical path
 
-If your app's core user journey requires a WebView immediately, you probably
-can't afford to wait for WebView startup to complete. In this scenario, you
-should still call `startUpWebView` as early as possible in the app lifecycle
-(such as in [`Application.onCreate`](https://developer.android.com/reference/android/app/Application.md.txt#onCreate())), but don't wait for the callback to
-trigger. Instead, use WebView APIs directly when they are required.
+If your app's opening screen displays a WebView immediately, you probably can't
+afford to wait for WebView startup to complete. In this scenario, call
+`startUpWebView` early in the launch flow, such as in
+[`Application.onCreate`](https://developer.android.com/reference/android/app/Application.md.txt#onCreate()), and don't wait for the callback to trigger.
+Instead, use WebView APIs directly when they are required.
 
 To get the maximum benefit from asynchronous startup, crucially defer
 instantiating a WebView or calling WebView APIs until there are no other

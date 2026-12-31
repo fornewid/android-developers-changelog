@@ -9,8 +9,6 @@ source: md.txt
 > [!NOTE]
 > **Note:** Supporting the miniplayer is required to meet [car app quality guidelines](https://developer.android.com/docs/quality-guidelines/car-app-quality.md.txt) for all media apps using Car App Library version 1.9 or higher.
 
-![hero](https://developer.android.com/static/design/ui/cars/guides/components/minimized-control-panel/minimized-control-panel-assets/image-161-21370.png)
-
 ## Overview
 
 The miniplayer is a persistent, responsive, condensed version of
