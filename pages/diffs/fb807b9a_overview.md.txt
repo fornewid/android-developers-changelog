@@ -1,0 +1,217 @@
+diff --git a/docs/develop/adaptive-apps/guides/googlebook/overview.md b/docs/develop/adaptive-apps/guides/googlebook/overview.md
+index 59bed5d0..e4b6bfad 100644
+--- a/docs/develop/adaptive-apps/guides/googlebook/overview.md
++++ b/docs/develop/adaptive-apps/guides/googlebook/overview.md
+@@ -4,6 +4,8 @@ url: https://developer.android.com/develop/adaptive-apps/guides/googlebook/overv
+ source: md.txt
+ ---
+ 
++> Documentation index: https://developer.android.com/develop/llms.txt
++
+ Googlebooks are built on the Android technology stack and ChromeOS desktop
+ foundations.
+ 
+@@ -26,9 +28,9 @@ multi-input support, you can build directly on that solid foundation.
+ 
+ See:
+ 
+-- [Get started with adaptive apps](https://developer.android.com/develop/adaptive-apps/guides/get-started-with-adaptive-apps)
+-- [Support different display sizes](https://developer.android.com/develop/adaptive-apps/guides/support-different-display-sizes)
+-- [Adaptive do's and don'ts](https://developer.android.com/develop/adaptive-apps/guides/adaptive-dos-and-donts)
++- [Get started with adaptive apps](https://developer.android.com/develop/adaptive-apps/guides/get-started-with-adaptive-apps.md.txt)
++- [Support different display sizes](https://developer.android.com/develop/adaptive-apps/guides/support-different-display-sizes.md.txt)
++- [Adaptive do's and don'ts](https://developer.android.com/develop/adaptive-apps/guides/adaptive-dos-and-donts.md.txt)
+ 
+ ## Get noticed on Google Play
+ 
+@@ -40,7 +42,7 @@ ecosystem:
+   store homepages.
+ 
+ - **Program incentives:** Delivering desktop-optimized quality prepares your
+-  app for the [Apps Experience Program](https://developer.android.com/distribute/aep), where you can enroll to access a
++  app for the [Apps Experience Program](https://developer.android.com/distribute/aep.md.txt), where you can enroll to access a
+   program rate card designed to support business growth.
+ 
+ - **Device setup transfer:** When users sign in to set up a Googlebook, their
+@@ -52,8 +54,8 @@ ecosystem:
+ 
+ See:
+ 
+-- [Increase app availability across device types](https://developer.android.com/develop/adaptive-apps/guides/increase-app-availability)
+-- [Adaptive app quality guidelines](https://developer.android.com/develop/adaptive-apps/quality-guidelines/adaptive-app-quality)
++- [Increase app availability across device types](https://developer.android.com/develop/adaptive-apps/guides/increase-app-availability.md.txt)
++- [Adaptive app quality guidelines](https://developer.android.com/develop/adaptive-apps/quality-guidelines/adaptive-app-quality.md.txt)
+ 
+ ## Build on desktop fundamentals
+ 
+@@ -67,25 +69,25 @@ for higher information density, precision input, and active multitasking.
+ Design your app UI to expand, reflow, or reveal additional detail as window
+ boundaries change:
+ 
+-- **Coordinate adaptive scenes:** With [Navigation 3](https://developer.android.com/guide/navigation/navigation-3), implement
+-  [`ListDetailSceneStrategy`](https://developer.android.com/guide/navigation/navigation-3/recipes/scenes-listdetail) and
+-  [`SupportingPaneSceneStrategy`](https://developer.android.com/guide/navigation/navigation-3/recipes/material-supportingpane) to coordinate
++- **Coordinate adaptive scenes:** With [Navigation 3](https://developer.android.com/guide/navigation/navigation-3.md.txt), implement
++  [`ListDetailSceneStrategy`](https://developer.android.com/guide/navigation/navigation-3/recipes/scenes-listdetail.md.txt) and
++  [`SupportingPaneSceneStrategy`](https://developer.android.com/guide/navigation/navigation-3/recipes/material-supportingpane.md.txt) to coordinate
+   side-by-side panes directly from your back stack when expanded window space
+   is available.
+ 
+-- **Add persistent navigation:** Use [scene decorators](https://developer.android.com/guide/navigation/navigation-3/scenes/scene-decorators) to wrap screens with
++- **Add persistent navigation:** Use [scene decorators](https://developer.android.com/guide/navigation/navigation-3/scenes/scene-decorators.md.txt) to wrap screens with
+   persistent desktop navigation rails.
+ 
+ - **Organize complex content:** Pair scene strategies with layout primitives
+-  such as [`Grid`](https://developer.android.com/develop/adaptive-apps/guides/grid) and [`FlexBox`](https://developer.android.com/develop/adaptive-apps/guides/flexbox), along with experimental
+-  [`mediaQuery`](https://developer.android.com/reference/kotlin/androidx/compose/ui/mediaQuery.composable) and [Styles](https://developer.android.com/develop/ui/compose/styles) APIs, to arrange content and
++  such as [`Grid`](https://developer.android.com/develop/adaptive-apps/guides/grid.md.txt) and [`FlexBox`](https://developer.android.com/develop/adaptive-apps/guides/flexbox.md.txt), along with experimental
++  [`mediaQuery`](https://developer.android.com/reference/kotlin/androidx/compose/ui/mediaQuery.composable.md.txt) and [Styles](https://developer.android.com/develop/ui/compose/styles) APIs, to arrange content and
+   adjust visual styles dynamically for desktop displays.
+ 
+ See:
+ 
+-- [Canonical layouts](https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts)
+-- [Build a list-detail layout](https://developer.android.com/develop/adaptive-apps/guides/list-detail)
+-- [Build a supporting pane layout](https://developer.android.com/develop/adaptive-apps/guides/build-a-supporting-pane-layout)
++- [Canonical layouts](https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts.md.txt)
++- [Build a list-detail layout](https://developer.android.com/develop/adaptive-apps/guides/list-detail.md.txt)
++- [Build a supporting pane layout](https://developer.android.com/develop/adaptive-apps/guides/build-a-supporting-pane-layout.md.txt)
+ 
+ ### Respond to dynamic window sizes and desktop ergonomics
+ 
+@@ -93,7 +95,7 @@ In free-form desktop windowing, users can resize app windows dynamically at any
+ time. Make your app adaptable to window size changes with:
+ 
+ - **Window size classes:** Base your layout decisions on available window
+-  space using [window size classes](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes) rather than physical display dimensions.
++  space using [window size classes](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes.md.txt) rather than physical display dimensions.
+ 
+ - **Typography and target sizing:** Adjust your type scale for desktop viewing
+   distances, set layout maximum widths to keep line lengths readable, define
+@@ -104,9 +106,9 @@ time. Make your app adaptable to window size changes with:
+ 
+ See:
+ 
+-- [App orientation, aspect ratio, and resizability](https://developer.android.com/develop/adaptive-apps/guides/app-orientation-aspect-ratio-resizability)
+-- [Query information for adaptive layouts with mediaQuery](https://developer.android.com/develop/adaptive-apps/guides/mediaquery)
+-- [Build adaptive navigation](https://developer.android.com/develop/adaptive-apps/guides/build-adaptive-navigation)
++- [App orientation, aspect ratio, and resizability](https://developer.android.com/develop/adaptive-apps/guides/app-orientation-aspect-ratio-resizability.md.txt)
++- [Query information for adaptive layouts with mediaQuery](https://developer.android.com/develop/adaptive-apps/guides/mediaquery.md.txt)
++- [Build adaptive navigation](https://developer.android.com/develop/adaptive-apps/guides/build-adaptive-navigation.md.txt)
+ 
+ ## Deliver differentiated experiences for Googlebook
+ 
+@@ -126,13 +128,13 @@ and external mice with the following:
+   states for interactive elements.
+ 
+ - **Keyboard shortcuts:** Make your app's keyboard shortcuts discoverable
+-  through the [Keyboard Shortcuts Helper](https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/keyboard-shortcuts-helper).
++  through the [Keyboard Shortcuts Helper](https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/keyboard-shortcuts-helper.md.txt).
+ 
+ See:
+ 
+-- [Input compatibility on large screens](https://developer.android.com/develop/ui/compose/touch-input/input-compatibility-on-large-screens)
+-- [Handle keyboard actions](https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/commands)
+-- [Pointer input in Compose](https://developer.android.com/develop/ui/compose/touch-input/pointer-input)
++- [Input compatibility on large screens](https://developer.android.com/develop/ui/compose/touch-input/input-compatibility-on-large-screens.md.txt)
++- [Handle keyboard actions](https://developer.android.com/develop/ui/compose/touch-input/keyboard-input/commands.md.txt)
++- [Pointer input in Compose](https://developer.android.com/develop/ui/compose/touch-input/pointer-input.md.txt)
+ 
+ > [!NOTE]
+ > **Note:** For information on custom input methods and launchers, see [Keyboard apps
+@@ -153,7 +155,7 @@ Extend the user experience with these features:
+   drop](https://developer.android.com/develop/ui/compose/touch-input/user-interactions/drag-and-drop) so users can move text, images, and files between windows or drop
+   items onto an empty workspace to start a task.
+ 
+-- **Customizable header bars:** Style your [app bars](https://developer.android.com/develop/ui/compose/components/app-bars) with custom
++- **Customizable header bars:** Style your [app bars](https://developer.android.com/develop/ui/compose/components/app-bars.md.txt) with custom
+   backgrounds, search bars, or tabs inside the desktop caption header bar
+   while respecting system window controls.
+ 
+@@ -161,15 +163,43 @@ Extend the user experience with these features:
+ 
+ See:
+ 
+-- [Support desktop windowing](https://developer.android.com/develop/adaptive-apps/guides/support-desktop-windowing)
+-- [Support multi-window mode](https://developer.android.com/develop/adaptive-apps/guides/support-multi-window-mode)
+-- [Support connected displays](https://developer.android.com/develop/adaptive-apps/guides/support-connected-displays)
++- [Support desktop windowing](https://developer.android.com/develop/adaptive-apps/guides/support-desktop-windowing.md.txt)
++- [Support multi-window mode](https://developer.android.com/develop/adaptive-apps/guides/support-multi-window-mode.md.txt)
++- [Support connected displays](https://developer.android.com/develop/adaptive-apps/guides/support-connected-displays.md.txt)
++
++### Deliver immersive audio with Spatial Audio
++
++Keep multi-channel 5.1 and 7.1 content in your app on Googlebook to deliver a
++wider, more immersive soundstage over both built-in speakers (using transaural
++crosstalk cancellation) and connected headphones (using binaural rendering)
++through standard Android `Spatializer` APIs and Jetpack Media3:
++
++- **Platform-managed rendering and downmixing**: Let the OS handle
++  endpoint-tuned spatialization without bundling custom per-device digital
++  signal processing (DSP). When multi-channel positional PCM plays while
++  spatialization is inactive or bypassed, Android applies a
++  standards-compliant ITU-R BS.775-2 stereo downmix that preserves
++  center-channel dialogue and surround cues instead of dropping channels.
++
++- **Automatic track selection** : Keep 5.1 and 7.1 renditions in your manifest
++  so Media3 `DefaultTrackSelector` automatically selects multi-channel audio
++  when spatialization is available and falls back to stereo when routing
++  changes.
++
++- **Seamless peripheral transitions** : Scope `Spatializer` listeners to your
++  playback lifecycle so audio adapts smoothly as users plug in headphones,
++  dock to external displays, or resize windows.
++
++See:
++
++- [Support Spatial Audio on Googlebook](https://developer.android.com/develop/adaptive-apps/guides/googlebook/spatial-audio.md.txt)
++- [Spatial Audio](https://developer.android.com/media/grow/spatial-audio.md.txt)
+ 
+ ### Connect devices and tap into Gemini intelligence
+ 
+ Googlebook is the perfect companion for your Android phone with features like:
+ 
+-- **Cross-device handoff and continuity:** Use [Continue On](https://developer.android.com/develop/better-together/continue-on) so users can
++- **Cross-device handoff and continuity:** Use [Continue On](https://developer.android.com/develop/better-together/continue-on.md.txt) so users can
+   pick up tasks from their Android phone directly from the Googlebook taskbar.
+ 
+   Pass state through `HandoffActivityData` to preserve context such as
+@@ -183,14 +213,14 @@ Googlebook is the perfect companion for your Android phone with features like:
+   Googlebook's desktop environment and built-in Gemini tools (such as Magic
+   Pointer, Rambler, and Create My Widget).
+ 
+-Evaluate your implementation against the [desktop app quality guidelines](https://developer.android.com/develop/adaptive-apps/quality-guidelines/adaptive-app-quality/experiences/desktop) to
++Evaluate your implementation against the [desktop app quality guidelines](https://developer.android.com/develop/adaptive-apps/quality-guidelines/adaptive-app-quality/experiences/desktop.md.txt) to
+ verify that your app meets desktop usability standards.
+ 
+ See:
+ 
+-- [Support cross-device continuity on Googlebook](https://developer.android.com/develop/adaptive-apps/guides/googlebook/cross-device-continuity)
+-- [Enable and customize cross-device handoff](https://developer.android.com/develop/better-together/continue-on/enable-support)
+-- [Jetpack Glance](https://developer.android.com/develop/ui/compose/glance)
++- [Support cross-device continuity on Googlebook](https://developer.android.com/develop/adaptive-apps/guides/googlebook/cross-device-continuity.md.txt)
++- [Enable and customize cross-device handoff](https://developer.android.com/develop/better-together/continue-on/enable-support.md.txt)
++- [Jetpack Glance](https://developer.android.com/develop/ui/compose/glance.md.txt)
+ 
+ ## Accelerate your workflow with dedicated tooling
+ 
+@@ -208,12 +238,12 @@ development workflow:
+   you can build, test, and deploy apps directly on the device.
+ 
+ - **AI-assisted layout modernization:** Install the [adaptive skill](https://github.com/android/skills/tree/main/jetpack-compose/adaptive) through
+-  the [Android CLI](https://developer.android.com/tools/agents/android-cli) to give AI coding agents context for refactoring mobile
++  the [Android CLI](https://developer.android.com/tools/agents/android-cli.md.txt) to give AI coding agents context for refactoring mobile
+   layouts into responsive Compose containers.
+ 
+ See:
+ 
+-- [ADB debugging on Googlebook](https://developer.android.com/develop/adaptive-apps/guides/googlebook/adb-debugging)
+-- [Test different screen and window sizes](https://developer.android.com/training/testing/different-screens)
+-- [Preview your UI with composable previews](https://developer.android.com/develop/ui/compose/tooling/previews)
+-- [Overview of Android skills](https://developer.android.com/tools/agents/android-skills)
+\ No newline at end of file
++- [ADB debugging on Googlebook](https://developer.android.com/develop/adaptive-apps/guides/googlebook/adb-debugging.md.txt)
++- [Test different screen and window sizes](https://developer.android.com/training/testing/different-screens.md.txt)
++- [Preview your UI with composable previews](https://developer.android.com/develop/ui/compose/tooling/previews.md.txt)
++- [Overview of Android skills](https://developer.android.com/tools/agents/android-skills.md.txt)
+\ No newline at end of file

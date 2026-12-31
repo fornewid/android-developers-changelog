@@ -1,0 +1,13 @@
+diff --git a/docs/media/grow/good-better-best.md b/docs/media/grow/good-better-best.md
+index 7bb20b8e..f2da2a48 100644
+--- a/docs/media/grow/good-better-best.md
++++ b/docs/media/grow/good-better-best.md
+@@ -43,7 +43,7 @@ in your app, which may include:
+ A best-in-class media app builds on the previous recommendations to create a
+ seamless multidevice experience for users, which may include:
+ 
+-- Leveraging premium device capabilities by streaming [HDR](https://developer.android.com/media/grow/hdr-playback.md.txt) and [spatial audio](https://developer.android.com/media/grow/spatial-audio.md.txt) content when possible, and gracefully falling-back as necessary
++- Leveraging premium device capabilities by streaming [HDR](https://developer.android.com/media/grow/hdr-playback.md.txt) and multi-channel [spatial audio](https://developer.android.com/media/grow/spatial-audio.md.txt) content so the platform can render spatial output across compatible headphones and supported built-in speakers, with automatic stereo fallback as necessary
+ - Enabling [media downloading](https://developer.android.com/media/media3/exoplayer/downloading-media.md.txt) and offline playback
+ - Optimizing for foldables by supporting the [`HALF_OPENED` state](https://developer.android.com/develop/ui/compose/layouts/adaptive/foldables/learn-about-foldables.md.txt#foldable_postures)
+ - Testing and refining voice assistant integrations, such as with [Google Assistant](https://developer.android.com/media/implement/assistant.md.txt)

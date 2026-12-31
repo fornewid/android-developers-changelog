@@ -1,0 +1,171 @@
+diff --git a/docs/media/grow/spatial-audio.md b/docs/media/grow/spatial-audio.md
+index 8ae6144d..149c7621 100644
+--- a/docs/media/grow/spatial-audio.md
++++ b/docs/media/grow/spatial-audio.md
+@@ -7,16 +7,34 @@ source: md.txt
+ > Documentation index: https://developer.android.com/media/grow/llms.txt
+ 
+ Spatial Audio is an immersive audio experience that puts your users at the
+-center of the action, making your content sound more realistic. The sound is
+-"spatialized" to create a multi-speaker effect, similar to a surround sound
+-setup, but through headphones instead.
++center of the action, making your content sound more realistic. The platform
++spatializes audio to create a multi-speaker surround sound effect over
++compatible headphones using binaural rendering, or over supported built-in
++speakers on devices such as tablets, foldables, and Googlebooks using transaural
++crosstalk cancellation.
+ 
+ For example, in a movie, the sound from a car might start behind the user, move
+ forward, and trail off into the distance. In a video chat, voices can be
+ separated and placed around the user, making it easier to identify speakers.
+ 
+ If your content uses a supported audio format, you can add spatial audio to your
+-app starting with Android 13 (API level 33).
++app starting with Android 13 (API level 33). For desktop routing, multitasking,
++and testing guidance on Googlebook laptops, see
++[Spatial Audio on Googlebook](https://developer.android.com/develop/adaptive-apps/guides/googlebook/spatial-audio.md.txt).
++
++## Why support spatial audio
++
++Keeping multi-channel positional audio (such as 5.1 or 7.1) in your app instead
++of collapsing playback to stereo-only streams lets the Android audio framework
++optimize rendering and fallback for each listening device:
++
++- **Wider, more immersive sound on headphones and built-in speakers**: On compatible headphones, the platform applies binaural rendering (with optional head tracking on supported headsets). On supported built-in speakers (such as on tablets, foldables, and Googlebooks), hardware-tuned transaural crosstalk cancellation expands the soundstage beyond the physical speaker spacing without requiring headphones.
++- **Platform-managed rendering without custom per-device DSP** : You don't need to bundle proprietary virtualization libraries or tune digital signal processing (DSP) filters for individual form factors. Deliver standard positional multi-channel PCM using Jetpack Media3, `AudioTrack`, or AAudio, and the platform applies the appropriate rendering mode for the active output.
++- **Standards-compliant multi-channel downmixing on fallback**: When your app outputs multi-channel positional PCM while spatialization is inactive (for example, if the user turns off spatial audio, routes to an unsupported stereo sink, or sends a layout with fewer channels than the device spatializes), Android's built-in downmixer folds center-channel dialogue, low-frequency effects (LFE), surround, and height channels into stereo using an ITU-R BS.775-2 and ATSC A/52 matrix instead of dropping channels to front-left and front-right.
++- **Automatic adaptation with minimal integration effort** : Apps using Jetpack Media3 (`DefaultTrackSelector`) automatically choose multi-channel tracks when spatial audio is active and switch back to stereo when routing changes or the user turns spatial audio off, saving bandwidth without custom switching logic.
++
++> [!NOTE]
++> **Note:** By default, platform spatialization and built-in speaker crosstalk cancellation apply only to eligible multi-channel positional audio, not to 2-channel stereo tracks. Stereo content continues to play through the standard output path unchanged.
+ 
+ ## Query for capabilities
+ 
+@@ -45,6 +63,13 @@ true for the device to output spatialized audio:
+ These conditions might not be met, for example, if spatialization is unavailable
+ for the current audio track or disabled on the audio output device altogether.
+ 
++Starting with Android 16 (API level 36), call
++[`getSpatializedChannelMasks`](https://developer.android.com/reference/android/media/Spatializer.md.txt#getSpatializedChannelMasks()) to retrieve the
++widest positional channel masks that the spatializer renders with individual
++virtual speaker positions, such as `CHANNEL_OUT_5POINT1` or
++`CHANNEL_OUT_7POINT1_SURROUND`. This helps you pick an optimal multi-channel
++rendition without delivering extra channels that the spatializer downmixes.
++
+ ### Head tracking
+ 
+ With supported headsets, the platform can adjust the audio's
+@@ -139,7 +164,7 @@ current properties. Note that this new track selection may cause a short
+ rebuffering period.
+ 
+ > [!IMPORTANT]
+-> **Important:** The audio channel count constraint behavior described in this section only applies to handheld devices running Android 12L or newer. On older devices or on other device types, such as Android TV, these constraints are disabled and ExoPlayer's track selection can be customized as specified in [Audio track selection](https://developer.android.com/media/grow/spatial-audio.md.txt#track-selection).
++> **Important:** `DefaultTrackSelector` enables audio channel count constraints by default across all Android versions on non-TV devices, including phones, tablets, foldables, and Googlebooks. On Android 12L (API level 32) and higher, `DefaultTrackSelector` checks `Spatializer` capabilities; on earlier versions of Android, it skips `Spatializer` checks and exempts Dolby surround formats, while non-Dolby multi-channel tracks still fall back to stereo unless you disable the constraints. These constraints don't apply on Android TV, where you can customize track selection as described in [Audio track selection](https://developer.android.com/media/grow/spatial-audio.md.txt#track-selection).
+ 
+ To disable audio channel count constraints, set the track selection parameters
+ on the player as shown below:
+@@ -234,17 +259,33 @@ that may be customized by OEMs:
+   is set to either [`USAGE_MEDIA`](https://developer.android.com/reference/android/media/AudioAttributes.md.txt#USAGE_MEDIA)
+   or [`USAGE_GAME`](https://developer.android.com/reference/android/media/AudioAttributes.md.txt#USAGE_GAME).
+ 
+-- [`AudioFormat`](https://developer.android.com/media/grow/spatial-audio.md.txt#audio-format): Use a channel mask that contains at least the
+-  [`AudioFormat.CHANNEL_OUT_QUAD`](https://developer.android.com/reference/android/media/AudioFormat.md.txt#CHANNEL_OUT_QUAD)
+-  channels (front-left, front-right, back-left, and back-right) for the audio to
+-  be eligible for spatialization. In the example below, we use [`AudioFormat.CHANNEL_OUT_5POINT1`](https://developer.android.com/reference/android/media/AudioFormat.md.txt#CHANNEL_OUT_5POINT1)
+-  for a 5.1 audio track. For a stereo audio track, use [`AudioFormat.CHANNEL_OUT_STEREO`](https://developer.android.com/reference/android/media/AudioFormat.md.txt#CHANNEL_OUT_STEREO).
+-
+-  If you are using Media3, you can use [`Util.getAudioTrackChannelConfig(int channelCount)`](https://github.com/androidx/media/blob/50475814f700d08519c88585c9583f2aba5d702e/libraries/common/src/main/java/androidx/media3/common/util/Util.java#L1720)
+-  to convert a channel count to a channel mask.
+-
+-  In addition, set the encoding to [`AudioFormat.ENCODING_PCM_16BIT`](https://developer.android.com/reference/android/media/AudioFormat.md.txt#ENCODING_PCM_16BIT)
+-  if you have configured the decoder to output multi-channel PCM.
++- [`AudioFormat`](https://developer.android.com/media/grow/spatial-audio.md.txt#audio-format): Use a positional channel mask that
++  contains at least the
++  [`AudioFormat.CHANNEL_OUT_QUAD`](https://developer.android.com/reference/android/media/AudioFormat.md.txt#CHANNEL_OUT_QUAD) channels
++  (front-left, front-right, back-left, and back-right) for the audio to be
++  eligible for spatialization. Many device spatializer implementations require
++  at least six positional channels (such as
++  [`AudioFormat.CHANNEL_OUT_5POINT1`](https://developer.android.com/reference/android/media/AudioFormat.md.txt#CHANNEL_OUT_5POINT1) or
++  [`AudioFormat.CHANNEL_OUT_7POINT1_SURROUND`](https://developer.android.com/reference/android/media/AudioFormat.md.txt#CHANNEL_OUT_7POINT1_SURROUND))
++  to render spatial audio instead of downmixing to stereo. Avoid channel index
++  masks (which lack speaker position metadata) and query
++  [`canBeSpatialized`](https://developer.android.com/reference/android/media/Spatializer.md.txt#canBeSpatialized(android.media.AudioAttributes,%20android.media.AudioFormat)) or
++  [`getSpatializedChannelMasks`](https://developer.android.com/reference/android/media/Spatializer.md.txt#getSpatializedChannelMasks()) to verify device
++  support. In the following example, `AudioFormat.CHANNEL_OUT_5POINT1` is used
++  for a 5.1 audio track. For a stereo audio track, use
++  [`AudioFormat.CHANNEL_OUT_STEREO`](https://developer.android.com/reference/android/media/AudioFormat.md.txt#CHANNEL_OUT_STEREO).
++
++  If you use Media3, call
++  [`Util.getAudioTrackChannelConfig`](https://github.com/androidx/media/blob/50475814f700d08519c88585c9583f2aba5d702e/libraries/common/src/main/java/androidx/media3/common/util/Util.java#L1720) to convert
++  a channel count to a positional channel mask.
++
++  Set the encoding to
++  [`AudioFormat.ENCODING_PCM_16BIT`](https://developer.android.com/reference/android/media/AudioFormat.md.txt#ENCODING_PCM_16BIT) (or
++  [`AudioFormat.ENCODING_PCM_FLOAT`](https://developer.android.com/reference/android/media/AudioFormat.md.txt#ENCODING_PCM_FLOAT)) if your
++  decoder outputs multi-channel PCM. Common immersive source formats include
++  Dolby Digital Plus with Atmos (`AudioFormat.ENCODING_E_AC3_JOC`), AC-4
++  (`AudioFormat.ENCODING_AC4`), and Immersive Audio Model and Formats (IAMF)
++  streams decoded to multi-channel PCM.
+ 
+ 
+   ```kotlin
+@@ -258,19 +299,45 @@ that may be customized by OEMs:
+ 
+ ## Test spatial audio
+ 
+-Ensure that spatial audio is enabled on your test device:
++Verify that spatial audio is turned on for your test device:
+ 
+-- For wired headsets, go to **System settings \> Sound \& vibration \> Spatial
+-  audio**.
+-- For wireless headsets, go to **System settings \> Connected devices \> Gear icon
+-  for your wireless device \> Spatial audio**.
++- For wired headsets on phones and tablets, go to **Settings \> Sound \&
++  vibration \> Spatial audio**.
++- For wireless headsets on phones and tablets, go to **Settings \> Connected
++  devices** , select the settings icon for your wireless device, and turn on **Spatial audio**.
++- For Googlebook built-in speakers and wired or USB-C headphones, go to **Settings \> Device \& accessories \> Sound \> Spatial audio** or open **Quick
++  Settings \> Audio**.
+ 
+-To check for Spatial Audio availability for the current routing, run the
+-`adb shell dumpsys audio` command on your device. You should see the following
+-parameters in the output while playback is active:
++To check Spatial Audio availability and capabilities for the current routing,
++inspect the Spatial audio section of `adb shell dumpsys audio` while
++multi-channel playback is active:
+ 
+ ```bash
+-Spatial audio:
+-mHasSpatializerEffect:true (effect present)
+-isSpatializerEnabled:true (routing dependent)
+-```
+\ No newline at end of file
++adb shell dumpsys audio | grep -A 30 "Spatial audio"
++```
++
++Verify that the output shows the spatializer effect is present, enabled for the
++current route (`mState:5` indicates enabled and available; `mSpatLevel:1`
++indicates multi-channel spatialization), lists your spatialized channel layouts
++(such as `5.1` and `7.1`), supports the expected mode (`transaural` for built-in
++speakers or `binaural` for headphones), and reports a non-zero `mSpatOutput`:
++
++    # Spatial audio
++    mHasSpatializerEffect:true (effect present)
++    isSpatializerEnabled:true (routing dependent)
++    SpatializerHelper:
++      mState:5
++      mSpatLevel:1
++      mCapableSpatLevel:1
++      spatialized speaker masks: 5.1 7.1
++      supports binaural:true / transaural:true
++      mSpatOutput:13
++
++To verify the routed output device, check `## Spatial audio events` immediately
++following `SpatializerHelper:` in `dumpsys audio` for
++`Enabling Spatial Audio since enabled for media device:` (`speaker` uses
++transaural rendering; `wired_headset`, `wired_headphone`, or `usb_headset` uses
++binaural rendering). You can also inspect the `Spatializer:` section of
++`adb shell dumpsys media.audio_policy` to confirm supported
++`mSpatializationModes: [ BINAURAL TRANSAURAL ]`, `mSpatializedChannelMasks`, and
++`Num Active Tracks: 1` during active multi-channel playback.
+\ No newline at end of file

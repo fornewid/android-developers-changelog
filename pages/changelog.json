@@ -1,5 +1,58 @@
 [
   {
+    "date": "2026-12-31T15:10:32Z",
+    "commit_hash": "fb807b9a",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/develop/adaptive-apps/guides/googlebook/overview\" target=\"_blank\">Build adaptive apps for Googlebook</a>",
+        "path": "develop/adaptive-apps/guides/googlebook/overview.md",
+        "summary": "Added a new section detailing how to deliver immersive audio with Spatial Audio on Googlebook using standard Android Spatializer APIs and Jetpack Media3. Additionally, internal documentation links were updated to include `.md.txt` extensions.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fb807b9a_overview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/adaptive-apps/guides/googlebook/spatial-audio\" target=\"_blank\">Support Spatial Audio on Googlebook</a>",
+        "path": "develop/adaptive-apps/guides/googlebook/spatial-audio.md",
+        "summary": "Added a new guide detailing how to integrate multi-channel Spatial Audio into adaptive Android apps running on Googlebook devices. It explains how to leverage standard platform audio APIs and Jetpack Media3 for immersive built-in speaker and headphone playback.",
+        "tag_text": "NEW",
+        "tag_class": "new"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/views/layout/webapps/optimize-webview-startup\" target=\"_blank\">Optimize WebView startup</a>",
+        "path": "develop/ui/views/layout/webapps/optimize-webview-startup.md",
+        "summary": "Updated the WebView startup documentation to advise against calling `startUpWebView` eagerly during app launch (such as in `Application.onCreate`) unless WebView is strictly on the critical path for the opening screen. This change warns developers that eager initialization increases the app's RAM footprint and risks termination by the Low Memory Killer (LMK) on lower-memory devices, recommending instead to defer initialization until the user enters a flow likely to require a WebView.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fb807b9a_optimize-webview-startup.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/grow/good-better-best\" target=\"_blank\">Take your app from good to better to best</a>",
+        "path": "media/grow/good-better-best.md",
+        "summary": "Updated the 'good-better-best' media documentation to clarify spatial audio requirements. The change specifies leveraging multi-channel spatial audio to enable platform rendering across compatible headphones and supported built-in speakers, along with automatic stereo fallback.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fb807b9a_good-better-best.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/media/grow/spatial-audio\" target=\"_blank\">Spatial Audio</a>",
+        "path": "media/grow/spatial-audio.md",
+        "summary": "Updated the Spatial Audio documentation to include support for built-in speakers (such as on tablets, foldables, and Googlebooks) using transaural crosstalk cancellation alongside headphone binaural rendering. The revisions introduce new API guidance for Android 16 (API level 36) such as `getSpatializedChannelMasks()`, expanded explanations of positional channel masks versus index masks, support for PCM float and additional immersive source encodings, default track selector constraints across devices, and detailed `adb shell dumpsys audio` debugging commands.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fb807b9a_spatial-audio.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/nightly\" target=\"_blank\">Android Studio Nightly</a>",
+        "path": "studio/nightly.md",
+        "summary": "Updated the Android Studio nightly build documentation to reference the latest 2026-12-31 build instead of 2026-12-30. This includes updating all download links, file names, and version identifiers across Windows, Mac, and Linux installation sections to ensure developers download the most current nightly version.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/fb807b9a_nightly.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-30T15:10:27Z",
     "commit_hash": "33887673",
     "entries": [
