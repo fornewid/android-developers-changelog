@@ -1,0 +1,25 @@
+diff --git a/docs/identity/digital-credentials/credential-verifier/webview-request.md b/docs/identity/digital-credentials/credential-verifier/webview-request.md
+index e6f3b936..6073d116 100644
+--- a/docs/identity/digital-credentials/credential-verifier/webview-request.md
++++ b/docs/identity/digital-credentials/credential-verifier/webview-request.md
+@@ -216,15 +216,15 @@ class CredentialManagerHandler(private val context: Context) {
+                 "{\"error\": \"Unexpected credential type\"}"
+             }
+         } catch (e: GetCredentialException) {
+-            "{\"error\": \"${e.message}\"}"
++            JSONObject()
++                .put("error", e.message ?: "Failed to get digital credential")
++                .toString()
++        } catch (e: CancellationException) {
++            throw e
+         } catch (e: Exception) {
+             "{\"error\": \"Unknown exception\"}"
+         }
+     }
+-
+-    companion object {
+-        private const val TAG = "CredManHandler"
+-    }
+ }
+ ```
+ 

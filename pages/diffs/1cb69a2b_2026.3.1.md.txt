@@ -1,0 +1,19 @@
+diff --git a/docs/studio/releases/fixed-bugs/studio/2026.3.1.md b/docs/studio/releases/fixed-bugs/studio/2026.3.1.md
+index 243882ea..c54a6b80 100644
+--- a/docs/studio/releases/fixed-bugs/studio/2026.3.1.md
++++ b/docs/studio/releases/fixed-bugs/studio/2026.3.1.md
+@@ -6,6 +6,14 @@ source: md.txt
+ 
+ > Documentation index: https://developer.android.com/studio/releases/llms.txt
+ 
++### Android Studio Stingray 1 \| 2026.3.1 RC 2
++
++**Released together with:**
++
++- Android Gradle Plugin 9.6.0-rc02
++
++*This release includes minor fixes and improvements.*
++
+ ### Android Studio Stingray 1 \| 2026.3.1 RC 1
+ 
+ **Released together with:**

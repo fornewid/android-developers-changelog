@@ -1,5 +1,59 @@
 [
   {
+    "date": "2027-01-01T15:10:16Z",
+    "commit_hash": "1cb69a2b",
+    "entries": [
+      {
+        "title": "<a href=\"https://developer.android.com/develop/ui/compose/quick-guides/content/create-button\" target=\"_blank\">Create a button</a>",
+        "path": "develop/ui/compose/quick-guides/content/create-button.md",
+        "summary": "Updated the embedded preview iframe sources for various button types (filled, filled tonal, outlined, elevated, and text buttons) in the Compose quick guide to reflect the latest UI changes and ensure correct interactive examples are displayed.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/1cb69a2b_create-button.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/identity/digital-credentials/credential-verifier/webview-request\" target=\"_blank\">Request digital credentials in WebView</a>",
+        "path": "identity/digital-credentials/credential-verifier/webview-request.md",
+        "summary": "The CredentialManagerHandler error handling was updated to use a proper JSON object for GetCredentialException messages with a fallback, added explicit rethrowing for CancellationException, and removed the unused TAG constant from the companion object. This matters as it improves error response structuring and ensures coroutine cancellation is properly propagated.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/1cb69a2b_webview-request.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/latest-updates\" target=\"_blank\">Android latest updates</a>",
+        "path": "latest-updates.md",
+        "summary": "The latest updates documentation for Android Studio was updated to reflect a shift from Canary to RC releases, updating the version number from Stingray 2 | 2026.3.2 Canary 2 to Stingray 1 | 2026.3.1 RC 2 and adjusting the release date to December 31, 2026.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/1cb69a2b_latest-updates.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/preview\" target=\"_blank\">Android Studio Preview</a>",
+        "path": "studio/preview.md",
+        "summary": "Updated the Android Studio preview documentation to reference version Stingray 2 | 2026.3.2 Canary 3 across all platform download links (Windows, macOS, and Linux). This update ensures users download the latest canary build and dependencies.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/1cb69a2b_preview.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases/fixed-bugs/studio/2026.3.1\" target=\"_blank\">Android Studio Stingray 1 Closed Issues</a>",
+        "path": "studio/releases/fixed-bugs/studio/2026.3.1.md",
+        "summary": "Added release notes for Android Studio Stingray 1 | 2026.3.1 RC 2 and Android Gradle Plugin 9.6.0-rc02, documenting minor fixes and improvements. This matters for tracking pre-release stability and bundled plugin updates.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/1cb69a2b_2026.3.1.md.txt"
+      },
+      {
+        "title": "<a href=\"https://developer.android.com/studio/releases/fixed-bugs/studio/2026.3.2\" target=\"_blank\">Android Studio Stingray 2 Closed Issues</a>",
+        "path": "studio/releases/fixed-bugs/studio/2026.3.2.md",
+        "summary": "Added release notes for Android Studio Stingray 2 | 2026.3.2 Canary 3, noting its release alongside Android Gradle Plugin 9.7.0-alpha03 and minor fixes. This update keeps developers informed about the latest canary toolchain versions and associated AGP dependencies.",
+        "tag_text": "UPDATE",
+        "tag_class": "update",
+        "diff_file": "pages/diffs/1cb69a2b_2026.3.2.md.txt"
+      }
+    ]
+  },
+  {
     "date": "2026-12-31T15:10:32Z",
     "commit_hash": "fb807b9a",
     "entries": [

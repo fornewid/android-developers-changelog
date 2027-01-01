@@ -1,0 +1,49 @@
+diff --git a/docs/develop/ui/compose/quick-guides/content/create-button.md b/docs/develop/ui/compose/quick-guides/content/create-button.md
+index aa05e3b6..161d4422 100644
+--- a/docs/develop/ui/compose/quick-guides/content/create-button.md
++++ b/docs/develop/ui/compose/quick-guides/content/create-button.md
+@@ -32,7 +32,7 @@ higher.
+ 
+ The filled button component uses the basic [`Button`](https://developer.android.com/reference/kotlin/androidx/compose/material3/Button.composable.md.txt#Button(kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.graphics.Shape,androidx.compose.material3.ButtonColors,androidx.compose.material3.ButtonElevation,androidx.compose.foundation.BorderStroke,androidx.compose.foundation.layout.PaddingValues,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function1)) composable. It is
+ filled with a solid color by default.
+-<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-button_1c44e0aaf0297029f13918e37fc706a3dbfa9995cc6255b02418e9098a7d1857.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
++<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-button_64909b2da179d8777101c479d9bdc311341586bb477eab4255db6cb80f14ec4d.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+ 
+ ### Results
+ 
+@@ -42,7 +42,7 @@ filled with a solid color by default.
+ 
+ The filled tonal button component uses the [`FilledTonalButton`](https://developer.android.com/reference/kotlin/androidx/compose/material3/FilledTonalButton.composable.md.txt#FilledTonalButton(kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.graphics.Shape,androidx.compose.material3.ButtonColors,androidx.compose.material3.ButtonElevation,androidx.compose.foundation.BorderStroke,androidx.compose.foundation.layout.PaddingValues,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function1)) composable.
+ It is filled with a tonal color by default.
+-<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-button_e22d7e8cc5d13764b8bf705055624ce8d8b6203be5d9b8900f85748685a1b268.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
++<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-button_244b437b9e4a3d7bc3fdc22c9f89ce1e2be0d268e7c085fd5985fcfcc60af3bd.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+ 
+ ### Results
+ 
+@@ -52,7 +52,7 @@ It is filled with a tonal color by default.
+ 
+ The outlined button component uses the [`OutlinedButton`](https://developer.android.com/reference/kotlin/androidx/compose/material3/OutlinedButton.composable.md.txt#OutlinedButton(kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.graphics.Shape,androidx.compose.material3.ButtonColors,androidx.compose.material3.ButtonElevation,androidx.compose.foundation.BorderStroke,androidx.compose.foundation.layout.PaddingValues,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function1)) composable. It
+ appears with an outline by default.
+-<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-button_146264ba20e42be38adfce5b01e66c8618e9a4de83c1d232cc62392b1dfc4bff.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
++<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-button_70c4fb408bba4305cc8c7b1d0e1f7a3cbbf4b0afaefc3e635ee9fc3f093a6bea.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+ 
+ ### Results
+ 
+@@ -63,7 +63,7 @@ appears with an outline by default.
+ The elevated button component uses the [`ElevatedButton`](https://developer.android.com/reference/kotlin/androidx/compose/material3/ElevatedButton.composable.md.txt#ElevatedButton(kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.graphics.Shape,androidx.compose.material3.ButtonColors,androidx.compose.material3.ButtonElevation,androidx.compose.foundation.BorderStroke,androidx.compose.foundation.layout.PaddingValues,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function1)) composable. It has
+ a shadow that represents the elevation effect by default and appears as
+ an outlined button with a shadow.
+-<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-button_aea0fbdd4ddbce1347a30de47330525eb3f04afb7b20514fe26975ea77d90be1.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
++<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-button_c7d8a0471baaa6aca2081be6d19c99dc6c8416070cf654b413cb09c6eb4406c5.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+ 
+ ### Results
+ 
+@@ -73,7 +73,7 @@ an outlined button with a shadow.
+ 
+ The text button component uses the [`TextButton`](https://developer.android.com/reference/kotlin/androidx/compose/material3/TextButton.composable.md.txt#TextButton(kotlin.Function0,androidx.compose.ui.Modifier,kotlin.Boolean,androidx.compose.ui.graphics.Shape,androidx.compose.material3.ButtonColors,androidx.compose.material3.ButtonElevation,androidx.compose.foundation.BorderStroke,androidx.compose.foundation.layout.PaddingValues,androidx.compose.foundation.interaction.MutableInteractionSource,kotlin.Function1)) composable. Until clicked,
+ it appears only as text. It does not have a solid fill or outline by default.
+-<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-button_a30e3ef59faf2a0ca3b4b2bd077c0db874092e019fc8b81cdaa7585d4170ee55.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
++<iframe src="https://android.devsite.google/frame/develop/ui/compose/quick-guides/content/create-button_1b24d229542a8bb82d8a57b5ccb7bf7488bb83f31ba2641694dab98b55d78edb.frame" class="framebox inherit-locale " allow="clipboard-write https://android.devsite.google" allowfullscreen is-upgraded></iframe>
+ 
+ ### Results
+ 
