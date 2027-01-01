@@ -216,14 +216,14 @@ class CredentialManagerHandler(private val context: Context) {
                 "{\"error\": \"Unexpected credential type\"}"
             }
         } catch (e: GetCredentialException) {
-            "{\"error\": \"${e.message}\"}"
+            JSONObject()
+                .put("error", e.message ?: "Failed to get digital credential")
+                .toString()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             "{\"error\": \"Unknown exception\"}"
         }
-    }
-
-    companion object {
-        private const val TAG = "CredManHandler"
     }
 }
 ```
